@@ -319,6 +319,18 @@ Future<String?> _megalobiz(LyricsQuery q) async {
     if (d is Map) {
       final raw = '${d['lrc'] ?? ''}';
       if (raw.isNotEmpty) return raw;
+      // Older records carry line timings only.
+      final rows = d['lines'];
+      if (rows is List) {
+        final out = <(int, String)>[];
+        for (final r in rows) {
+          if (r is! Map) continue;
+          final ms = r['time_ms'], text = '${r['text'] ?? ''}';
+          if (ms is! num || text.trim().isEmpty) continue;
+          out.add((ms.toInt(), text));
+        }
+        if (out.isNotEmpty) return timedLinesToLrc(out);
+      }
     }
   }
   return null;
