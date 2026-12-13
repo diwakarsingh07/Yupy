@@ -13,6 +13,7 @@ import '../log.dart';
 import '../mcp/config.dart';
 import '../media_session.dart';
 import '../music/eq.dart';
+import '../music/lyrics_providers.dart';
 import '../music/replay_gain.dart';
 import '../music/source.dart';
 import '../plugin/installer.dart';
@@ -547,6 +548,38 @@ class _LyricsCard extends StatelessWidget {
             ],
           ),
         ),
+        _rule(),
+        // Online lyrics providers, tried in this order when the music source has no lyrics.
+        SizedBox(
+          height: 56,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: tx(
+              context.l10n.settingsLyricsOnline,
+              13,
+              w: w600,
+              c: P.muted,
+            ),
+          ),
+        ),
+        for (final p in lyricsProviders) ...[
+          _rule(),
+          SizedBox(
+            height: 56,
+            child: Row(
+              children: [
+                Expanded(
+                  child: tx(p.name, 13, w: w600, c: P.muted),
+                ),
+                Toggle(
+                  value: app.lyricsProviderOn(p.id),
+                  onChanged: (v) =>
+                      app.update(() => app.setLyricsProvider(p.id, v)),
+                ),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

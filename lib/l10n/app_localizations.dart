@@ -952,6 +952,12 @@ abstract class AppLocalizations {
   /// **'歌词'**
   String get settingsLyrics;
 
+  /// No description provided for @settingsLyricsOnline.
+  ///
+  /// In zh, this message translates to:
+  /// **'在线歌词'**
+  String get settingsLyricsOnline;
+
   /// No description provided for @settingsPlayback.
   ///
   /// In zh, this message translates to:

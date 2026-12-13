@@ -146,6 +146,8 @@
   "settingsAbout": "About",
   "settingsAppearance": "Appearance",
   "settingsLyrics": "Lyrics",
+  "settingsLyricsOnline": "Online lyrics",
+  "@settingsLyricsOnline": { "description": "Heading over the online lyrics provider switches" },
   "settingsPlayback": "Playback",
   "settingsStorage": "Storage",
   "settingsAccentColor": "Accent Color",

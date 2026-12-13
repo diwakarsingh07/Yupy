@@ -430,6 +430,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsLyrics => 'เนื้อเพลง';
 
   @override
+  String get settingsLyricsOnline => 'เนื้อเพลงออนไลน์';
+
+  @override
   String get settingsPlayback => 'การเล่น';
 
   @override

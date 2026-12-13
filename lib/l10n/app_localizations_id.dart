@@ -431,6 +431,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsLyrics => 'Lirik';
 
   @override
+  String get settingsLyricsOnline => 'Lirik daring';
+
+  @override
   String get settingsPlayback => 'Pemutaran';
 
   @override

@@ -428,6 +428,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLyrics => '歌詞';
 
   @override
+  String get settingsLyricsOnline => 'オンライン歌詞';
+
+  @override
   String get settingsPlayback => '再生';
 
   @override

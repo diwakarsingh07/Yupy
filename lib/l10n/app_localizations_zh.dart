@@ -428,6 +428,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLyrics => '歌词';
 
   @override
+  String get settingsLyricsOnline => '在线歌词';
+
+  @override
   String get settingsPlayback => '播放';
 
   @override
@@ -2557,6 +2560,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsLyrics => '歌詞';
+
+  @override
+  String get settingsLyricsOnline => '線上歌詞';
 
   @override
   String get settingsPlayback => '播放';

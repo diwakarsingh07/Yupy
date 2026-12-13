@@ -430,6 +430,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsLyrics => 'Teksty';
 
   @override
+  String get settingsLyricsOnline => 'Teksty online';
+
+  @override
   String get settingsPlayback => 'Odtwarzanie';
 
   @override

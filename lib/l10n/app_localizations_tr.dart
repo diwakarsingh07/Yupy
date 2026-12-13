@@ -430,6 +430,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsLyrics => 'Şarkı Sözleri';
 
   @override
+  String get settingsLyricsOnline => 'Çevrimiçi şarkı sözleri';
+
+  @override
   String get settingsPlayback => 'Oynatma';
 
   @override

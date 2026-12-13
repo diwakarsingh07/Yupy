@@ -431,6 +431,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsLyrics => 'Songteksten';
 
   @override
+  String get settingsLyricsOnline => 'Songteksten online';
+
+  @override
   String get settingsPlayback => 'Afspelen';
 
   @override

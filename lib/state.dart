@@ -17,6 +17,7 @@ import 'library_pagination.dart';
 import 'music/local/local_index.dart';
 import 'music/local/local_source.dart';
 import 'music/lrc.dart' as lrc;
+import 'music/lyrics_providers.dart';
 import 'cache/audio_cache.dart';
 import 'cache/image_cache.dart';
 import 'cache/playlist_mutations.dart';
@@ -4661,6 +4662,34 @@ class AppState extends ChangeNotifier {
   }
 
   // ───── Lyrics ─────
+
+  /// Online lyrics providers that answer when the song's own source has none, stored in prefs.
+  List<String> get lyricsProviderIds {
+    final saved = _prefs()['lyricsProviders'];
+    if (saved is! List) return defaultLyricsProviders;
+    return [for (final e in saved) '$e'];
+  }
+
+  bool lyricsProviderOn(String id) => lyricsProviderIds.contains(id);
+
+  void setLyricsProvider(String id, bool on) {
+    final ids = lyricsProviderIds.toList();
+    if (on) {
+      if (!ids.contains(id)) ids.add(id);
+    } else {
+      ids.remove(id);
+    }
+    // Keep the order in [lyricsProviders], so the choice is about which ones run, not their order.
+    ids.sort((a, b) => _providerOrder(a).compareTo(_providerOrder(b)));
+    _savePrefs({'lyricsProviders': ids});
+    notifyListeners();
+  }
+
+  int _providerOrder(String id) {
+    final i = lyricsProviders.indexWhere((p) => p.id == id);
+    return i < 0 ? lyricsProviders.length : i;
+  }
+
   List<LyricLine> _lyrics = const [];
   m.Lyrics? _lyricsRaw;
   String? _lyricsKey;
@@ -4766,7 +4795,14 @@ class AppState extends ChangeNotifier {
           ? const m.Lyrics()
           : await getData(DataReq.lyrics(ref.source, ref.id));
       if (!currentRequest()) return;
-      _settleLyrics(t, l);
+      if (!l.isEmpty) {
+        _settleLyrics(t, l);
+        return;
+      }
+      // The source has no lyrics for this song: try the online providers.
+      final online = await _onlineLyrics(t);
+      if (!currentRequest()) return;
+      _settleLyrics(t, online ?? l);
     } catch (_) {
       // Lyrics are optional; treat a load failure as none
       if (currentRequest()) _settleLyrics(t, null);
@@ -4775,6 +4811,25 @@ class AppState extends ChangeNotifier {
         _lyricsRequests.remove(t.key);
       }
     }
+  }
+
+  /// Asks the enabled online providers for [t]'s lyrics.
+  Future<m.Lyrics?> _onlineLyrics(Track t) {
+    final ids = lyricsProviderIds;
+    if (ids.isEmpty) return Future.value(null);
+    final ref = t.ref;
+    return fetchOnlineLyrics(
+      LyricsQuery(
+        title: t.title,
+        artist: t.artist,
+        album: t.album,
+        durationMs: t.seconds * 1000,
+        videoId: ref != null && ref.source.toLowerCase().contains('youtube')
+            ? ref.id
+            : '',
+      ),
+      ids,
+    );
   }
 
   /// Marks the current track's lyrics request as settled and sends one

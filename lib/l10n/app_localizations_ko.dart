@@ -428,6 +428,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLyrics => '가사';
 
   @override
+  String get settingsLyricsOnline => '온라인 가사';
+
+  @override
   String get settingsPlayback => '재생';
 
   @override

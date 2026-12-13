@@ -430,6 +430,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsLyrics => 'Тексты песен';
 
   @override
+  String get settingsLyricsOnline => 'Тексты онлайн';
+
+  @override
   String get settingsPlayback => 'Воспроизведение';
 
   @override

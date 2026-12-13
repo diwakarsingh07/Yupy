@@ -430,6 +430,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsLyrics => 'Letras';
 
   @override
+  String get settingsLyricsOnline => 'Letras en línea';
+
+  @override
   String get settingsPlayback => 'Reproducción';
 
   @override

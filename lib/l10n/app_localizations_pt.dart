@@ -431,6 +431,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsLyrics => 'Letras';
 
   @override
+  String get settingsLyricsOnline => 'Letras online';
+
+  @override
   String get settingsPlayback => 'Reprodução';
 
   @override

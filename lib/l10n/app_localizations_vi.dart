@@ -431,6 +431,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsLyrics => 'Lời bài hát';
 
   @override
+  String get settingsLyricsOnline => 'Lời bài hát trực tuyến';
+
+  @override
   String get settingsPlayback => 'Phát nhạc';
 
   @override
