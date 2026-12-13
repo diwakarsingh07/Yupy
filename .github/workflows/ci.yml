@@ -169,6 +169,10 @@ jobs:
       DEVELOPER_DIR: ${{ matrix.os == 'macos' && '/Applications/Xcode_27.2.app/Contents/Developer' || '' }}
     steps:
       - uses: actions/checkout@v7
+      # The windows-2022 image has no unzip, and flutter-action's setup.sh needs it.
+      - name: Install unzip (Windows x64)
+        if: matrix.name == 'windows-x64'
+        run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         if: matrix.name != 'linux-arm64' && matrix.name != 'windows-arm64'
         with:
@@ -231,6 +235,18 @@ jobs:
         run: python scripts/verify-media-kit-libmpv.py "${{ matrix.arch }}" --build-root "build/windows/${{ matrix.arch }}"
       - if: matrix.os != 'macos'
         run: flutter build ${{ matrix.os }} --release
+      - name: Package Windows app
+        if: matrix.os == 'windows' && github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "build/windows/${{ matrix.arch }}/runner/Release/*" `
+            -DestinationPath "build/windows/${{ matrix.arch }}/Yupy-windows-${{ matrix.arch }}.zip"
+      - if: matrix.os == 'windows' && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-app-windows-${{ matrix.arch }}
+          path: build/windows/${{ matrix.arch }}/Yupy-windows-${{ matrix.arch }}.zip
+          compression-level: 0
       - name: Check Linux unwinder order
         if: matrix.os == 'linux'
         run: scripts/check-linux-unwind.sh "build/linux/${{ matrix.arch }}/release/bundle/yesplaymusic"
