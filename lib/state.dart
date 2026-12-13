@@ -132,6 +132,8 @@ class AppState extends ChangeNotifier {
 
   @override
   void notifyListeners() {
+    // Late async work (lyrics, scans) can finish after the app is torn down.
+    if (_disposed) return;
     super.notifyListeners();
     if (_playerStructureDirty) {
       _playerStructureDirty = false;
@@ -4799,10 +4801,13 @@ class AppState extends ChangeNotifier {
         _settleLyrics(t, l);
         return;
       }
-      // The source has no lyrics for this song: try the online providers.
+      // The source has no lyrics for this song: settle the empty result now so
+      // the lyrics tab stops waiting, then try the online providers and swap
+      // in their answer when it arrives.
+      _settleLyrics(t, null);
       final online = await _onlineLyrics(t);
-      if (!currentRequest()) return;
-      _settleLyrics(t, online ?? l);
+      if (online == null || !currentRequest()) return;
+      _settleLyrics(t, online);
     } catch (_) {
       // Lyrics are optional; treat a load failure as none
       if (currentRequest()) _settleLyrics(t, null);

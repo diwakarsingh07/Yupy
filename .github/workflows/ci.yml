@@ -235,18 +235,14 @@ jobs:
         run: python scripts/verify-media-kit-libmpv.py "${{ matrix.arch }}" --build-root "build/windows/${{ matrix.arch }}"
       - if: matrix.os != 'macos'
         run: flutter build ${{ matrix.os }} --release
-      - name: Package Windows app
-        if: matrix.os == 'windows' && github.event_name == 'workflow_dispatch'
-        shell: pwsh
-        run: |
-          Compress-Archive -Path "build/windows/${{ matrix.arch }}/runner/Release/*" `
-            -DestinationPath "build/windows/${{ matrix.arch }}/Yupy-windows-${{ matrix.arch }}.zip"
       - if: matrix.os == 'windows' && github.event_name == 'workflow_dispatch'
+        # Upload the Release folder itself, so the downloaded artifact holds
+        # YesPlayMusic.exe at the top level instead of a second zip.
         uses: actions/upload-artifact@v7
         with:
-          name: ci-app-windows-${{ matrix.arch }}
-          path: build/windows/${{ matrix.arch }}/Yupy-windows-${{ matrix.arch }}.zip
-          compression-level: 0
+          name: Yupy-windows-${{ matrix.arch }}
+          path: build/windows/${{ matrix.arch }}/runner/Release/
+          compression-level: 6
       - name: Check Linux unwinder order
         if: matrix.os == 'linux'
         run: scripts/check-linux-unwind.sh "build/linux/${{ matrix.arch }}/release/bundle/yesplaymusic"
