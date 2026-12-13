@@ -713,6 +713,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pluginTabOfficial => 'Официальные';
 
   @override
+  String get pluginTabCommunity => 'Сообщество';
+
+  @override
   String get pluginOpenDir => 'Открыть папку плагинов';
 
   @override

@@ -227,6 +227,7 @@
   "pluginInstallTitle": "ติดตั้งปลั๊กอิน",
   "pluginTabInstalled": "ติดตั้งแล้ว",
   "pluginTabOfficial": "ทางการ",
+  "pluginTabCommunity": "ชุมชน",
   "pluginOpenDir": "เปิดโฟลเดอร์ปลั๊กอิน",
   "pluginThirdPartyHint": "ปลั๊กอินภายนอกดูแลโดยผู้พัฒนาของแต่ละรายการ",
   "pluginDevDocs": "คู่มือพัฒนาปลั๊กอิน ›",

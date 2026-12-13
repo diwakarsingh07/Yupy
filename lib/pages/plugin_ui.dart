@@ -670,6 +670,101 @@ class OfficialPlugin {
   };
 }
 
+/// A community plugin, shown under "Community" on the plugins page.
+/// Names are the names in each plugin's own manifest, so they stay untranslated.
+class CommunityPlugin {
+  const CommunityPlugin(this.id, this.name, this.author, this.link);
+
+  /// The id in the plugin's plugin.json, used to tell whether it's installed.
+  final String id, name, author;
+
+  /// Install link: the plugin's GitHub repository.
+  final String link;
+}
+
+/// Community music plugins, checked against their repositories on 2026-12-13.
+/// Order: YouTube Music, the other music sources, then scrobbling.
+const communityPlugins = [
+  CommunityPlugin(
+    'ytmusic',
+    'YouTube Music',
+    'NZJ-Jimmy',
+    'github.com/NZJ-Jimmy/ypm-plugin-ytmusic',
+  ),
+  CommunityPlugin(
+    'lucas-tk1.youtube-music',
+    'YouTube Music',
+    'lucas-tk1',
+    'github.com/lucas-tk1/ypm-plugin-youtube-music',
+  ),
+  CommunityPlugin(
+    'netease',
+    '网易云音乐',
+    'lymzzyh',
+    'github.com/lymzzyh/ypm-plugin-netease',
+  ),
+  CommunityPlugin(
+    'netease',
+    '网易云音乐',
+    'limnea',
+    'github.com/limnea/ypm-plugin-netease',
+  ),
+  CommunityPlugin(
+    'netease',
+    '网易云音乐',
+    'aliuxq',
+    'github.com/aliuxq/ypm-plugin-netease',
+  ),
+  CommunityPlugin(
+    'youradoptyd.netease',
+    '网易云音乐',
+    'youradoptyd',
+    'github.com/youradoptyd/ypm-plugin-netease',
+  ),
+  CommunityPlugin(
+    'netease.lite',
+    '网易云音乐 · 简洁版',
+    'caril633',
+    'github.com/caril633/netease-music-plugin',
+  ),
+  CommunityPlugin(
+    'qqmusic',
+    'QQ音乐',
+    'lymzzyh',
+    'github.com/lymzzyh/ypm-plugin-qqmusic',
+  ),
+  CommunityPlugin(
+    'kugou-lite',
+    '酷狗音乐 Lite',
+    'lanyi233',
+    'github.com/lanyi233/ypm-plugin-kugoulite',
+  ),
+  CommunityPlugin(
+    'apple-music-catalog',
+    'Apple Music Catalog',
+    'Seeridia',
+    'github.com/Seeridia/ypm-plugin-apple-music/tree/main/plugin',
+  ),
+  CommunityPlugin(
+    'switch',
+    '音源网关',
+    'WooLeo1995',
+    'github.com/WooLeo1995/ypm-plugin-switch',
+  ),
+  CommunityPlugin(
+    'multisource',
+    '小林的音源扩展',
+    'Linmord',
+    'github.com/Linmord/ypm-plugin-lingaiyuelx',
+  ),
+  CommunityPlugin(
+    'lastfm-scrobbler',
+    'Last.fm 记录同步',
+    'PieJEed',
+    'github.com/PieJEed/ypm-plugin-lastfm-scrobbler/tree/main/plugin',
+  ),
+];
+
 const officialPlugins = [
   OfficialPlugin(
     'yesplaymusic.jellyfin',

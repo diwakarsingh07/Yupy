@@ -226,6 +226,7 @@
   "pluginInstallTitle": "플러그인 설치",
   "pluginTabInstalled": "설치됨",
   "pluginTabOfficial": "공식 플러그인",
+  "pluginTabCommunity": "커뮤니티",
   "pluginOpenDir": "플러그인 폴더 열기",
   "pluginThirdPartyHint": "비공식 플러그인은 각 개발자가 관리합니다",
   "pluginDevDocs": "플러그인 개발 문서 ›",

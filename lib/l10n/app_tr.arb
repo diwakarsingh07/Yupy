@@ -227,6 +227,7 @@
   "pluginInstallTitle": "Eklenti Yükle",
   "pluginTabInstalled": "Yüklü",
   "pluginTabOfficial": "Resmi",
+  "pluginTabCommunity": "Topluluk",
   "pluginOpenDir": "Eklenti Klasörünü Aç",
   "pluginThirdPartyHint": "Üçüncü taraf eklentiler kendi geliştiricileri tarafından sürdürülür",
   "pluginDevDocs": "Eklenti Geliştirme Belgeleri ›",

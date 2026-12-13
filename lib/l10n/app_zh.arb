@@ -387,6 +387,7 @@
   "pluginInstallTitle": "安装插件",
   "pluginTabInstalled": "已安装",
   "pluginTabOfficial": "官方插件",
+  "pluginTabCommunity": "社区",
   "pluginOpenDir": "打开插件目录",
   "pluginThirdPartyHint": "官方之外的插件由各自作者维护",
   "pluginDevDocs": "插件开发文档 ›",

@@ -713,6 +713,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pluginTabOfficial => 'Officieel';
 
   @override
+  String get pluginTabCommunity => 'Community';
+
+  @override
   String get pluginOpenDir => 'Plug-inmap openen';
 
   @override

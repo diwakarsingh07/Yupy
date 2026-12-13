@@ -700,6 +700,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pluginTabOfficial => 'Resmi';
 
   @override
+  String get pluginTabCommunity => 'Topluluk';
+
+  @override
   String get pluginOpenDir => 'Eklenti Klasörünü Aç';
 
   @override

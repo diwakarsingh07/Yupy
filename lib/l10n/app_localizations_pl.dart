@@ -712,6 +712,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pluginTabOfficial => 'Oficjalne';
 
   @override
+  String get pluginTabCommunity => 'Społeczność';
+
+  @override
   String get pluginOpenDir => 'Otwórz folder wtyczek';
 
   @override

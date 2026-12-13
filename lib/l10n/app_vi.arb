@@ -227,6 +227,7 @@
   "pluginInstallTitle": "Cài đặt plugin",
   "pluginTabInstalled": "Đã cài",
   "pluginTabOfficial": "Chính thức",
+  "pluginTabCommunity": "Cộng đồng",
   "pluginOpenDir": "Mở thư mục plugin",
   "pluginThirdPartyHint": "Plugin bên thứ ba do tác giả tương ứng duy trì",
   "pluginDevDocs": "Tài liệu phát triển plugin ›",

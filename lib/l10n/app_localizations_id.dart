@@ -699,6 +699,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get pluginTabOfficial => 'Resmi';
 
   @override
+  String get pluginTabCommunity => 'Komunitas';
+
+  @override
   String get pluginOpenDir => 'Buka folder plugin';
 
   @override

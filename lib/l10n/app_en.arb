@@ -226,6 +226,8 @@
   "pluginInstallTitle": "Install Plugin",
   "pluginTabInstalled": "Installed",
   "pluginTabOfficial": "Official",
+  "pluginTabCommunity": "Community",
+  "@pluginTabCommunity": { "description": "Tab on the plugins page that lists community plugins" },
   "pluginOpenDir": "Open Plugins Folder",
   "pluginThirdPartyHint": "Third-party plugins are maintained by their respective authors",
   "pluginDevDocs": "Plugin Documentation ›",

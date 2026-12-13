@@ -1584,9 +1584,11 @@ class _PluginsTab extends StatefulWidget {
   State<_PluginsTab> createState() => _PluginsTabState();
 }
 
+/// Which list the plugins page shows.
+enum _PluginsView { installed, official, community }
+
 class _PluginsTabState extends State<_PluginsTab> {
-  /// false: installed; true: official plugins.
-  bool _official = false;
+  _PluginsView _view = _PluginsView.installed;
 
   @override
   void initState() {
@@ -1650,15 +1652,22 @@ class _PluginsTabState extends State<_PluginsTab> {
                 _TextTab(
                   label: context.l10n.pluginTabInstalled,
                   count: installed,
-                  selected: !_official,
-                  onTap: () => setState(() => _official = false),
+                  selected: _view == _PluginsView.installed,
+                  onTap: () => setState(() => _view = _PluginsView.installed),
                 ),
                 const SizedBox(width: 32),
                 _TextTab(
                   label: context.l10n.pluginTabOfficial,
                   count: officialPlugins.length,
-                  selected: _official,
-                  onTap: () => setState(() => _official = true),
+                  selected: _view == _PluginsView.official,
+                  onTap: () => setState(() => _view = _PluginsView.official),
+                ),
+                const SizedBox(width: 32),
+                _TextTab(
+                  label: context.l10n.pluginTabCommunity,
+                  count: communityPlugins.length,
+                  selected: _view == _PluginsView.community,
+                  onTap: () => setState(() => _view = _PluginsView.community),
                 ),
                 const Spacer(),
                 Btn(
@@ -1677,8 +1686,10 @@ class _PluginsTabState extends State<_PluginsTab> {
               ],
             ),
             const SizedBox(height: 20),
-            if (_official)
+            if (_view == _PluginsView.official)
               const _OfficialGrid()
+            else if (_view == _PluginsView.community)
+              const _CommunityGrid()
             else
               for (var i = 0; i < cards.length; i += 2) ...[
                 if (i > 0) const SizedBox(height: 16),
@@ -1845,6 +1856,100 @@ class _OfficialCard extends StatelessWidget {
           tx(o.name, 16, w: w600),
           const SizedBox(height: 4),
           tx(o.descOf(context.l10n), 13, w: w500, c: P.faint),
+        ],
+      ),
+    );
+  }
+}
+
+/// Community plugins: three per row, each installed from its own GitHub repository.
+class _CommunityGrid extends StatelessWidget {
+  const _CommunityGrid();
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final ids = {
+      for (final s in app.plugins) s.id,
+      for (final m in app.disabledPlugins.values) m.id,
+    };
+    final cards = <Widget>[
+      for (final c in communityPlugins)
+        _CommunityCard(plugin: c, installed: ids.contains(c.id)),
+    ];
+    return Column(
+      children: [
+        for (var i = 0; i < cards.length; i += 3) ...[
+          if (i > 0) const SizedBox(height: 16),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var j = i; j < i + 3; j++) ...[
+                  if (j > i) const SizedBox(width: 16),
+                  Expanded(
+                    child: j < cards.length
+                        ? cards[j]
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _CommunityCard extends StatelessWidget {
+  const _CommunityCard({required this.plugin, required this.installed});
+  final CommunityPlugin plugin;
+  final bool installed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = plugin;
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: squircle(24, color: P.surface),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PluginIcon(id: c.id, name: c.name),
+              const Spacer(),
+              if (installed)
+                SizedBox(
+                  height: 32,
+                  child: Row(
+                    children: [
+                      Ico('check', size: 16, color: P.faint),
+                      const SizedBox(width: 4),
+                      tx(
+                        context.l10n.pluginTabInstalled,
+                        13,
+                        w: w500,
+                        c: P.faint,
+                      ),
+                    ],
+                  ),
+                )
+              else
+                Btn(
+                  label: context.l10n.actionInstall,
+                  size: BtnSize.s,
+                  kind: BtnKind.primary,
+                  onTap: () => showInstallPlugin(context, link: c.link),
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          tx(c.name, 16, w: w600),
+          const SizedBox(height: 4),
+          tx(c.author, 13, w: w500, c: P.faint),
         ],
       ),
     );

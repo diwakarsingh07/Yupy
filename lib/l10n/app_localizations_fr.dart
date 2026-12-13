@@ -718,6 +718,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pluginTabOfficial => 'Officiels';
 
   @override
+  String get pluginTabCommunity => 'Communauté';
+
+  @override
   String get pluginOpenDir => 'Ouvrir le dossier des plugins';
 
   @override

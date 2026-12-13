@@ -696,6 +696,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pluginTabOfficial => 'ทางการ';
 
   @override
+  String get pluginTabCommunity => 'ชุมชน';
+
+  @override
   String get pluginOpenDir => 'เปิดโฟลเดอร์ปลั๊กอิน';
 
   @override

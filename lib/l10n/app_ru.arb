@@ -226,6 +226,7 @@
   "pluginInstallTitle": "Установить плагин",
   "pluginTabInstalled": "Установленные",
   "pluginTabOfficial": "Официальные",
+  "pluginTabCommunity": "Сообщество",
   "pluginOpenDir": "Открыть папку плагинов",
   "pluginThirdPartyHint": "Сторонние плагины поддерживаются их авторами",
   "pluginDevDocs": "Документация плагинов ›",

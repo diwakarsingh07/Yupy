@@ -693,6 +693,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pluginTabOfficial => '公式プラグイン';
 
   @override
+  String get pluginTabCommunity => 'コミュニティ';
+
+  @override
   String get pluginOpenDir => 'プラグインフォルダを開く';
 
   @override

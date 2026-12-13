@@ -226,6 +226,7 @@
   "pluginInstallTitle": "Plugin installieren",
   "pluginTabInstalled": "Installiert",
   "pluginTabOfficial": "Offiziell",
+  "pluginTabCommunity": "Community",
   "pluginOpenDir": "Plugin-Ordner öffnen",
   "pluginThirdPartyHint": "Drittanbieter-Plugins werden von ihren jeweiligen Autoren gepflegt",
   "pluginDevDocs": "Plugin-Dokumentation ›",
