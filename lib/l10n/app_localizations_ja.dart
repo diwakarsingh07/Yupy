@@ -452,6 +452,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsMiniLyric => 'ミニプレイヤーに常に歌詞を表示';
 
   @override
+  String get settingsLyricsMotion => '歌詞の動き';
+
+  @override
+  String get lyricsMotionOff => 'オフ';
+
+  @override
+  String get lyricsMotionBounce => 'バウンス';
+
+  @override
+  String get lyricsMotionDance => 'ダンス';
+
+  @override
   String get settingsKeepRunning => 'ウィンドウを閉じてもバックグラウンドで実行';
 
   @override

@@ -733,6 +733,7 @@ class _LyricsState extends State<_Lyrics> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final app = context.app;
     final mode = app.lyricMode;
+    final motion = app.lyricsMotion;
     final ls = app.lyricLines;
     if (ls.isEmpty) return const SizedBox.shrink();
     final playing = app.lyricIndex;
@@ -827,6 +828,7 @@ class _LyricsState extends State<_Lyrics> with SingleTickerProviderStateMixin {
                       width: maxW,
                       top: geometry.top(i, activeRow: activeRow) - offset,
                       child: _LyricRow(
+                        motion: motion,
                         main: geometry.mainText(i),
                         sub: geometry.subText(i),
                         distance: playing >= 0
@@ -857,6 +859,7 @@ class _LyricsState extends State<_Lyrics> with SingleTickerProviderStateMixin {
 
 class _LyricRow extends StatelessWidget {
   const _LyricRow({
+    required this.motion,
     required this.main,
     required this.sub,
     required this.distance,
@@ -869,6 +872,9 @@ class _LyricRow extends StatelessWidget {
     required this.mainHeight,
     required this.onTap,
   });
+
+  /// How the singing line moves. [LyricsMotion.off] keeps the old fade and size change.
+  final LyricsMotion motion;
 
   final String main;
   final String? sub;
@@ -901,21 +907,25 @@ class _LyricRow extends StatelessWidget {
         duration: const Duration(milliseconds: 260),
         opacity: h && distance != 0 ? math.max(base, 0.75) : base,
         child: TweenAnimationBuilder<double>(
-          // 0 = other lines, 1 = current line
+          // 0 = other lines, 1 = current line. Bounce and dance overshoot, so the line springs a bit.
           tween: Tween(end: current ? 1 : 0),
-          duration: const Duration(milliseconds: 520),
-          curve: Curves.easeOutCubic,
+          duration: Duration(
+            milliseconds: motion == LyricsMotion.dance ? 640 : 520,
+          ),
+          curve: motion == LyricsMotion.off
+              ? Curves.easeOutCubic
+              : const SpringCurve(bounce: 0.35),
           builder: (_, k, _) {
             // Scale only the painting, not the layout: line breaks always match the current line
             final km = small + (1 - small) * k;
             final ks = subSmall + (1 - subSmall) * k;
+            final style = ts(size, w: w900, f: F.wide, c: white, h: 1.1);
             final lyric = Transform.scale(
               scale: km,
               alignment: Alignment.topLeft,
-              child: CjkText(
-                main,
-                style: ts(size, w: w900, f: F.wide, c: white, h: 1.1),
-              ),
+              child: motion == LyricsMotion.dance && current
+                  ? _DanceText(text: main, style: style)
+                  : CjkText(main, style: style),
             );
             final s = sub;
             if (s == null) return lyric;
@@ -941,6 +951,103 @@ class _LyricRow extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+/// Lyrics that dance: the line is split into words (or single CJK characters) and
+/// each one brightens in turn, from dim to full white. Only the color changes, so the
+/// line breaks and the row height stay the same as plain text.
+class _DanceText extends StatefulWidget {
+  const _DanceText({required this.text, required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  State<_DanceText> createState() => _DanceTextState();
+}
+
+class _DanceTextState extends State<_DanceText>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c;
+  late final List<TextSpan> _spans;
+
+  /// Tokens that animate; spaces stay fully transparent so they never flash.
+  static final _cjk = RegExp(r'[\u2E80-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]');
+
+  @override
+  void initState() {
+    super.initState();
+    _spans = [for (final t in _tokens(widget.text)) TextSpan(text: t)];
+    final words = _spans.where((s) => s.text!.trim().isNotEmpty).length;
+    final ms = (300 + words * 110).clamp(500, 1800);
+    _c = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: ms),
+    )..forward();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  static List<String> _tokens(String s) {
+    final out = <String>[];
+    final buf = StringBuffer();
+    void flush() {
+      if (buf.isNotEmpty) {
+        out.add(buf.toString());
+        buf.clear();
+      }
+    }
+
+    for (final r in s.runes) {
+      final c = String.fromCharCode(r);
+      if (c.trim().isEmpty || _cjk.hasMatch(c)) {
+        flush();
+        out.add(c);
+      } else {
+        buf.write(c);
+      }
+    }
+    flush();
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final base = widget.style.color ?? white;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (_, _) {
+        final words = _spans.where((s) => s.text!.trim().isNotEmpty).length;
+        // Each word starts a little later, and all of them end in the last 40%.
+        final stagger = words == 0 ? 0.0 : 0.6 / words;
+        var seen = 0;
+        final children = <TextSpan>[];
+        for (final s in _spans) {
+          if (s.text!.trim().isEmpty) {
+            children.add(s);
+            continue;
+          }
+          final p = ((_c.value - seen * stagger) / 0.4).clamp(0.0, 1.0);
+          seen++;
+          children.add(
+            TextSpan(
+              text: s.text,
+              style: TextStyle(
+                color: base.withValues(
+                  alpha: 0.3 + 0.7 * Curves.easeOut.transform(p),
+                ),
+              ),
+            ),
+          );
+        }
+        return CjkText.rich(TextSpan(style: widget.style, children: children));
+      },
     );
   }
 }

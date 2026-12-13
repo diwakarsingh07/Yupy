@@ -53,6 +53,9 @@ enum NpTab { lyrics, queue, similar, comments }
 
 enum LyricMode { original, both, trans }
 
+/// How the singing line moves: still, a spring bounce, or a word-by-word dance.
+enum LyricsMotion { off, bounce, dance }
+
 enum LoopMode { off, all, one }
 
 /// Default tab opened when entering the Library page.
@@ -4881,6 +4884,19 @@ class AppState extends ChangeNotifier {
       if (savedStart != null && savedStart.startsWith('/library'))
         'start': defaultLibraryPath,
     });
+    notifyListeners();
+  }
+
+  /// Motion of the singing line in Now Playing. Defaults to the spring bounce.
+  LyricsMotion _lyricsMotion = LyricsMotion.values.firstWhere(
+    (m) => m.name == _prefs()['lyricsMotion'],
+    orElse: () => LyricsMotion.bounce,
+  );
+  LyricsMotion get lyricsMotion => _lyricsMotion;
+  void setLyricsMotion(LyricsMotion m) {
+    if (_lyricsMotion == m) return;
+    _lyricsMotion = m;
+    _savePrefs({'lyricsMotion': m.name});
     notifyListeners();
   }
 

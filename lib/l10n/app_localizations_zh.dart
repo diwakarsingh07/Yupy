@@ -452,6 +452,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsMiniLyric => '迷你播放器始终显示歌词';
 
   @override
+  String get settingsLyricsMotion => '歌词动效';
+
+  @override
+  String get lyricsMotionOff => '关闭';
+
+  @override
+  String get lyricsMotionBounce => '弹跳';
+
+  @override
+  String get lyricsMotionDance => '舞动';
+
+  @override
   String get settingsKeepRunning => '关闭窗口后继续在后台运行';
 
   @override
@@ -2584,6 +2596,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsMiniLyric => '迷你播放器一律顯示歌詞';
+
+  @override
+  String get settingsLyricsMotion => '歌詞動效';
+
+  @override
+  String get lyricsMotionOff => '關閉';
+
+  @override
+  String get lyricsMotionBounce => '彈跳';
+
+  @override
+  String get lyricsMotionDance => '舞動';
 
   @override
   String get settingsKeepRunning => '關閉視窗後繼續在背景執行';

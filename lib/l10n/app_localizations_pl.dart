@@ -454,6 +454,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsMiniLyric => 'Zawsze pokazuj tekst w miniodtwarzaczu';
 
   @override
+  String get settingsLyricsMotion => 'Animacja tekstu';
+
+  @override
+  String get lyricsMotionOff => 'Wyłączona';
+
+  @override
+  String get lyricsMotionBounce => 'Odbicie';
+
+  @override
+  String get lyricsMotionDance => 'Taniec';
+
+  @override
   String get settingsKeepRunning => 'Działaj w tle po zamknięciu okna';
 
   @override

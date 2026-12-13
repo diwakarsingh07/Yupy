@@ -455,6 +455,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsMiniLyric => 'Selalu tampilkan lirik di pemutar mini';
 
   @override
+  String get settingsLyricsMotion => 'Animasi lirik';
+
+  @override
+  String get lyricsMotionOff => 'Mati';
+
+  @override
+  String get lyricsMotionBounce => 'Memantul';
+
+  @override
+  String get lyricsMotionDance => 'Menari';
+
+  @override
   String get settingsKeepRunning =>
       'Tetap berjalan di latar belakang saat jendela ditutup';
 

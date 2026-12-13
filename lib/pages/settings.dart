@@ -527,8 +527,26 @@ class _LyricsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = context.app;
+    final l = context.l10n;
     return Column(
       children: [
+        _row(
+          56,
+          l.settingsLyricsMotion,
+          _Pick(
+            label: _lyricsMotionName(l, app.lyricsMotion),
+            items: [
+              for (final m in LyricsMotion.values)
+                MenuItem(
+                  '',
+                  _lyricsMotionName(l, m),
+                  checked: app.lyricsMotion == m,
+                  onTap: () => app.setLyricsMotion(m),
+                ),
+            ],
+          ),
+        ),
+        _rule(),
         SizedBox(
           height: 56,
           child: Row(
@@ -584,6 +602,12 @@ class _LyricsCard extends StatelessWidget {
     );
   }
 }
+
+String _lyricsMotionName(AppLocalizations l, LyricsMotion m) => switch (m) {
+  LyricsMotion.off => l.lyricsMotionOff,
+  LyricsMotion.bounce => l.lyricsMotionBounce,
+  LyricsMotion.dance => l.lyricsMotionDance,
+};
 
 class _Playback extends StatelessWidget {
   const _Playback();

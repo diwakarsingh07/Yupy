@@ -456,6 +456,18 @@ class AppLocalizationsVi extends AppLocalizations {
       'Luôn hiện lời bài hát trên trình phát thu gọn';
 
   @override
+  String get settingsLyricsMotion => 'Hiệu ứng lời bài hát';
+
+  @override
+  String get lyricsMotionOff => 'Tắt';
+
+  @override
+  String get lyricsMotionBounce => 'Nảy';
+
+  @override
+  String get lyricsMotionDance => 'Nhảy';
+
+  @override
   String get settingsKeepRunning => 'Tiếp tục chạy nền khi đóng cửa sổ';
 
   @override

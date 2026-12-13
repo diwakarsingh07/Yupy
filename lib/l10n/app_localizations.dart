@@ -1000,6 +1000,30 @@ abstract class AppLocalizations {
   /// **'迷你播放器始终显示歌词'**
   String get settingsMiniLyric;
 
+  /// Settings picker: how the singing line moves in Now Playing (off, spring bounce, word-by-word dance)
+  ///
+  /// In zh, this message translates to:
+  /// **'歌词动效'**
+  String get settingsLyricsMotion;
+
+  /// No description provided for @lyricsMotionOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭'**
+  String get lyricsMotionOff;
+
+  /// No description provided for @lyricsMotionBounce.
+  ///
+  /// In zh, this message translates to:
+  /// **'弹跳'**
+  String get lyricsMotionBounce;
+
+  /// No description provided for @lyricsMotionDance.
+  ///
+  /// In zh, this message translates to:
+  /// **'舞动'**
+  String get lyricsMotionDance;
+
   /// Settings toggle: closing the window hides it and the app keeps running (macOS: reopen from the Dock; Windows: from the tray icon; Linux: hides to the tray icon when the desktop has one, otherwise the window is minimized)
   ///
   /// In zh, this message translates to:

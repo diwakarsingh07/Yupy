@@ -454,6 +454,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsMiniLyric => 'Всегда показывать текст в мини-плеере';
 
   @override
+  String get settingsLyricsMotion => 'Анимация текста';
+
+  @override
+  String get lyricsMotionOff => 'Выкл.';
+
+  @override
+  String get lyricsMotionBounce => 'Отскок';
+
+  @override
+  String get lyricsMotionDance => 'Танец';
+
+  @override
   String get settingsKeepRunning => 'Работать в фоне после закрытия окна';
 
   @override

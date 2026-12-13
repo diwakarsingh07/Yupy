@@ -455,6 +455,18 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsMiniLyric => 'Songtekst altijd tonen in minispeler';
 
   @override
+  String get settingsLyricsMotion => 'Songtekstanimatie';
+
+  @override
+  String get lyricsMotionOff => 'Uit';
+
+  @override
+  String get lyricsMotionBounce => 'Stuiteren';
+
+  @override
+  String get lyricsMotionDance => 'Dans';
+
+  @override
   String get settingsKeepRunning =>
       'Op de achtergrond blijven draaien na sluiten';
 

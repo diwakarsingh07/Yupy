@@ -452,6 +452,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsMiniLyric => '미니 플레이어에 항상 가사 표시';
 
   @override
+  String get settingsLyricsMotion => '가사 움직임';
+
+  @override
+  String get lyricsMotionOff => '끔';
+
+  @override
+  String get lyricsMotionBounce => '바운스';
+
+  @override
+  String get lyricsMotionDance => '댄스';
+
+  @override
   String get settingsKeepRunning => '창을 닫아도 백그라운드에서 계속 실행';
 
   @override

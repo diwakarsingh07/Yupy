@@ -455,6 +455,18 @@ class AppLocalizationsTr extends AppLocalizations {
       'Mini oynatıcıda şarkı sözlerini her zaman göster';
 
   @override
+  String get settingsLyricsMotion => 'Şarkı sözü hareketi';
+
+  @override
+  String get lyricsMotionOff => 'Kapalı';
+
+  @override
+  String get lyricsMotionBounce => 'Zıplama';
+
+  @override
+  String get lyricsMotionDance => 'Dans';
+
+  @override
   String get settingsKeepRunning =>
       'Pencere kapatıldığında arka planda çalışmaya devam et';
 

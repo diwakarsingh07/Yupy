@@ -455,6 +455,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMiniLyric => 'Always show lyrics in mini player';
 
   @override
+  String get settingsLyricsMotion => 'Lyrics motion';
+
+  @override
+  String get lyricsMotionOff => 'Off';
+
+  @override
+  String get lyricsMotionBounce => 'Bounce';
+
+  @override
+  String get lyricsMotionDance => 'Dance';
+
+  @override
   String get settingsKeepRunning => 'Keep running after closing window';
 
   @override

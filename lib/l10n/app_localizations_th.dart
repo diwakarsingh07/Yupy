@@ -454,6 +454,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsMiniLyric => 'แสดงเนื้อเพลงบนมินิเพลเยอร์ตลอดเวลา';
 
   @override
+  String get settingsLyricsMotion => 'แอนิเมชันเนื้อเพลง';
+
+  @override
+  String get lyricsMotionOff => 'ปิด';
+
+  @override
+  String get lyricsMotionBounce => 'เด้ง';
+
+  @override
+  String get lyricsMotionDance => 'เต้น';
+
+  @override
   String get settingsKeepRunning => 'ทำงานต่อในพื้นหลังเมื่อปิดหน้าต่าง';
 
   @override

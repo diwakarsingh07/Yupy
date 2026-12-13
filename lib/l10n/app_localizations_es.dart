@@ -455,6 +455,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Mostrar siempre la letra en el minirreproductor';
 
   @override
+  String get settingsLyricsMotion => 'Animación de la letra';
+
+  @override
+  String get lyricsMotionOff => 'Desactivada';
+
+  @override
+  String get lyricsMotionBounce => 'Rebote';
+
+  @override
+  String get lyricsMotionDance => 'Baile';
+
+  @override
   String get settingsKeepRunning =>
       'Seguir en segundo plano al cerrar la ventana';
 

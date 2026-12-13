@@ -191,6 +191,11 @@
   },
   "langSystem": "跟随系统",
   "settingsMiniLyric": "迷你播放器始终显示歌词",
+  "settingsLyricsMotion": "歌词动效",
+  "@settingsLyricsMotion": { "description": "Settings picker: how the singing line moves in Now Playing (off, spring bounce, word-by-word dance)" },
+  "lyricsMotionOff": "关闭",
+  "lyricsMotionBounce": "弹跳",
+  "lyricsMotionDance": "舞动",
   "@settingsMiniLyric": {
     "description": "Settings toggle: on, the mini player always shows the current lyric; off, only while hovering its progress bar"
   },

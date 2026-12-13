@@ -456,6 +456,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Toujours afficher les paroles dans le mini-lecteur';
 
   @override
+  String get settingsLyricsMotion => 'Animation des paroles';
+
+  @override
+  String get lyricsMotionOff => 'Désactivée';
+
+  @override
+  String get lyricsMotionBounce => 'Rebond';
+
+  @override
+  String get lyricsMotionDance => 'Danse';
+
+  @override
   String get settingsKeepRunning =>
       'Continuer en arrière-plan après la fermeture';
 
