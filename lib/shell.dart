@@ -988,11 +988,7 @@ class _Seg extends StatelessWidget {
             duration: fast,
             width: width,
             height: 64,
-            decoration: squircle(
-              22,
-              color: hover ? pal.hover : pal.floating,
-              side: BorderSide(color: wa(0.12)),
-            ),
+            decoration: squircle(22, color: hover ? pal.hover : pal.floating),
             child: child,
           ),
         ),
