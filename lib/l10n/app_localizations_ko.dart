@@ -2196,4 +2196,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get storageRecentCache => '최근 재생곡 유지';
+
+  @override
+  String get navDownloads => '다운로드';
+
+  @override
+  String get downloadsEmptyTitle => '아직 다운로드한 곡이 없습니다';
+
+  @override
+  String get downloadsEmptyHint => '곡 메뉴에서 \'다운로드\'를 선택하면 음악과 가사를 저장합니다.';
+
+  @override
+  String get downloadsLyrics => '가사';
 }

@@ -3246,8 +3246,12 @@ class AppState extends ChangeNotifier {
         // Saved songs play from their own file
         if (downloads.has(ref.key)) continue;
         final src = sources[ref.source];
-        if (src == null || !src.can(Op.stream)) continue;
-        // Lyrics: the source result is cached on disk, so the lyrics tab opens at once
+        if (src == null) continue;
+        // Lyrics: cache the source result, or the online lyrics when the source has none. This runs
+        // for every recent song, including ones whose audio is already cached, so the lyrics tab
+        // opens at once and works offline later.
+        final ui = Track.of(ref);
+        var needOnline = true;
         if (src.can(Op.lyrics)) {
           final req = DataReq.lyrics(ref.source, ref.id);
           if (peekData(req) == null) {
@@ -3256,7 +3260,16 @@ class AppState extends ChangeNotifier {
             } catch (_) {}
             if (_disposed || !playing) return;
           }
+          final l = peekData(req);
+          if (l != null && !l.isEmpty) needOnline = false;
         }
+        if (needOnline) {
+          try {
+            await _onlineLyrics(ui);
+          } catch (_) {}
+          if (_disposed || !playing) return;
+        }
+        if (!src.can(Op.stream)) continue;
         // Never compete with the download of the song being played
         final userKey = _cachingAudioKey;
         if (userKey != null) {
@@ -4881,8 +4894,16 @@ class AppState extends ChangeNotifier {
     final ref = t.ref;
     if (ref == null) return false;
     final src = sources[ref.source];
-    if (src == null || !src.can(Op.lyrics)) return false;
-    final cached = peekData(DataReq.lyrics(ref.source, ref.id));
+    m.Lyrics? cached;
+    if (src != null && src.can(Op.lyrics)) {
+      cached = peekData(DataReq.lyrics(ref.source, ref.id));
+    }
+    if (cached == null) {
+      final raw = cache.peek(_onlineLyricsKey(t), Policies.lyrics)?.data;
+      if (raw is String && raw.trim().isNotEmpty) {
+        cached = m.Lyrics(lrc: raw);
+      }
+    }
     if (cached == null) return false;
     _lyricsRaw = cached;
     _lyrics = _parseLyrics(cached);
@@ -4971,12 +4992,25 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  /// Asks the enabled online providers for [t]'s lyrics.
-  Future<m.Lyrics?> _onlineLyrics(Track t) {
+  /// Where online lyrics for [t] are kept: in the API cache as plain LRC text.
+  static String _onlineLyricsKey(Track t) => 'online@lyrics/${t.key}';
+
+  /// Online lyrics found earlier for [t], from memory or disk; null when none are cached.
+  Future<m.Lyrics?> _cachedOnlineLyrics(Track t) async {
+    final e = await cache.read(_onlineLyricsKey(t), Policies.lyrics);
+    final raw = e?.data;
+    return raw is String && raw.trim().isNotEmpty ? m.Lyrics(lrc: raw) : null;
+  }
+
+  /// Asks the enabled online providers for [t]'s lyrics. Found lyrics stay in the API cache, so
+  /// they show again without the network.
+  Future<m.Lyrics?> _onlineLyrics(Track t) async {
+    final cached = await _cachedOnlineLyrics(t);
+    if (cached != null) return cached;
     final ids = lyricsProviderIds;
-    if (ids.isEmpty) return Future.value(null);
+    if (ids.isEmpty) return null;
     final ref = t.ref;
-    return fetchOnlineLyrics(
+    final l = await fetchOnlineLyrics(
       LyricsQuery(
         title: t.title,
         artist: t.artist,
@@ -4988,6 +5022,10 @@ class AppState extends ChangeNotifier {
       ),
       ids,
     );
+    if (l != null && !l.isEmpty) {
+      cache.put(_onlineLyricsKey(t), Policies.lyrics, _lyricsToLrc(l));
+    }
+    return l;
   }
 
   /// Marks the current track's lyrics request as settled and sends one

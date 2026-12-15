@@ -1573,5 +1573,13 @@
   "storageClearDownloads": "移除全部下载",
   "@storageClearDownloads": {"description": "Button that removes all downloaded songs"},
   "storageRecentCache": "缓存最近播放",
-  "@storageRecentCache": {"description": "Settings label for how many recently played songs stay cached"}
+  "@storageRecentCache": {"description": "Settings label for how many recently played songs stay cached"},
+  "navDownloads": "下载",
+  "@navDownloads": {"description": "Sidebar button and page title for downloaded songs"},
+  "downloadsEmptyTitle": "还没有下载的歌曲",
+  "@downloadsEmptyTitle": {"description": "Empty state title on the Downloads page"},
+  "downloadsEmptyHint": "在歌曲菜单中选择“下载”，即可保存音乐和歌词。",
+  "@downloadsEmptyHint": {"description": "Empty state hint on the Downloads page, telling how to download a song"},
+  "downloadsLyrics": "歌词",
+  "@downloadsLyrics": {"description": "Tag on a downloaded song that has lyrics saved"}
 }

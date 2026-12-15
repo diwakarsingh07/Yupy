@@ -10,6 +10,7 @@ import 'l10n/l10n.dart';
 import 'menus.dart';
 import 'pages/album.dart';
 import 'pages/coverflow.dart';
+import 'pages/downloads.dart';
 import 'pages/library.dart';
 import 'pages/now_playing.dart';
 import 'pages/plugin_dialog_layer.dart';
@@ -704,6 +705,8 @@ class PageHost extends StatelessWidget {
         );
       case 'album' when seg.length > 2:
         return AlbumPage(id: Uri.decodeComponent(seg[2]));
+      case 'downloads':
+        return const DownloadsPage();
       case 'settings':
         return const SettingsPage();
       case 'profile':
@@ -816,6 +819,13 @@ class Rail extends StatelessWidget {
                   context.l10n.navSearch,
                   on('/search'),
                   () => app.goTab(3),
+                ),
+                const SizedBox(height: 8),
+                _NavBtn(
+                  'download',
+                  context.l10n.navDownloads,
+                  on('/downloads'),
+                  () => app.go('/downloads'),
                 ),
                 const Spacer(),
                 _NavBtn(

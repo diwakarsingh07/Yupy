@@ -661,5 +661,9 @@
   "downloadsCleared": "모든 다운로드 삭제됨",
   "storageDownloads": "다운로드",
   "storageClearDownloads": "모든 다운로드 삭제",
-  "storageRecentCache": "최근 재생곡 유지"
+  "storageRecentCache": "최근 재생곡 유지",
+  "navDownloads": "다운로드",
+  "downloadsEmptyTitle": "아직 다운로드한 곡이 없습니다",
+  "downloadsEmptyHint": "곡 메뉴에서 '다운로드'를 선택하면 음악과 가사를 저장합니다.",
+  "downloadsLyrics": "가사"
 }

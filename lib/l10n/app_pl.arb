@@ -673,5 +673,9 @@
   "downloadsCleared": "Usunięto pobrania",
   "storageDownloads": "Pobrane",
   "storageClearDownloads": "Usuń wszystkie pobrania",
-  "storageRecentCache": "Zachowuj ostatnio odtwarzane"
+  "storageRecentCache": "Zachowuj ostatnio odtwarzane",
+  "navDownloads": "Pobrane",
+  "downloadsEmptyTitle": "Brak pobranych utworów",
+  "downloadsEmptyHint": "Wybierz Pobierz w menu utworu, aby zapisać muzykę i tekst.",
+  "downloadsLyrics": "Tekst"
 }

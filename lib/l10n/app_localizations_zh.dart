@@ -2182,6 +2182,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get storageRecentCache => '缓存最近播放';
+
+  @override
+  String get navDownloads => '下载';
+
+  @override
+  String get downloadsEmptyTitle => '还没有下载的歌曲';
+
+  @override
+  String get downloadsEmptyHint => '在歌曲菜单中选择“下载”，即可保存音乐和歌词。';
+
+  @override
+  String get downloadsLyrics => '歌词';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4361,4 +4373,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get storageRecentCache => '快取最近播放';
+
+  @override
+  String get navDownloads => '下載';
+
+  @override
+  String get downloadsEmptyTitle => '還沒有下載的歌曲';
+
+  @override
+  String get downloadsEmptyHint => '在歌曲選單中選擇「下載」，即可儲存音樂和歌詞。';
+
+  @override
+  String get downloadsLyrics => '歌詞';
 }

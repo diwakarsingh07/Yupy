@@ -2233,4 +2233,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get storageRecentCache => 'Simpan lagu terakhir diputar';
+
+  @override
+  String get navDownloads => 'Unduhan';
+
+  @override
+  String get downloadsEmptyTitle => 'Belum ada unduhan';
+
+  @override
+  String get downloadsEmptyHint =>
+      'Pilih Unduh di menu lagu untuk menyimpan musik dan liriknya.';
+
+  @override
+  String get downloadsLyrics => 'Lirik';
 }

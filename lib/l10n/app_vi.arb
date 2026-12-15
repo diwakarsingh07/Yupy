@@ -673,5 +673,9 @@
   "downloadsCleared": "Đã xóa các bản tải",
   "storageDownloads": "Bản tải xuống",
   "storageClearDownloads": "Xóa tất cả bản tải",
-  "storageRecentCache": "Lưu bài gần đây"
+  "storageRecentCache": "Lưu bài gần đây",
+  "navDownloads": "Tải xuống",
+  "downloadsEmptyTitle": "Chưa có bài hát tải xuống",
+  "downloadsEmptyHint": "Chọn Tải xuống trong menu bài hát để lưu nhạc và lời bài hát.",
+  "downloadsLyrics": "Lời bài hát"
 }

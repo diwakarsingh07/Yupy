@@ -3927,6 +3927,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'缓存最近播放'**
   String get storageRecentCache;
+
+  /// Sidebar button and page title for downloaded songs
+  ///
+  /// In zh, this message translates to:
+  /// **'下载'**
+  String get navDownloads;
+
+  /// Empty state title on the Downloads page
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有下载的歌曲'**
+  String get downloadsEmptyTitle;
+
+  /// Empty state hint on the Downloads page, telling how to download a song
+  ///
+  /// In zh, this message translates to:
+  /// **'在歌曲菜单中选择“下载”，即可保存音乐和歌词。'**
+  String get downloadsEmptyHint;
+
+  /// Tag on a downloaded song that has lyrics saved
+  ///
+  /// In zh, this message translates to:
+  /// **'歌词'**
+  String get downloadsLyrics;
 }
 
 class _AppLocalizationsDelegate

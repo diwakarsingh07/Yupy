@@ -663,5 +663,9 @@
   "downloadsCleared": "Downloads removed",
   "storageDownloads": "Downloads",
   "storageClearDownloads": "Remove all downloads",
-  "storageRecentCache": "Keep recently played"
+  "storageRecentCache": "Keep recently played",
+  "navDownloads": "Downloads",
+  "downloadsEmptyTitle": "No downloads yet",
+  "downloadsEmptyHint": "Choose Download in a song's menu to save its music and lyrics.",
+  "downloadsLyrics": "Lyrics"
 }

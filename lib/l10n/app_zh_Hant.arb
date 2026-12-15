@@ -661,5 +661,9 @@
   "downloadsCleared": "已移除全部下載",
   "storageDownloads": "下載",
   "storageClearDownloads": "移除全部下載",
-  "storageRecentCache": "快取最近播放"
+  "storageRecentCache": "快取最近播放",
+  "navDownloads": "下載",
+  "downloadsEmptyTitle": "還沒有下載的歌曲",
+  "downloadsEmptyHint": "在歌曲選單中選擇「下載」，即可儲存音樂和歌詞。",
+  "downloadsLyrics": "歌詞"
 }

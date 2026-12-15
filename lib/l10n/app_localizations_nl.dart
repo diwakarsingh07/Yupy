@@ -2249,4 +2249,17 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get storageRecentCache => 'Recent afgespeeld bewaren';
+
+  @override
+  String get navDownloads => 'Downloads';
+
+  @override
+  String get downloadsEmptyTitle => 'Nog geen downloads';
+
+  @override
+  String get downloadsEmptyHint =>
+      'Kies Downloaden in het menu van een nummer om de muziek en songtekst op te slaan.';
+
+  @override
+  String get downloadsLyrics => 'Songtekst';
 }

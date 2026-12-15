@@ -673,5 +673,9 @@
   "downloadsCleared": "Downloads verwijderd",
   "storageDownloads": "Downloads",
   "storageClearDownloads": "Alle downloads verwijderen",
-  "storageRecentCache": "Recent afgespeeld bewaren"
+  "storageRecentCache": "Recent afgespeeld bewaren",
+  "navDownloads": "Downloads",
+  "downloadsEmptyTitle": "Nog geen downloads",
+  "downloadsEmptyHint": "Kies Downloaden in het menu van een nummer om de muziek en songtekst op te slaan.",
+  "downloadsLyrics": "Songtekst"
 }

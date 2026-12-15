@@ -661,5 +661,9 @@
   "downloadsCleared": "Téléchargements supprimés",
   "storageDownloads": "Téléchargements",
   "storageClearDownloads": "Supprimer tous les téléchargements",
-  "storageRecentCache": "Garder les écoutes récentes"
+  "storageRecentCache": "Garder les écoutes récentes",
+  "navDownloads": "Téléchargements",
+  "downloadsEmptyTitle": "Aucun téléchargement",
+  "downloadsEmptyHint": "Choisissez Télécharger dans le menu d’une chanson pour enregistrer sa musique et ses paroles.",
+  "downloadsLyrics": "Paroles"
 }

@@ -673,5 +673,9 @@
   "downloadsCleared": "Downloads removidos",
   "storageDownloads": "Downloads",
   "storageClearDownloads": "Remover todos os downloads",
-  "storageRecentCache": "Manter reproduções recentes"
+  "storageRecentCache": "Manter reproduções recentes",
+  "navDownloads": "Downloads",
+  "downloadsEmptyTitle": "Nenhum download ainda",
+  "downloadsEmptyHint": "Escolha Baixar no menu de uma música para salvar a música e a letra.",
+  "downloadsLyrics": "Letra"
 }

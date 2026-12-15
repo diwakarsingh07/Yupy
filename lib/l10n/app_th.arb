@@ -673,5 +673,9 @@
   "downloadsCleared": "ลบการดาวน์โหลดทั้งหมดแล้ว",
   "storageDownloads": "ดาวน์โหลด",
   "storageClearDownloads": "ลบการดาวน์โหลดทั้งหมด",
-  "storageRecentCache": "เก็บเพลงที่เล่นล่าสุด"
+  "storageRecentCache": "เก็บเพลงที่เล่นล่าสุด",
+  "navDownloads": "ดาวน์โหลด",
+  "downloadsEmptyTitle": "ยังไม่มีเพลงที่ดาวน์โหลด",
+  "downloadsEmptyHint": "เลือกดาวน์โหลดในเมนูเพลงเพื่อบันทึกเพลงและเนื้อเพลง",
+  "downloadsLyrics": "เนื้อเพลง"
 }

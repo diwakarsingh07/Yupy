@@ -2234,4 +2234,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageRecentCache => 'Keep recently played';
+
+  @override
+  String get navDownloads => 'Downloads';
+
+  @override
+  String get downloadsEmptyTitle => 'No downloads yet';
+
+  @override
+  String get downloadsEmptyHint =>
+      'Choose Download in a song\'s menu to save its music and lyrics.';
+
+  @override
+  String get downloadsLyrics => 'Lyrics';
 }

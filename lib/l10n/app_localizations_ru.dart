@@ -2241,4 +2241,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storageRecentCache => 'Хранить недавно прослушанное';
+
+  @override
+  String get navDownloads => 'Загрузки';
+
+  @override
+  String get downloadsEmptyTitle => 'Загрузок пока нет';
+
+  @override
+  String get downloadsEmptyHint =>
+      'Выберите «Скачать» в меню песни, чтобы сохранить музыку и текст.';
+
+  @override
+  String get downloadsLyrics => 'Текст';
 }

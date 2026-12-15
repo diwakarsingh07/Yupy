@@ -2217,4 +2217,17 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get storageRecentCache => 'เก็บเพลงที่เล่นล่าสุด';
+
+  @override
+  String get navDownloads => 'ดาวน์โหลด';
+
+  @override
+  String get downloadsEmptyTitle => 'ยังไม่มีเพลงที่ดาวน์โหลด';
+
+  @override
+  String get downloadsEmptyHint =>
+      'เลือกดาวน์โหลดในเมนูเพลงเพื่อบันทึกเพลงและเนื้อเพลง';
+
+  @override
+  String get downloadsLyrics => 'เนื้อเพลง';
 }

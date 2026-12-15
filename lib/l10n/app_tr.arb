@@ -673,5 +673,9 @@
   "downloadsCleared": "İndirmeler kaldırıldı",
   "storageDownloads": "İndirmeler",
   "storageClearDownloads": "Tüm indirmeleri kaldır",
-  "storageRecentCache": "Son çalınanları sakla"
+  "storageRecentCache": "Son çalınanları sakla",
+  "navDownloads": "İndirilenler",
+  "downloadsEmptyTitle": "Henüz indirme yok",
+  "downloadsEmptyHint": "Müzik ve şarkı sözlerini kaydetmek için bir şarkının menüsünden İndir'i seçin.",
+  "downloadsLyrics": "Şarkı sözü"
 }

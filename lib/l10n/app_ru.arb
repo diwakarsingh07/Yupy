@@ -661,5 +661,9 @@
   "downloadsCleared": "Загрузки удалены",
   "storageDownloads": "Загрузки",
   "storageClearDownloads": "Удалить все загрузки",
-  "storageRecentCache": "Хранить недавно прослушанное"
+  "storageRecentCache": "Хранить недавно прослушанное",
+  "navDownloads": "Загрузки",
+  "downloadsEmptyTitle": "Загрузок пока нет",
+  "downloadsEmptyHint": "Выберите «Скачать» в меню песни, чтобы сохранить музыку и текст.",
+  "downloadsLyrics": "Текст"
 }

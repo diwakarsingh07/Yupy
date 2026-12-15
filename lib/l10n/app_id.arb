@@ -673,5 +673,9 @@
   "downloadsCleared": "Semua unduhan dihapus",
   "storageDownloads": "Unduhan",
   "storageClearDownloads": "Hapus semua unduhan",
-  "storageRecentCache": "Simpan lagu terakhir diputar"
+  "storageRecentCache": "Simpan lagu terakhir diputar",
+  "navDownloads": "Unduhan",
+  "downloadsEmptyTitle": "Belum ada unduhan",
+  "downloadsEmptyHint": "Pilih Unduh di menu lagu untuk menyimpan musik dan liriknya.",
+  "downloadsLyrics": "Lirik"
 }

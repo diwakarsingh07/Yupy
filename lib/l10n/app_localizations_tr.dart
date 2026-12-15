@@ -2234,4 +2234,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get storageRecentCache => 'Son çalınanları sakla';
+
+  @override
+  String get navDownloads => 'İndirilenler';
+
+  @override
+  String get downloadsEmptyTitle => 'Henüz indirme yok';
+
+  @override
+  String get downloadsEmptyHint =>
+      'Müzik ve şarkı sözlerini kaydetmek için bir şarkının menüsünden İndir\'i seçin.';
+
+  @override
+  String get downloadsLyrics => 'Şarkı sözü';
 }

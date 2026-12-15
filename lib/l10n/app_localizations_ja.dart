@@ -2195,4 +2195,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get storageRecentCache => '最近再生した曲を保持';
+
+  @override
+  String get navDownloads => 'ダウンロード';
+
+  @override
+  String get downloadsEmptyTitle => 'ダウンロードした曲はまだありません';
+
+  @override
+  String get downloadsEmptyHint => '曲のメニューで「ダウンロード」を選ぶと、音楽と歌詞を保存できます。';
+
+  @override
+  String get downloadsLyrics => '歌詞';
 }

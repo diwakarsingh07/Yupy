@@ -2232,4 +2232,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get storageRecentCache => 'Lưu bài gần đây';
+
+  @override
+  String get navDownloads => 'Tải xuống';
+
+  @override
+  String get downloadsEmptyTitle => 'Chưa có bài hát tải xuống';
+
+  @override
+  String get downloadsEmptyHint =>
+      'Chọn Tải xuống trong menu bài hát để lưu nhạc và lời bài hát.';
+
+  @override
+  String get downloadsLyrics => 'Lời bài hát';
 }

@@ -2255,4 +2255,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get storageRecentCache => 'Zuletzt Gehörtes behalten';
+
+  @override
+  String get navDownloads => 'Downloads';
+
+  @override
+  String get downloadsEmptyTitle => 'Noch keine Downloads';
+
+  @override
+  String get downloadsEmptyHint =>
+      'Wähle in einem Titelmenü „Herunterladen“, um Musik und Liedtext zu speichern.';
+
+  @override
+  String get downloadsLyrics => 'Liedtext';
 }
