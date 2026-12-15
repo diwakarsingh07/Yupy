@@ -2254,4 +2254,77 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get downloadsLyrics => 'Текст';
+
+  @override
+  String get settingsGlass => 'Эффект стекла';
+
+  @override
+  String get settingsLyricsStyle => 'Стиль текста';
+
+  @override
+  String get lyricsStyleClassic => 'Классический';
+
+  @override
+  String get lyricsStyleGlow => 'Свечение';
+
+  @override
+  String get lyricsStyleNeon => 'Неон';
+
+  @override
+  String get lyricsStyleOutline => 'Контур';
+
+  @override
+  String get settingsLyricsSize => 'Размер текста';
+
+  @override
+  String get lyricsSizeSmall => 'Маленький';
+
+  @override
+  String get lyricsSizeMedium => 'Средний';
+
+  @override
+  String get lyricsSizeLarge => 'Большой';
+
+  @override
+  String get settingsLyricsAlign => 'Выравнивание текста';
+
+  @override
+  String get lyricsAlignLeft => 'По левому краю';
+
+  @override
+  String get lyricsAlignCenter => 'По центру';
+
+  @override
+  String get homeRecentlyPlayed => 'Недавно прослушано';
+
+  @override
+  String get homeSimilarSongs => 'Похожие песни';
+
+  @override
+  String get homeViral => 'Вирусная музыка';
+
+  @override
+  String get aboutOwnedBy => 'Владелец и сопровождающий: diwakarsingh07';
+
+  @override
+  String get aboutBasedOn => 'Основано на YesPlayMusic (GPL-3.0)';
+
+  @override
+  String get aboutUpdateNow => 'Обновить сейчас';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return 'Загрузка обновления… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return 'Ошибка загрузки: $error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => 'Выбрать папку';
+
+  @override
+  String get storageDownloadFolderChanged => 'Папка загрузок обновлена';
 }

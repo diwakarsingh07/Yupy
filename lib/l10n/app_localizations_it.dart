@@ -2260,4 +2260,77 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get downloadsLyrics => 'Testo';
+
+  @override
+  String get settingsGlass => 'Effetto vetro';
+
+  @override
+  String get settingsLyricsStyle => 'Stile testo';
+
+  @override
+  String get lyricsStyleClassic => 'Classico';
+
+  @override
+  String get lyricsStyleGlow => 'Bagliore';
+
+  @override
+  String get lyricsStyleNeon => 'Neon';
+
+  @override
+  String get lyricsStyleOutline => 'Contorno';
+
+  @override
+  String get settingsLyricsSize => 'Dimensione testo';
+
+  @override
+  String get lyricsSizeSmall => 'Piccolo';
+
+  @override
+  String get lyricsSizeMedium => 'Medio';
+
+  @override
+  String get lyricsSizeLarge => 'Grande';
+
+  @override
+  String get settingsLyricsAlign => 'Allineamento testo';
+
+  @override
+  String get lyricsAlignLeft => 'Sinistra';
+
+  @override
+  String get lyricsAlignCenter => 'Centro';
+
+  @override
+  String get homeRecentlyPlayed => 'Riprodotti di recente';
+
+  @override
+  String get homeSimilarSongs => 'Brani simili';
+
+  @override
+  String get homeViral => 'Musica virale';
+
+  @override
+  String get aboutOwnedBy => 'Di proprietà e mantenuto da diwakarsingh07';
+
+  @override
+  String get aboutBasedOn => 'Basato su YesPlayMusic (GPL-3.0)';
+
+  @override
+  String get aboutUpdateNow => 'Aggiorna ora';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return 'Download aggiornamento… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return 'Download non riuscito: $error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => 'Scegli cartella';
+
+  @override
+  String get storageDownloadFolderChanged => 'Cartella download aggiornata';
 }

@@ -2208,4 +2208,77 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get downloadsLyrics => '가사';
+
+  @override
+  String get settingsGlass => '유리 효과';
+
+  @override
+  String get settingsLyricsStyle => '가사 스타일';
+
+  @override
+  String get lyricsStyleClassic => '클래식';
+
+  @override
+  String get lyricsStyleGlow => '발광';
+
+  @override
+  String get lyricsStyleNeon => '네온';
+
+  @override
+  String get lyricsStyleOutline => '외곽선';
+
+  @override
+  String get settingsLyricsSize => '가사 크기';
+
+  @override
+  String get lyricsSizeSmall => '작게';
+
+  @override
+  String get lyricsSizeMedium => '보통';
+
+  @override
+  String get lyricsSizeLarge => '크게';
+
+  @override
+  String get settingsLyricsAlign => '가사 정렬';
+
+  @override
+  String get lyricsAlignLeft => '왼쪽';
+
+  @override
+  String get lyricsAlignCenter => '가운데';
+
+  @override
+  String get homeRecentlyPlayed => '최근 재생';
+
+  @override
+  String get homeSimilarSongs => '유사한 곡';
+
+  @override
+  String get homeViral => '인기 음악';
+
+  @override
+  String get aboutOwnedBy => 'diwakarsingh07 소유 및 관리';
+
+  @override
+  String get aboutBasedOn => 'YesPlayMusic 기반 (GPL-3.0)';
+
+  @override
+  String get aboutUpdateNow => '지금 업데이트';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return '업데이트 다운로드 중… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return '다운로드 실패: $error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => '폴더 선택';
+
+  @override
+  String get storageDownloadFolderChanged => '다운로드 폴더가 변경됨';
 }

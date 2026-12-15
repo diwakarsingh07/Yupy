@@ -79,6 +79,7 @@ class _YesPlayMusicState extends State<YesPlayMusic> {
   final state = AppState();
   late int _swatch = state.swatch;
   late String _lang = state.lang;
+  late bool _glass = state.glassmorphism;
   late final _keys = ShortcutHandler(state);
   late final _globalKeys = GlobalShortcutService(state);
   late final _media = MediaSession(state);
@@ -119,10 +120,12 @@ class _YesPlayMusicState extends State<YesPlayMusic> {
   void _onState() {
     final swatchChanged = state.swatch != _swatch;
     final langChanged = state.lang != _lang;
-    if (!swatchChanged && !langChanged) return;
+    final glassChanged = state.glassmorphism != _glass;
+    if (!swatchChanged && !langChanged && !glassChanged) return;
     _swatch = state.swatch;
     _lang = state.lang;
-    if (swatchChanged) state.applyTheme();
+    _glass = state.glassmorphism;
+    if (swatchChanged || glassChanged) state.applyTheme();
     if (langChanged) setState(() {});
     void mark(Element e) {
       e.markNeedsBuild();
@@ -147,7 +150,7 @@ class _YesPlayMusicState extends State<YesPlayMusic> {
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
-      title: 'YesPlayMusic',
+      title: 'Yupy',
       color: const Color(0xFF0B0B0D),
       debugShowCheckedModeBanner: false,
       locale: state.locale,

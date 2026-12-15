@@ -2247,4 +2247,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get downloadsLyrics => 'Lyrics';
+
+  @override
+  String get settingsGlass => 'Glass effect';
+
+  @override
+  String get settingsLyricsStyle => 'Lyrics style';
+
+  @override
+  String get lyricsStyleClassic => 'Classic';
+
+  @override
+  String get lyricsStyleGlow => 'Glow';
+
+  @override
+  String get lyricsStyleNeon => 'Neon';
+
+  @override
+  String get lyricsStyleOutline => 'Outline';
+
+  @override
+  String get settingsLyricsSize => 'Lyrics size';
+
+  @override
+  String get lyricsSizeSmall => 'Small';
+
+  @override
+  String get lyricsSizeMedium => 'Medium';
+
+  @override
+  String get lyricsSizeLarge => 'Large';
+
+  @override
+  String get settingsLyricsAlign => 'Lyrics alignment';
+
+  @override
+  String get lyricsAlignLeft => 'Left';
+
+  @override
+  String get lyricsAlignCenter => 'Center';
+
+  @override
+  String get homeRecentlyPlayed => 'Recently played';
+
+  @override
+  String get homeSimilarSongs => 'Similar songs';
+
+  @override
+  String get homeViral => 'Viral music';
+
+  @override
+  String get aboutOwnedBy => 'Owned and maintained by diwakarsingh07';
+
+  @override
+  String get aboutBasedOn => 'Based on YesPlayMusic (GPL-3.0)';
+
+  @override
+  String get aboutUpdateNow => 'Update now';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return 'Downloading update… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return 'Download failed: $error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => 'Choose folder';
+
+  @override
+  String get storageDownloadFolderChanged => 'Download folder updated';
 }

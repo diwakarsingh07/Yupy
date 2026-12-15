@@ -734,6 +734,9 @@ class _LyricsState extends State<_Lyrics> with SingleTickerProviderStateMixin {
     final app = context.app;
     final mode = app.lyricMode;
     final motion = app.lyricsMotion;
+    final lyricStyle = app.lyricsStyle;
+    final lyricAlign = app.lyricsAlign;
+    final sizeScale = app.lyricsSize.scale;
     final ls = app.lyricLines;
     if (ls.isEmpty) return const SizedBox.shrink();
     final playing = app.lyricIndex;
@@ -748,6 +751,8 @@ class _LyricsState extends State<_Lyrics> with SingleTickerProviderStateMixin {
           maxWidth: maxW,
           textScaler: MediaQuery.textScalerOf(context),
           locale: Localizations.maybeLocaleOf(context),
+          big: 40 * sizeScale,
+          subBig: 18 * sizeScale,
         );
         final geometry = lyricsGeometryFor(spec);
         final activeRow = _scrolling ? -1 : playing;
@@ -829,6 +834,8 @@ class _LyricsState extends State<_Lyrics> with SingleTickerProviderStateMixin {
                       top: geometry.top(i, activeRow: activeRow) - offset,
                       child: _LyricRow(
                         motion: motion,
+                        style: lyricStyle,
+                        align: lyricAlign,
                         main: geometry.mainText(i),
                         sub: geometry.subText(i),
                         distance: playing >= 0
@@ -860,6 +867,8 @@ class _LyricsState extends State<_Lyrics> with SingleTickerProviderStateMixin {
 class _LyricRow extends StatelessWidget {
   const _LyricRow({
     required this.motion,
+    required this.style,
+    required this.align,
     required this.main,
     required this.sub,
     required this.distance,
@@ -875,6 +884,10 @@ class _LyricRow extends StatelessWidget {
 
   /// How the singing line moves. [LyricsMotion.off] keeps the old fade and size change.
   final LyricsMotion motion;
+
+  /// How the singing line is drawn and whether lines are left aligned or centered.
+  final LyricsStyle style;
+  final LyricsAlign align;
 
   final String main;
   final String? sub;
@@ -919,13 +932,71 @@ class _LyricRow extends StatelessWidget {
             // Scale only the painting, not the layout: line breaks always match the current line
             final km = small + (1 - small) * k;
             final ks = subSmall + (1 - subSmall) * k;
-            final style = ts(size, w: w900, f: F.wide, c: white, h: 1.1);
+            final center = align == LyricsAlign.center;
+            final textAlign = center ? TextAlign.center : TextAlign.left;
+            final scaleAlign = center ? Alignment.topCenter : Alignment.topLeft;
+            final base = ts(size, w: w900, f: F.wide, c: white, h: 1.1);
+            final TextStyle mainStyle = switch (style) {
+              LyricsStyle.classic => base,
+              LyricsStyle.glow => base.copyWith(
+                color: current ? accent : white,
+                shadows: current
+                    ? [
+                        Shadow(
+                          color: accent.withValues(alpha: 0.85),
+                          blurRadius: 18,
+                        ),
+                        Shadow(
+                          color: accent.withValues(alpha: 0.5),
+                          blurRadius: 40,
+                        ),
+                      ]
+                    : null,
+              ),
+              LyricsStyle.neon => base.copyWith(
+                color: current ? white : wa(0.9),
+                shadows: current
+                    ? [
+                        Shadow(color: accent, blurRadius: 4),
+                        Shadow(
+                          color: accent.withValues(alpha: 0.9),
+                          blurRadius: 16,
+                        ),
+                        Shadow(
+                          color: accent.withValues(alpha: 0.6),
+                          blurRadius: 42,
+                        ),
+                      ]
+                    : null,
+              ),
+              LyricsStyle.outline => base,
+            };
+            Widget text(TextStyle st) =>
+                CjkText(main, textAlign: textAlign, style: st);
+            final Widget line;
+            if (style == LyricsStyle.outline && current) {
+              final stroke = base.copyWith(
+                foreground: Paint()
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = 2.5
+                  ..strokeJoin = StrokeJoin.round
+                  ..color = accent,
+                color: null,
+                shadows: null,
+              );
+              line = Stack(
+                clipBehavior: Clip.none,
+                children: [text(stroke), text(mainStyle)],
+              );
+            } else if (motion == LyricsMotion.dance && current) {
+              line = _DanceText(text: main, style: mainStyle);
+            } else {
+              line = text(mainStyle);
+            }
             final lyric = Transform.scale(
               scale: km,
-              alignment: Alignment.topLeft,
-              child: motion == LyricsMotion.dance && current
-                  ? _DanceText(text: main, style: style)
-                  : CjkText(main, style: style),
+              alignment: scaleAlign,
+              child: line,
             );
             final s = sub;
             if (s == null) return lyric;
@@ -939,10 +1010,18 @@ class _LyricRow extends StatelessWidget {
                   top: mainHeight * km + 8,
                   child: Transform.scale(
                     scale: ks,
-                    alignment: Alignment.topLeft,
+                    alignment: scaleAlign,
                     child: CjkText(
                       s,
-                      style: ts(subSize, w: w700, c: wa(0.85), h: 1.3),
+                      textAlign: textAlign,
+                      style: ts(
+                        subSize,
+                        w: w700,
+                        c: current && style != LyricsStyle.classic
+                            ? accent.withValues(alpha: 0.9)
+                            : wa(0.85),
+                        h: 1.3,
+                      ),
                     ),
                   ),
                 ),
@@ -1262,6 +1341,20 @@ class _BottomBar extends StatelessWidget {
           color: app.repeatMode != LoopMode.off ? white : wa(0.5),
           dot: app.repeatMode != LoopMode.off,
           onTap: app.toggleRepeat,
+        ),
+        const SizedBox(width: 8),
+        _CoverSeg(
+          icon: app.isDownloaded(app.track) ? 'check' : 'download',
+          tip: app.isDownloading(app.track)
+              ? context.l10n.menuDownloading
+              : app.isDownloaded(app.track)
+              ? context.l10n.downloadDone
+              : context.l10n.menuDownload,
+          color: app.isDownloaded(app.track) ? accent : white,
+          dot: app.isDownloaded(app.track),
+          onTap: app.isDownloaded(app.track) || app.isDownloading(app.track)
+              ? () {}
+              : () => app.downloadTrack(app.track),
         ),
         const SizedBox(width: 8),
         _CoverSeg(

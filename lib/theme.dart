@@ -69,6 +69,25 @@ class Palette {
 /// The global current palette. The whole tree rebuilds when the theme changes.
 Palette P = Palette.darkPalette;
 
+/// Whether the glassmorphism look is on: translucent surfaces over a soft gradient background.
+bool glassOn = false;
+
+/// Returns [p] with translucent surfaces, for the glassmorphism look.
+Palette glassPalette(Palette p) => Palette(
+  dark: p.dark,
+  ground: p.ground,
+  surface: p.surface.withValues(alpha: p.dark ? 0.50 : 0.62),
+  raised: p.raised.withValues(alpha: p.dark ? 0.58 : 0.68),
+  hover: p.hover.withValues(alpha: p.dark ? 0.70 : 0.80),
+  line: p.line,
+  ink: p.ink,
+  muted: p.muted,
+  faint: p.faint,
+  thumb: p.thumb,
+  floating: p.floating.withValues(alpha: p.dark ? 0.62 : 0.72),
+  tip: p.tip.withValues(alpha: 0.92),
+);
+
 /// Theme colors (changeable in Settings), dark and light sets.
 Color accent = const Color(0xFFD6B0FA);
 

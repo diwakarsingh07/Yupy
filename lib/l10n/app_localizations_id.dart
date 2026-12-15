@@ -2246,4 +2246,77 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get downloadsLyrics => 'Lirik';
+
+  @override
+  String get settingsGlass => 'Efek kaca';
+
+  @override
+  String get settingsLyricsStyle => 'Gaya lirik';
+
+  @override
+  String get lyricsStyleClassic => 'Klasik';
+
+  @override
+  String get lyricsStyleGlow => 'Cahaya';
+
+  @override
+  String get lyricsStyleNeon => 'Neon';
+
+  @override
+  String get lyricsStyleOutline => 'Garis tepi';
+
+  @override
+  String get settingsLyricsSize => 'Ukuran lirik';
+
+  @override
+  String get lyricsSizeSmall => 'Kecil';
+
+  @override
+  String get lyricsSizeMedium => 'Sedang';
+
+  @override
+  String get lyricsSizeLarge => 'Besar';
+
+  @override
+  String get settingsLyricsAlign => 'Perataan lirik';
+
+  @override
+  String get lyricsAlignLeft => 'Kiri';
+
+  @override
+  String get lyricsAlignCenter => 'Tengah';
+
+  @override
+  String get homeRecentlyPlayed => 'Baru diputar';
+
+  @override
+  String get homeSimilarSongs => 'Lagu serupa';
+
+  @override
+  String get homeViral => 'Musik viral';
+
+  @override
+  String get aboutOwnedBy => 'Dimiliki dan dikelola oleh diwakarsingh07';
+
+  @override
+  String get aboutBasedOn => 'Berdasarkan YesPlayMusic (GPL-3.0)';
+
+  @override
+  String get aboutUpdateNow => 'Perbarui sekarang';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return 'Mengunduh pembaruan… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return 'Gagal mengunduh: $error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => 'Pilih folder';
+
+  @override
+  String get storageDownloadFolderChanged => 'Folder unduhan diperbarui';
 }

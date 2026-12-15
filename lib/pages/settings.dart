@@ -495,6 +495,12 @@ class _Appearance extends StatelessWidget {
         _rule(),
         _row(
           64,
+          l.settingsGlass,
+          Toggle(value: app.glassmorphism, onChanged: app.setGlassmorphism),
+        ),
+        _rule(),
+        _row(
+          64,
           l.settingsLibraryDefaultPage,
           _Pick(
             label: _libraryDefaultTabName(l, app.libraryDefaultTab),
@@ -542,6 +548,57 @@ class _LyricsCard extends StatelessWidget {
                   _lyricsMotionName(l, m),
                   checked: app.lyricsMotion == m,
                   onTap: () => app.setLyricsMotion(m),
+                ),
+            ],
+          ),
+        ),
+        _rule(),
+        _row(
+          56,
+          l.settingsLyricsStyle,
+          _Pick(
+            label: _lyricsStyleName(l, app.lyricsStyle),
+            items: [
+              for (final s in LyricsStyle.values)
+                MenuItem(
+                  '',
+                  _lyricsStyleName(l, s),
+                  checked: app.lyricsStyle == s,
+                  onTap: () => app.setLyricsStyle(s),
+                ),
+            ],
+          ),
+        ),
+        _rule(),
+        _row(
+          56,
+          l.settingsLyricsSize,
+          _Pick(
+            label: _lyricsSizeName(l, app.lyricsSize),
+            items: [
+              for (final s in LyricsSize.values)
+                MenuItem(
+                  '',
+                  _lyricsSizeName(l, s),
+                  checked: app.lyricsSize == s,
+                  onTap: () => app.setLyricsSize(s),
+                ),
+            ],
+          ),
+        ),
+        _rule(),
+        _row(
+          56,
+          l.settingsLyricsAlign,
+          _Pick(
+            label: _lyricsAlignName(l, app.lyricsAlign),
+            items: [
+              for (final a in LyricsAlign.values)
+                MenuItem(
+                  '',
+                  _lyricsAlignName(l, a),
+                  checked: app.lyricsAlign == a,
+                  onTap: () => app.setLyricsAlign(a),
                 ),
             ],
           ),
@@ -607,6 +664,24 @@ String _lyricsMotionName(AppLocalizations l, LyricsMotion m) => switch (m) {
   LyricsMotion.off => l.lyricsMotionOff,
   LyricsMotion.bounce => l.lyricsMotionBounce,
   LyricsMotion.dance => l.lyricsMotionDance,
+};
+
+String _lyricsStyleName(AppLocalizations l, LyricsStyle s) => switch (s) {
+  LyricsStyle.classic => l.lyricsStyleClassic,
+  LyricsStyle.glow => l.lyricsStyleGlow,
+  LyricsStyle.neon => l.lyricsStyleNeon,
+  LyricsStyle.outline => l.lyricsStyleOutline,
+};
+
+String _lyricsSizeName(AppLocalizations l, LyricsSize s) => switch (s) {
+  LyricsSize.small => l.lyricsSizeSmall,
+  LyricsSize.medium => l.lyricsSizeMedium,
+  LyricsSize.large => l.lyricsSizeLarge,
+};
+
+String _lyricsAlignName(AppLocalizations l, LyricsAlign a) => switch (a) {
+  LyricsAlign.left => l.lyricsAlignLeft,
+  LyricsAlign.center => l.lyricsAlignCenter,
 };
 
 class _Playback extends StatelessWidget {
@@ -1058,6 +1133,7 @@ class _AboutTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     // Logo and name sit outside the card, centered horizontally as a whole
     return SizedBox(
       width: double.infinity,
@@ -1066,8 +1142,12 @@ class _AboutTab extends StatelessWidget {
           children: [
             Image.asset('assets/app_icon.png', width: 96, height: 96),
             const SizedBox(height: 12),
-            tx('YesPlayMusic', 24, w: w800, f: F.wide),
-            const SizedBox(height: 40),
+            tx('Yupy', 24, w: w800, f: F.wide),
+            const SizedBox(height: 6),
+            tx(l.aboutOwnedBy, 14, w: w600, c: P.muted),
+            const SizedBox(height: 4),
+            tx(l.aboutBasedOn, 12, w: w500, c: P.faint),
+            const SizedBox(height: 36),
             const SizedBox(width: 512, child: _About()),
           ],
         ),
@@ -1117,10 +1197,15 @@ class _About extends StatelessWidget {
               l.aboutVersion(appVersion),
               u.latest != null
                   ? Btn(
-                      label: l.aboutDownloadVersion(u.latest!),
+                      label: u.downloading
+                          ? l.aboutDownloadingUpdate(
+                              '${(u.progress * 100).round()}%',
+                            )
+                          : l.aboutUpdateNow,
                       size: BtnSize.m,
                       kind: BtnKind.primary,
-                      onTap: u.openDownload,
+                      enabled: !u.downloading,
+                      onTap: u.updateNow,
                     )
                   : Btn(
                       label: u.checking ? l.aboutChecking : l.aboutCheckUpdate,
@@ -1208,6 +1293,7 @@ class _StorageState extends State<_Storage> {
   CacheSizes? _sizes;
   bool _clearing = false;
   bool _switchingDir = false;
+  bool _switchingDownloads = false;
 
   bool get _showCacheFolder => widget.isWindows ?? Platform.isWindows;
 
@@ -1279,6 +1365,30 @@ class _StorageState extends State<_Storage> {
     final dir = context.appRead.downloads.dir;
     Directory(dir).createSync(recursive: true);
     openExternal(dir);
+  }
+
+  Future<void> _changeDownloadFolder() async {
+    final picked = await getDirectoryPath(confirmButtonText: L.actionSelect);
+    if (picked == null || picked.trim().isEmpty || !mounted) return;
+    setState(() => _switchingDownloads = true);
+    try {
+      final changed = await context.appRead.setDownloadsDir(picked);
+      if (changed && mounted) showToast(L.storageDownloadFolderChanged);
+    } finally {
+      if (mounted) setState(() => _switchingDownloads = false);
+    }
+    await _measure();
+  }
+
+  Future<void> _resetDownloadFolder() async {
+    setState(() => _switchingDownloads = true);
+    try {
+      final changed = await context.appRead.resetDownloadsDir();
+      if (changed && mounted) showToast(L.storageDownloadFolderChanged);
+    } finally {
+      if (mounted) setState(() => _switchingDownloads = false);
+    }
+    await _measure();
   }
 
   @override
@@ -1434,28 +1544,48 @@ class _StorageState extends State<_Storage> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (app.downloads.count > 0) ...[
+                if (app.hasCustomDownloadsDir) ...[
                   Btn(
-                    label: l.storageClearDownloads,
+                    label: l.actionReset,
                     size: BtnSize.s,
                     kind: BtnKind.secondary,
-                    enabled: !_clearing && !_switchingDir,
-                    onTap: () => context.appRead.clearDownloads(),
+                    enabled:
+                        !_clearing && !_switchingDir && !_switchingDownloads,
+                    onTap: _resetDownloadFolder,
                   ),
                   const SizedBox(width: 8),
                 ],
+                Btn(
+                  label: l.storageChangeDownloadFolder,
+                  size: BtnSize.s,
+                  kind: BtnKind.secondary,
+                  enabled: !_clearing && !_switchingDir && !_switchingDownloads,
+                  onTap: _changeDownloadFolder,
+                ),
+                const SizedBox(width: 8),
                 Btn(
                   label: l.actionOpen,
                   size: BtnSize.s,
                   kind: BtnKind.secondary,
                   onTap: _openDownloads,
                 ),
+                if (app.downloads.count > 0) ...[
+                  const SizedBox(width: 8),
+                  Btn(
+                    label: l.storageClearDownloads,
+                    size: BtnSize.s,
+                    kind: BtnKind.secondary,
+                    enabled:
+                        !_clearing && !_switchingDir && !_switchingDownloads,
+                    onTap: () => context.appRead.clearDownloads(),
+                  ),
+                ],
               ],
             ),
           ),
           hint: app.downloads.count == 0
-              ? ''
-              : '${l.countTracks(app.downloads.count)} · ${_mb(app.downloads.totalBytes)}',
+              ? app.downloadsDir
+              : '${app.downloadsDir} · ${l.countTracks(app.downloads.count)} · ${_mb(app.downloads.totalBytes)}',
         ),
         _rule(),
         _row(

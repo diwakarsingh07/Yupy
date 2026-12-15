@@ -2230,4 +2230,77 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get downloadsLyrics => 'เนื้อเพลง';
+
+  @override
+  String get settingsGlass => 'เอฟเฟกต์กระจก';
+
+  @override
+  String get settingsLyricsStyle => 'สไตล์เนื้อเพลง';
+
+  @override
+  String get lyricsStyleClassic => 'คลาสสิก';
+
+  @override
+  String get lyricsStyleGlow => 'เรืองแสง';
+
+  @override
+  String get lyricsStyleNeon => 'นีออน';
+
+  @override
+  String get lyricsStyleOutline => 'เส้นขอบ';
+
+  @override
+  String get settingsLyricsSize => 'ขนาดเนื้อเพลง';
+
+  @override
+  String get lyricsSizeSmall => 'เล็ก';
+
+  @override
+  String get lyricsSizeMedium => 'กลาง';
+
+  @override
+  String get lyricsSizeLarge => 'ใหญ่';
+
+  @override
+  String get settingsLyricsAlign => 'การจัดแนวเนื้อเพลง';
+
+  @override
+  String get lyricsAlignLeft => 'ซ้าย';
+
+  @override
+  String get lyricsAlignCenter => 'กลาง';
+
+  @override
+  String get homeRecentlyPlayed => 'เล่นล่าสุด';
+
+  @override
+  String get homeSimilarSongs => 'เพลงที่คล้ายกัน';
+
+  @override
+  String get homeViral => 'เพลงยอดนิยม';
+
+  @override
+  String get aboutOwnedBy => 'เป็นเจ้าของและดูแลโดย diwakarsingh07';
+
+  @override
+  String get aboutBasedOn => 'อ้างอิงจาก YesPlayMusic (GPL-3.0)';
+
+  @override
+  String get aboutUpdateNow => 'อัปเดตเลย';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return 'กำลังดาวน์โหลดอัปเดต… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return 'ดาวน์โหลดล้มเหลว: $error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => 'เลือกโฟลเดอร์';
+
+  @override
+  String get storageDownloadFolderChanged => 'อัปเดตโฟลเดอร์ดาวน์โหลดแล้ว';
 }

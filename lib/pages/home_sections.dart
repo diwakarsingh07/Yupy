@@ -669,7 +669,10 @@ class _ShelfState extends State<Shelf> {
   List<Widget> _cards(BuildContext context, double w) {
     final app = context.appRead;
     final src = widget.src, s = widget.section;
-    final ts = [for (final t in s.tracks) Track.of(t.withSource(src))];
+    final ts = [
+      for (final t in s.tracks)
+        Track.of(t.source.isEmpty ? t.withSource(src) : t),
+    ];
     return [
       for (final p in s.playlists)
         _ShelfCard(
@@ -1330,7 +1333,10 @@ class _SongGridState extends State<SongGrid> {
   Widget build(BuildContext context) {
     final app = context.app;
     final s = widget.section;
-    final ts = [for (final t in s.tracks) Track.of(t.withSource(widget.src))];
+    final ts = [
+      for (final t in s.tracks)
+        Track.of(t.source.isEmpty ? t.withSource(widget.src) : t),
+    ];
     final ok = ts.where((t) => !(t.ref?.unavailable ?? false)).toList();
     final pages = (ts.length / per).ceil();
     final page = _page.clamp(0, math.max(0, pages - 1)).toInt();

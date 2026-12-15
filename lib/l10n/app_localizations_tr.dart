@@ -2247,4 +2247,77 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get downloadsLyrics => 'Şarkı sözü';
+
+  @override
+  String get settingsGlass => 'Cam efekti';
+
+  @override
+  String get settingsLyricsStyle => 'Şarkı sözü stili';
+
+  @override
+  String get lyricsStyleClassic => 'Klasik';
+
+  @override
+  String get lyricsStyleGlow => 'Parlama';
+
+  @override
+  String get lyricsStyleNeon => 'Neon';
+
+  @override
+  String get lyricsStyleOutline => 'Dış çizgi';
+
+  @override
+  String get settingsLyricsSize => 'Şarkı sözü boyutu';
+
+  @override
+  String get lyricsSizeSmall => 'Küçük';
+
+  @override
+  String get lyricsSizeMedium => 'Orta';
+
+  @override
+  String get lyricsSizeLarge => 'Büyük';
+
+  @override
+  String get settingsLyricsAlign => 'Şarkı sözü hizalama';
+
+  @override
+  String get lyricsAlignLeft => 'Sol';
+
+  @override
+  String get lyricsAlignCenter => 'Orta';
+
+  @override
+  String get homeRecentlyPlayed => 'Son çalınanlar';
+
+  @override
+  String get homeSimilarSongs => 'Benzer şarkılar';
+
+  @override
+  String get homeViral => 'Viral müzikler';
+
+  @override
+  String get aboutOwnedBy => 'Sahibi ve bakımcısı: diwakarsingh07';
+
+  @override
+  String get aboutBasedOn => 'YesPlayMusic tabanlı (GPL-3.0)';
+
+  @override
+  String get aboutUpdateNow => 'Şimdi güncelle';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return 'Güncelleme indiriliyor… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return 'İndirme başarısız: $error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => 'Klasör seç';
+
+  @override
+  String get storageDownloadFolderChanged => 'İndirme klasörü güncellendi';
 }

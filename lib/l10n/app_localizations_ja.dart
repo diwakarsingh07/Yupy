@@ -2207,4 +2207,77 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get downloadsLyrics => '歌詞';
+
+  @override
+  String get settingsGlass => 'ガラス効果';
+
+  @override
+  String get settingsLyricsStyle => '歌詞スタイル';
+
+  @override
+  String get lyricsStyleClassic => 'クラシック';
+
+  @override
+  String get lyricsStyleGlow => 'グロー';
+
+  @override
+  String get lyricsStyleNeon => 'ネオン';
+
+  @override
+  String get lyricsStyleOutline => 'アウトライン';
+
+  @override
+  String get settingsLyricsSize => '歌詞サイズ';
+
+  @override
+  String get lyricsSizeSmall => '小';
+
+  @override
+  String get lyricsSizeMedium => '中';
+
+  @override
+  String get lyricsSizeLarge => '大';
+
+  @override
+  String get settingsLyricsAlign => '歌詞の配置';
+
+  @override
+  String get lyricsAlignLeft => '左';
+
+  @override
+  String get lyricsAlignCenter => '中央';
+
+  @override
+  String get homeRecentlyPlayed => '最近再生した曲';
+
+  @override
+  String get homeSimilarSongs => '似た曲';
+
+  @override
+  String get homeViral => 'バイラル曲';
+
+  @override
+  String get aboutOwnedBy => 'diwakarsingh07 が所有・運営しています';
+
+  @override
+  String get aboutBasedOn => 'YesPlayMusic をベースにしています（GPL-3.0）';
+
+  @override
+  String get aboutUpdateNow => '今すぐ更新';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return '更新をダウンロード中… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return 'ダウンロードに失敗しました：$error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => 'フォルダーを選択';
+
+  @override
+  String get storageDownloadFolderChanged => 'ダウンロードフォルダーを変更しました';
 }

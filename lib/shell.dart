@@ -278,45 +278,99 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
         ],
       ],
     );
+    final content = Stack(
+      children: [
+        Positioned.fill(
+          child: AnimatedBuilder(
+            animation: _npController,
+            builder: (context, child) {
+              // Keep the underlay live until the opaque page finishes opening;
+              // npOpen turning false restores it before the closing frames.
+              final culled =
+                  app.npOpen &&
+                  _npController.status == AnimationStatus.completed;
+              return Visibility(
+                key: const Key('now-playing-underlay'),
+                visible: !culled,
+                maintainState: true,
+                child: child!,
+              );
+            },
+            child: underlay,
+          ),
+        ),
+        Positioned.fill(child: NowPlayingHost(controller: _npController)),
+        // Plugin dialogs live in the Shell rather than in the root Overlay:
+        // app dialogs opened as overlay entries stay above them instead of being removed or replaced.
+        const Positioned.fill(child: PluginDialogLayer()),
+        const Positioned.fill(child: SignInPromptLayer()),
+        // Toasts sit at the bottom, 12 above the player bar, centered in the page area like the player bar:
+        // floating player bar bottom 16 + height 64; on Now Playing the bar's bottom is 32 + height 72.
+        Positioned(
+          left: full || app.npOpen ? 0 : 72,
+          right: 0,
+          bottom: app.npOpen ? 116 : (app.hasQueue ? 92 : 32),
+          child: const ToastView(),
+        ),
+        // Windows has no system title bar; the caption buttons sit above every page
+        if (WindowButtons.shown)
+          const Positioned(top: 0, right: 0, child: WindowButtons()),
+      ],
+    );
     return Container(
-      color: P.ground,
+      decoration: glassOn
+          ? BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.lerp(P.ground, accent, 0.22)!,
+                  P.ground,
+                  Color.lerp(P.ground, const Color(0xFF2F7DE1), 0.16)!,
+                ],
+                stops: const [0, 0.45, 1],
+              ),
+            )
+          : BoxDecoration(color: P.ground),
       child: Stack(
         children: [
-          Positioned.fill(
-            child: AnimatedBuilder(
-              animation: _npController,
-              builder: (context, child) {
-                // Keep the underlay live until the opaque page finishes opening;
-                // npOpen turning false restores it before the closing frames.
-                final culled =
-                    app.npOpen &&
-                    _npController.status == AnimationStatus.completed;
-                return Visibility(
-                  key: const Key('now-playing-underlay'),
-                  visible: !culled,
-                  maintainState: true,
-                  child: child!,
-                );
-              },
-              child: underlay,
+          if (glassOn) ...[
+            Positioned(
+              left: -140,
+              top: -120,
+              child: IgnorePointer(
+                child: ImageFiltered(
+                  imageFilter: ui.ImageFilter.blur(sigmaX: 90, sigmaY: 90),
+                  child: Container(
+                    width: 460,
+                    height: 460,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: accent.withValues(alpha: 0.28),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
-          Positioned.fill(child: NowPlayingHost(controller: _npController)),
-          // Plugin dialogs live in the Shell rather than in the root Overlay:
-          // app dialogs opened as overlay entries stay above them instead of being removed or replaced.
-          const Positioned.fill(child: PluginDialogLayer()),
-          const Positioned.fill(child: SignInPromptLayer()),
-          // Toasts sit at the bottom, 12 above the player bar, centered in the page area like the player bar:
-          // floating player bar bottom 16 + height 64; on Now Playing the bar's bottom is 32 + height 72.
-          Positioned(
-            left: full || app.npOpen ? 0 : 72,
-            right: 0,
-            bottom: app.npOpen ? 116 : (app.hasQueue ? 92 : 32),
-            child: const ToastView(),
-          ),
-          // Windows has no system title bar; the caption buttons sit above every page
-          if (WindowButtons.shown)
-            const Positioned(top: 0, right: 0, child: WindowButtons()),
+            Positioned(
+              right: -120,
+              bottom: -160,
+              child: IgnorePointer(
+                child: ImageFiltered(
+                  imageFilter: ui.ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+                  child: Container(
+                    width: 520,
+                    height: 520,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: const Color(0xFF2F7DE1).withValues(alpha: 0.22),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+          Positioned.fill(child: content),
         ],
       ),
     );
@@ -907,17 +961,42 @@ class _Seg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pal = onDark ? Palette.darkPalette : P;
-    return AnimatedContainer(
-      duration: fast,
-      width: width,
-      height: 64,
-      decoration: squircle(
-        22,
-        color: hover ? pal.hover : pal.floating,
-        shadows: [_segShadow(pal.dark)],
-        side: pal.dark ? null : BorderSide(color: ba(0.06)),
+    if (!glassOn || onDark) {
+      return AnimatedContainer(
+        duration: fast,
+        width: width,
+        height: 64,
+        decoration: squircle(
+          22,
+          color: hover ? pal.hover : pal.floating,
+          shadows: [_segShadow(pal.dark)],
+          side: pal.dark ? null : BorderSide(color: ba(0.06)),
+        ),
+        child: child,
+      );
+    }
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: [_segShadow(pal.dark)],
       ),
-      child: child,
+      child: ClipRSuperellipse(
+        borderRadius: BorderRadius.circular(22),
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+          child: AnimatedContainer(
+            duration: fast,
+            width: width,
+            height: 64,
+            decoration: squircle(
+              22,
+              color: hover ? pal.hover : pal.floating,
+              side: BorderSide(color: wa(0.12)),
+            ),
+            child: child,
+          ),
+        ),
+      ),
     );
   }
 }
@@ -1032,6 +1111,23 @@ class _MiniPlayerState extends State<MiniPlayer> {
                       dot: app.repeatMode != LoopMode.off,
                       onDark: onDark,
                       onTap: app.toggleRepeat,
+                    ),
+                    const SizedBox(width: 6),
+                    _IconSeg(
+                      icon: app.isDownloaded(app.track) ? 'check' : 'download',
+                      tip: app.isDownloading(app.track)
+                          ? context.l10n.menuDownloading
+                          : app.isDownloaded(app.track)
+                          ? context.l10n.downloadDone
+                          : context.l10n.menuDownload,
+                      color: app.isDownloaded(app.track) ? accent : pal.ink,
+                      dot: app.isDownloaded(app.track),
+                      onDark: onDark,
+                      onTap:
+                          app.isDownloaded(app.track) ||
+                              app.isDownloading(app.track)
+                          ? () {}
+                          : () => app.downloadTrack(app.track),
                     ),
                     const SizedBox(width: 6),
                     VolumeSeg(
@@ -1389,6 +1485,12 @@ class _LyricSegState extends State<_LyricSeg> {
   Widget build(BuildContext context) {
     final app = context.app;
     final pal = widget.onDark ? Palette.darkPalette : P;
+    Widget frost(Widget w) => glassOn && !widget.onDark
+        ? BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+            child: w,
+          )
+        : w;
     return Container(
       width: w,
       height: 64,
@@ -1423,120 +1525,122 @@ class _LyricSegState extends State<_LyricSeg> {
                 dx: (at ?? 0) * w,
                 child: ClipRSuperellipse(
                   borderRadius: BorderRadius.circular(22),
-                  child: Container(
-                    color: pal.floating,
-                    child: Stack(
-                      children: [
-                        Positioned(
-                          left: 0,
-                          top: 0,
-                          bottom: 0,
-                          width: w * prog,
-                          child: Container(
-                            color: pal.dark ? wa(0.18) : ba(0.08),
-                          ),
-                        ),
-                        if (at != null && !dragging && at > prog)
+                  child: frost(
+                    Container(
+                      color: pal.floating,
+                      child: Stack(
+                        children: [
                           Positioned(
-                            left: w * prog,
+                            left: 0,
                             top: 0,
                             bottom: 0,
-                            width: w * (at - prog),
+                            width: w * prog,
                             child: Container(
-                              color: pal.dark ? wa(0.08) : ba(0.04),
+                              color: pal.dark ? wa(0.18) : ba(0.08),
                             ),
                           ),
-                        if (dragging)
-                          Positioned(
-                            left: w * prog - 1,
-                            top: 12,
-                            bottom: 12,
-                            width: 2,
-                            child: Container(
-                              decoration: squircle(1, color: accent),
+                          if (at != null && !dragging && at > prog)
+                            Positioned(
+                              left: w * prog,
+                              top: 0,
+                              bottom: 0,
+                              width: w * (at - prog),
+                              child: Container(
+                                color: pal.dark ? wa(0.08) : ba(0.04),
+                              ),
                             ),
-                          )
-                        else if (at != null)
+                          if (dragging)
+                            Positioned(
+                              left: w * prog - 1,
+                              top: 12,
+                              bottom: 12,
+                              width: 2,
+                              child: Container(
+                                decoration: squircle(1, color: accent),
+                              ),
+                            )
+                          else if (at != null)
+                            Positioned(
+                              left: w * at - 1,
+                              top: 0,
+                              bottom: 0,
+                              width: 2,
+                              child: Container(color: pal.ink),
+                            ),
+                          // Final: normally "played … total" is vertically centered; when hovering with lyrics, this line
+                          // slides down and the current lyric fades in above. Lyric changes replace directly without animation.
+                          // With keys: on hover a preview bar and cursor line are inserted before; without keys
+                          // these two layers would rebuild as new widgets and the implicit animations would be lost.
                           Positioned(
-                            left: w * at - 1,
-                            top: 0,
-                            bottom: 0,
-                            width: 2,
-                            child: Container(color: pal.ink),
-                          ),
-                        // Final: normally "played … total" is vertically centered; when hovering with lyrics, this line
-                        // slides down and the current lyric fades in above. Lyric changes replace directly without animation.
-                        // With keys: on hover a preview bar and cursor line are inserted before; without keys
-                        // these two layers would rebuild as new widgets and the implicit animations would be lost.
-                        Positioned(
-                          key: const ValueKey('lyric'),
-                          left: 18,
-                          right: 18,
-                          top: 13,
-                          child: IgnorePointer(
-                            child: AnimatedOpacity(
-                              opacity: showLyric ? 1 : 0,
-                              duration: _lyricAnim,
-                              curve: Curves.easeOutCubic,
-                              child: AnimatedSlide(
-                                offset: showLyric
-                                    ? Offset.zero
-                                    : const Offset(0, 0.4),
+                            key: const ValueKey('lyric'),
+                            left: 18,
+                            right: 18,
+                            top: 13,
+                            child: IgnorePointer(
+                              child: AnimatedOpacity(
+                                opacity: showLyric ? 1 : 0,
                                 duration: _lyricAnim,
                                 curve: Curves.easeOutCubic,
-                                child: tx(
-                                  activeLyric ?? '',
-                                  14,
-                                  w: w600,
-                                  c: pal.ink,
+                                child: AnimatedSlide(
+                                  offset: showLyric
+                                      ? Offset.zero
+                                      : const Offset(0, 0.4),
+                                  duration: _lyricAnim,
+                                  curve: Curves.easeOutCubic,
+                                  child: tx(
+                                    activeLyric ?? '',
+                                    14,
+                                    w: w600,
+                                    c: pal.ink,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                        Positioned(
-                          key: const ValueKey('time'),
-                          left: 18,
-                          right: 18,
-                          top: 0,
-                          bottom: 0,
-                          child: IgnorePointer(
-                            child: AnimatedAlign(
-                              // In the 64-high bar: 0 is centered (top 25), 0.44 is about top 36.
-                              alignment: Alignment(-1, showLyric ? 0.44 : 0),
-                              duration: _lyricAnim,
-                              curve: Curves.easeOutCubic,
-                              child: Row(
-                                children: [
-                                  // Make room for lyrics on hover: played time goes from white to gray.
-                                  TweenAnimationBuilder<Color?>(
-                                    tween: ColorTween(
-                                      end: showLyric ? pal.muted : pal.ink,
+                          Positioned(
+                            key: const ValueKey('time'),
+                            left: 18,
+                            right: 18,
+                            top: 0,
+                            bottom: 0,
+                            child: IgnorePointer(
+                              child: AnimatedAlign(
+                                // In the 64-high bar: 0 is centered (top 25), 0.44 is about top 36.
+                                alignment: Alignment(-1, showLyric ? 0.44 : 0),
+                                duration: _lyricAnim,
+                                curve: Curves.easeOutCubic,
+                                child: Row(
+                                  children: [
+                                    // Make room for lyrics on hover: played time goes from white to gray.
+                                    TweenAnimationBuilder<Color?>(
+                                      tween: ColorTween(
+                                        end: showLyric ? pal.muted : pal.ink,
+                                      ),
+                                      duration: _lyricAnim,
+                                      curve: Curves.easeOutCubic,
+                                      builder: (_, c, _) => tx(
+                                        fmtTime(elapsed),
+                                        12,
+                                        w: w600,
+                                        c: c,
+                                        tnum: true,
+                                      ),
                                     ),
-                                    duration: _lyricAnim,
-                                    curve: Curves.easeOutCubic,
-                                    builder: (_, c, _) => tx(
-                                      fmtTime(elapsed),
+                                    const Spacer(),
+                                    tx(
+                                      fmtTime(duration),
                                       12,
                                       w: w600,
-                                      c: c,
+                                      c: pal.muted,
                                       tnum: true,
                                     ),
-                                  ),
-                                  const Spacer(),
-                                  tx(
-                                    fmtTime(duration),
-                                    12,
-                                    w: w600,
-                                    c: pal.muted,
-                                    tnum: true,
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

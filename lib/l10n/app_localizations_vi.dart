@@ -2245,4 +2245,77 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get downloadsLyrics => 'Lời bài hát';
+
+  @override
+  String get settingsGlass => 'Hiệu ứng kính';
+
+  @override
+  String get settingsLyricsStyle => 'Kiểu lời bài hát';
+
+  @override
+  String get lyricsStyleClassic => 'Cổ điển';
+
+  @override
+  String get lyricsStyleGlow => 'Phát sáng';
+
+  @override
+  String get lyricsStyleNeon => 'Neon';
+
+  @override
+  String get lyricsStyleOutline => 'Viền';
+
+  @override
+  String get settingsLyricsSize => 'Cỡ lời bài hát';
+
+  @override
+  String get lyricsSizeSmall => 'Nhỏ';
+
+  @override
+  String get lyricsSizeMedium => 'Vừa';
+
+  @override
+  String get lyricsSizeLarge => 'Lớn';
+
+  @override
+  String get settingsLyricsAlign => 'Căn lời bài hát';
+
+  @override
+  String get lyricsAlignLeft => 'Trái';
+
+  @override
+  String get lyricsAlignCenter => 'Giữa';
+
+  @override
+  String get homeRecentlyPlayed => 'Phát gần đây';
+
+  @override
+  String get homeSimilarSongs => 'Bài hát tương tự';
+
+  @override
+  String get homeViral => 'Nhạc hot';
+
+  @override
+  String get aboutOwnedBy => 'Thuộc sở hữu và duy trì bởi diwakarsingh07';
+
+  @override
+  String get aboutBasedOn => 'Dựa trên YesPlayMusic (GPL-3.0)';
+
+  @override
+  String get aboutUpdateNow => 'Cập nhật ngay';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return 'Đang tải bản cập nhật… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return 'Tải xuống thất bại: $error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => 'Chọn thư mục';
+
+  @override
+  String get storageDownloadFolderChanged => 'Đã cập nhật thư mục tải xuống';
 }

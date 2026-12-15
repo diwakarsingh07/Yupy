@@ -2194,6 +2194,79 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get downloadsLyrics => '歌词';
+
+  @override
+  String get settingsGlass => '玻璃效果';
+
+  @override
+  String get settingsLyricsStyle => '歌词样式';
+
+  @override
+  String get lyricsStyleClassic => '经典';
+
+  @override
+  String get lyricsStyleGlow => '发光';
+
+  @override
+  String get lyricsStyleNeon => '霓虹';
+
+  @override
+  String get lyricsStyleOutline => '描边';
+
+  @override
+  String get settingsLyricsSize => '歌词大小';
+
+  @override
+  String get lyricsSizeSmall => '小';
+
+  @override
+  String get lyricsSizeMedium => '中';
+
+  @override
+  String get lyricsSizeLarge => '大';
+
+  @override
+  String get settingsLyricsAlign => '歌词对齐';
+
+  @override
+  String get lyricsAlignLeft => '左对齐';
+
+  @override
+  String get lyricsAlignCenter => '居中';
+
+  @override
+  String get homeRecentlyPlayed => '最近播放';
+
+  @override
+  String get homeSimilarSongs => '相似歌曲';
+
+  @override
+  String get homeViral => '热门音乐';
+
+  @override
+  String get aboutOwnedBy => '由 diwakarsingh07 拥有和维护';
+
+  @override
+  String get aboutBasedOn => '基于 YesPlayMusic（GPL-3.0）';
+
+  @override
+  String get aboutUpdateNow => '立即更新';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return '正在下载更新… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return '下载失败：$error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => '选择文件夹';
+
+  @override
+  String get storageDownloadFolderChanged => '下载文件夹已更新';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4385,4 +4458,77 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get downloadsLyrics => '歌詞';
+
+  @override
+  String get settingsGlass => '玻璃效果';
+
+  @override
+  String get settingsLyricsStyle => '歌詞樣式';
+
+  @override
+  String get lyricsStyleClassic => '經典';
+
+  @override
+  String get lyricsStyleGlow => '發光';
+
+  @override
+  String get lyricsStyleNeon => '霓虹';
+
+  @override
+  String get lyricsStyleOutline => '描邊';
+
+  @override
+  String get settingsLyricsSize => '歌詞大小';
+
+  @override
+  String get lyricsSizeSmall => '小';
+
+  @override
+  String get lyricsSizeMedium => '中';
+
+  @override
+  String get lyricsSizeLarge => '大';
+
+  @override
+  String get settingsLyricsAlign => '歌詞對齊';
+
+  @override
+  String get lyricsAlignLeft => '靠左對齊';
+
+  @override
+  String get lyricsAlignCenter => '置中';
+
+  @override
+  String get homeRecentlyPlayed => '最近播放';
+
+  @override
+  String get homeSimilarSongs => '相似歌曲';
+
+  @override
+  String get homeViral => '熱門音樂';
+
+  @override
+  String get aboutOwnedBy => '由 diwakarsingh07 擁有與維護';
+
+  @override
+  String get aboutBasedOn => '基於 YesPlayMusic（GPL-3.0）';
+
+  @override
+  String get aboutUpdateNow => '立即更新';
+
+  @override
+  String aboutDownloadingUpdate(String progress) {
+    return '正在下載更新… $progress';
+  }
+
+  @override
+  String updaterDownloadFailed(String error) {
+    return '下載失敗：$error';
+  }
+
+  @override
+  String get storageChangeDownloadFolder => '選擇資料夾';
+
+  @override
+  String get storageDownloadFolderChanged => '下載資料夾已更新';
 }

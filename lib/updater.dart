@@ -1,9 +1,9 @@
-// Update checks.
+// Update checks and in-app updates.
 //
 // Official macOS / Windows releases (built with --dart-define=YPM_SPARKLE=true) use
 // Sparkle / WinSparkle: periodic background checks, with download, signature verification, install and relaunch in system dialogs.
-// Otherwise (Linux, self-built versions) check the latest Release on GitHub, and when there's a new version
-// show it in Settings → About; clicking opens the download page.
+// Otherwise (Linux, self-built versions) the app checks the latest release on GitHub. When there's a new version,
+// Settings → About can download the package for this computer and start the installer, without opening the browser.
 
 import 'dart:async';
 import 'dart:convert';
@@ -20,7 +20,7 @@ import 'state.dart';
 import 'system.dart';
 import 'version.dart';
 
-const _repo = 'qier222/YesPlayMusic';
+const _repo = 'diwakarsingh07/Yupy';
 const _sparkle = bool.fromEnvironment('YPM_SPARKLE');
 
 /// Intel and Windows ARM64 use separate feeds; Apple Silicon and Windows x64
@@ -50,17 +50,41 @@ class Updater extends ChangeNotifier {
   String? latestPage;
   bool checking = false;
 
+  /// The package for this computer in the latest release, when there is one.
+  String? _assetUrl;
+  String? _assetName;
+
+  /// True while the update package downloads.
+  bool downloading = false;
+
+  /// Download progress, 0 to 1.
+  double progress = 0;
+
+  /// Why the last in-app download failed; empty when none.
+  String _downloadError = '';
+
+  /// The latest release has a package the app can download for this computer.
+  bool get canInstall => (_assetUrl ?? '').isNotEmpty;
+
   /// Result of the last manual check, shown on the settings page.
   String _statusKind = '';
   String _statusVer = '';
 
-  String statusText(AppLocalizations l) => switch (_statusKind) {
-    'checking' => l.aboutChecking,
-    'new' => l.updaterNewVersion(_statusVer),
-    'upToDate' => l.updaterUpToDate,
-    'failed' => l.updaterCheckFailed,
-    _ => '',
-  };
+  String statusText(AppLocalizations l) {
+    if (downloading) {
+      return l.aboutDownloadingUpdate('${(progress * 100).round()}%');
+    }
+    if (_downloadError.isNotEmpty) {
+      return l.updaterDownloadFailed(_downloadError);
+    }
+    return switch (_statusKind) {
+      'checking' => l.aboutChecking,
+      'new' => l.updaterNewVersion(_statusVer),
+      'upToDate' => l.updaterUpToDate,
+      'failed' => l.updaterCheckFailed,
+      _ => '',
+    };
+  }
 
   Timer? _timer;
 
@@ -113,22 +137,30 @@ class Updater extends ChangeNotifier {
       await autoUpdater.checkForUpdates(inBackground: !manual);
       return;
     }
-    if (checking) return;
+    if (checking || downloading) return;
     checking = true;
-    if (manual) _statusKind = 'checking';
+    if (manual) {
+      _statusKind = 'checking';
+      _downloadError = '';
+    }
     notifyListeners();
     try {
       final r = await _latestRelease();
       if (r != null && compareVersions(r.$1, appVersion) > 0) {
         latest = r.$1;
         latestPage = r.$2;
+        final pick = _pickAsset(r.$3);
+        _assetName = pick?.$1;
+        _assetUrl = pick?.$2;
         _statusKind = 'new';
         _statusVer = r.$1;
       } else {
         latest = latestPage = null;
+        _assetName = _assetUrl = null;
         _statusKind = 'upToDate';
       }
     } catch (e) {
+      _downloadError = '';
       _statusKind = 'failed';
       debugPrint('updater: $e');
     } finally {
@@ -140,12 +172,147 @@ class Updater extends ChangeNotifier {
   /// Opens the download page for the new version (or all versions).
   void openDownload() => openExternal(latestPage ?? releasesPage);
 
-  /// The latest stable release on GitHub: (version, page).
-  static Future<(String, String)?> _latestRelease() async {
+  /// Downloads the update package for this computer and starts the installer.
+  /// When the release has no matching package, opens the download page instead.
+  Future<void> updateNow() async {
+    if (downloading) return;
+    final url = _assetUrl ?? '';
+    if (url.isEmpty) {
+      openDownload();
+      return;
+    }
+    downloading = true;
+    progress = 0;
+    _downloadError = '';
+    notifyListeners();
+    final proxy = systemProxy();
+    final http = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 20)
+      ..userAgent = 'Yupy/$appVersion';
+    if (proxy != null) http.findProxy = proxy.findProxy;
+    IOSink? sink;
+    try {
+      final dir = await Directory.systemTemp.createTemp('yupy_update_');
+      final name = _assetName ?? Uri.parse(url).pathSegments.last;
+      final file = File(p.join(dir.path, name.isEmpty ? 'update' : name));
+      final req = await http.getUrl(Uri.parse(url));
+      req.headers.set('Accept', 'application/octet-stream');
+      final res = await req.close().timeout(const Duration(seconds: 30));
+      if (res.statusCode != 200) {
+        await res.drain<void>();
+        throw HttpException('HTTP ${res.statusCode}');
+      }
+      final total = res.contentLength;
+      var got = 0;
+      sink = file.openWrite();
+      await for (final chunk in res.timeout(const Duration(seconds: 60))) {
+        sink.add(chunk);
+        got += chunk.length;
+        if (total > 0) {
+          final v = (got / total).clamp(0.0, 1.0);
+          if (v == 1 || v - progress >= 0.01) {
+            progress = v;
+            notifyListeners();
+          }
+        }
+      }
+      await sink.flush();
+      await sink.close();
+      sink = null;
+      progress = 1;
+      downloading = false;
+      notifyListeners();
+      _install(file.path);
+    } catch (e) {
+      try {
+        await sink?.close();
+      } catch (_) {}
+      downloading = false;
+      _downloadError = '$e';
+      notifyListeners();
+    } finally {
+      http.close(force: true);
+    }
+  }
+
+  /// Starts the downloaded package: runs the Windows installer, opens the macOS disk image,
+  /// or opens the folder that holds the file so the user can install it.
+  static void _install(String path) {
+    final lower = path.toLowerCase();
+    try {
+      if (Platform.isWindows && lower.endsWith('.exe')) {
+        Process.start(path, const [], mode: ProcessStartMode.detached);
+        // Give the installer a moment to start, then quit so it can replace the app files.
+        Future<void>.delayed(const Duration(milliseconds: 800), () => exit(0));
+        return;
+      }
+      if (Platform.isMacOS && lower.endsWith('.dmg')) {
+        Process.start('open', [path], mode: ProcessStartMode.detached);
+        return;
+      }
+      openExternal(File(path).parent.path);
+    } catch (e) {
+      debugPrint('updater install: $e');
+      openExternal(File(path).parent.path);
+    }
+  }
+
+  static String _arch() {
+    try {
+      if (Platform.isMacOS) {
+        return Abi.current() == Abi.macosArm64 ? 'arm64' : 'x64';
+      }
+      if (Platform.isWindows) {
+        return Abi.current() == Abi.windowsArm64 ? 'arm64' : 'x64';
+      }
+      return Abi.current() == Abi.linuxArm64 ? 'arm64' : 'x64';
+    } catch (_) {
+      return 'x64';
+    }
+  }
+
+  /// The package in [assets] that fits this computer: (file name, download URL).
+  static (String, String)? _pickAsset(Map<String, String> assets) {
+    final arch = _arch();
+    (String, String)? find(bool Function(String name) test) {
+      for (final e in assets.entries) {
+        final n = e.key.toLowerCase();
+        if (test(n)) return (e.key, e.value);
+      }
+      return null;
+    }
+
+    if (Platform.isWindows) {
+      return find(
+            (n) => n.contains('-windows-$arch-setup') && n.endsWith('.exe'),
+          ) ??
+          find(
+            (n) => n.contains('-windows-$arch-portable') && n.endsWith('.zip'),
+          ) ??
+          find((n) => n.contains('-windows-') && n.endsWith('-setup.exe')) ??
+          find((n) => n.contains('-windows-') && n.endsWith('-portable.zip'));
+    }
+    if (Platform.isMacOS) {
+      if (arch == 'x64') {
+        return find((n) => n.contains('macos-x64') && n.endsWith('.dmg')) ??
+            find((n) => n.endsWith('.dmg'));
+      }
+      return find(
+            (n) =>
+                n.contains('macos') && !n.contains('x64') && n.endsWith('.dmg'),
+          ) ??
+          find((n) => n.endsWith('.dmg'));
+    }
+    return find((n) => n.contains('-linux-$arch') && n.endsWith('.tar.gz')) ??
+        find((n) => n.contains('-linux-') && n.endsWith('.tar.gz'));
+  }
+
+  /// The latest stable release on GitHub: (version, page, asset name → URL).
+  static Future<(String, String, Map<String, String>)?> _latestRelease() async {
     final proxy = systemProxy();
     final http = HttpClient()
       ..connectionTimeout = const Duration(seconds: 15)
-      ..userAgent = 'YesPlayMusic/$appVersion';
+      ..userAgent = 'Yupy/$appVersion';
     if (proxy != null) http.findProxy = proxy.findProxy;
     try {
       final req = await http.getUrl(
@@ -163,9 +330,20 @@ class Updater extends ChangeNotifier {
       ) as Map;
       final tag = '${j['tag_name'] ?? ''}';
       if (tag.isEmpty) return null;
+      final assets = <String, String>{};
+      final list = j['assets'];
+      if (list is List) {
+        for (final a in list) {
+          if (a is! Map) continue;
+          final name = '${a['name'] ?? ''}';
+          final url = '${a['browser_download_url'] ?? ''}';
+          if (name.isNotEmpty && url.isNotEmpty) assets[name] = url;
+        }
+      }
       return (
         tag.replaceFirst(RegExp(r'^v'), ''),
         '${j['html_url'] ?? releasesPage}',
+        assets,
       );
     } finally {
       http.close(force: true);

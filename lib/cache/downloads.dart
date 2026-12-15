@@ -76,7 +76,7 @@ class DownloadStore {
        _http = http ?? _createHttp();
 
   /// Folder holding the audio files, lyrics files and index.json.
-  final String dir;
+  String dir;
 
   /// Longest wait for response headers or between two chunks.
   final Duration idleTimeout;
@@ -324,6 +324,53 @@ class DownloadStore {
     }
     await _saveIndex();
     _emit();
+  }
+
+  /// Moves every saved song to [newDir] and uses it from now on. Returns true when the folder changed.
+  Future<bool> setDir(String newDir) async {
+    if (_disposed) return false;
+    final normalized = p.normalize(newDir.trim());
+    if (normalized.isEmpty || p.equals(dir, normalized)) return false;
+    try {
+      await Directory(normalized).create(recursive: true);
+      for (final e in _entries.values) {
+        await _moveFile(
+          File(p.join(dir, e.file)),
+          File(p.join(normalized, e.file)),
+        );
+        if (e.lyricsFile.isNotEmpty) {
+          await _moveFile(
+            File(p.join(dir, e.lyricsFile)),
+            File(p.join(normalized, e.lyricsFile)),
+          );
+        }
+      }
+      await _deleteSafe(File(p.join(dir, 'index.json')));
+      dir = normalized;
+      await _saveIndex();
+      _emit();
+      return true;
+    } catch (e) {
+      debugPrint('downloads dir: $e');
+      return false;
+    }
+  }
+
+  static Future<void> _moveFile(File from, File to) async {
+    try {
+      if (!await from.exists()) return;
+      await to.parent.create(recursive: true);
+      if (await to.exists()) await to.delete();
+      try {
+        await from.rename(to.path);
+      } on FileSystemException {
+        // Different drive or mount: copy, then remove the old file.
+        await from.copy(to.path);
+        await from.delete();
+      }
+    } on FileSystemException {
+      // A locked or missing file: the next load drops the missing entry.
+    }
   }
 
   /// Deletes all saved songs and their lyrics.

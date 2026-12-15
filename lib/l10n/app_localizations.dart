@@ -3951,6 +3951,144 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'歌词'**
   String get downloadsLyrics;
+
+  /// Settings toggle: glassmorphism look across the app
+  ///
+  /// In zh, this message translates to:
+  /// **'玻璃效果'**
+  String get settingsGlass;
+
+  /// Settings picker: how the singing lyric line is drawn
+  ///
+  /// In zh, this message translates to:
+  /// **'歌词样式'**
+  String get settingsLyricsStyle;
+
+  /// Lyrics style option: plain text
+  ///
+  /// In zh, this message translates to:
+  /// **'经典'**
+  String get lyricsStyleClassic;
+
+  /// Lyrics style option: accent color glow on the singing line
+  ///
+  /// In zh, this message translates to:
+  /// **'发光'**
+  String get lyricsStyleGlow;
+
+  /// Lyrics style option: strong neon glow on the singing line
+  ///
+  /// In zh, this message translates to:
+  /// **'霓虹'**
+  String get lyricsStyleNeon;
+
+  /// Lyrics style option: outlined text on the singing line
+  ///
+  /// In zh, this message translates to:
+  /// **'描边'**
+  String get lyricsStyleOutline;
+
+  /// Settings picker: text size of the lyrics
+  ///
+  /// In zh, this message translates to:
+  /// **'歌词大小'**
+  String get settingsLyricsSize;
+
+  /// Lyrics size option: small
+  ///
+  /// In zh, this message translates to:
+  /// **'小'**
+  String get lyricsSizeSmall;
+
+  /// Lyrics size option: medium
+  ///
+  /// In zh, this message translates to:
+  /// **'中'**
+  String get lyricsSizeMedium;
+
+  /// Lyrics size option: large
+  ///
+  /// In zh, this message translates to:
+  /// **'大'**
+  String get lyricsSizeLarge;
+
+  /// Settings picker: left or center alignment of the lyrics
+  ///
+  /// In zh, this message translates to:
+  /// **'歌词对齐'**
+  String get settingsLyricsAlign;
+
+  /// Lyrics alignment option: left
+  ///
+  /// In zh, this message translates to:
+  /// **'左对齐'**
+  String get lyricsAlignLeft;
+
+  /// Lyrics alignment option: center
+  ///
+  /// In zh, this message translates to:
+  /// **'居中'**
+  String get lyricsAlignCenter;
+
+  /// Home page section title: recently played songs
+  ///
+  /// In zh, this message translates to:
+  /// **'最近播放'**
+  String get homeRecentlyPlayed;
+
+  /// Home page section title: songs similar to the current one
+  ///
+  /// In zh, this message translates to:
+  /// **'相似歌曲'**
+  String get homeSimilarSongs;
+
+  /// Home page section title: viral or trending music
+  ///
+  /// In zh, this message translates to:
+  /// **'热门音乐'**
+  String get homeViral;
+
+  /// About page: who owns and maintains the app
+  ///
+  /// In zh, this message translates to:
+  /// **'由 diwakarsingh07 拥有和维护'**
+  String get aboutOwnedBy;
+
+  /// About page: license credit line
+  ///
+  /// In zh, this message translates to:
+  /// **'基于 YesPlayMusic（GPL-3.0）'**
+  String get aboutBasedOn;
+
+  /// About page button: download the update and start the installer
+  ///
+  /// In zh, this message translates to:
+  /// **'立即更新'**
+  String get aboutUpdateNow;
+
+  /// About page status while the update downloads
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载更新… {progress}'**
+  String aboutDownloadingUpdate(String progress);
+
+  /// About page status when downloading the update fails
+  ///
+  /// In zh, this message translates to:
+  /// **'下载失败：{error}'**
+  String updaterDownloadFailed(String error);
+
+  /// Settings storage button: choose where downloaded songs are saved
+  ///
+  /// In zh, this message translates to:
+  /// **'选择文件夹'**
+  String get storageChangeDownloadFolder;
+
+  /// Toast after changing the download folder
+  ///
+  /// In zh, this message translates to:
+  /// **'下载文件夹已更新'**
+  String get storageDownloadFolderChanged;
 }
 
 class _AppLocalizationsDelegate

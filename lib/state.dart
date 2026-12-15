@@ -57,6 +57,22 @@ enum LyricMode { original, both, trans }
 /// How the singing line moves: still, a spring bounce, or a word-by-word dance.
 enum LyricsMotion { off, bounce, dance }
 
+/// How the singing lyric line is drawn: plain white, an accent glow, a stronger neon glow, or outlined.
+enum LyricsStyle { classic, glow, neon, outline }
+
+/// Text size of the lyrics in Now Playing.
+enum LyricsSize {
+  small(0.85),
+  medium(1.0),
+  large(1.18);
+
+  const LyricsSize(this.scale);
+  final double scale;
+}
+
+/// Whether lyric lines sit on the left or in the center.
+enum LyricsAlign { left, center }
+
 enum LoopMode { off, all, one }
 
 /// Default tab opened when entering the Library page.
@@ -1561,9 +1577,39 @@ class AppState extends ChangeNotifier {
     maxBytes: _cacheLimitBytes,
   );
 
+  /// Default folder for downloaded songs: `<supportDir>/downloads`.
+  static String defaultDownloadsDir() => p.join(supportDir(), 'downloads');
+
+  /// Download folder saved in prefs, or the default one.
+  static String resolvedDownloadsDir() {
+    final raw = (_prefs()['downloadsDir'] as String?)?.trim() ?? '';
+    return raw.isEmpty ? defaultDownloadsDir() : _normalizeCachePath(raw);
+  }
+
+  /// Current folder for downloaded songs.
+  String get downloadsDir => downloads.dir;
+
+  /// Whether a custom download folder is set.
+  bool get hasCustomDownloadsDir =>
+      !sameCacheDirPath(downloads.dir, defaultDownloadsDir());
+
+  /// Moves saved songs to [newDir] and remembers it. Returns true when the folder changed.
+  Future<bool> setDownloadsDir(String newDir) async {
+    final normalized = _normalizeCachePath(newDir);
+    if (normalized.isEmpty || !await downloads.setDir(normalized)) {
+      return false;
+    }
+    _savePrefs({'downloadsDir': hasCustomDownloadsDir ? downloads.dir : null});
+    notifyListeners();
+    return true;
+  }
+
+  /// Moves saved songs back to [defaultDownloadsDir].
+  Future<bool> resetDownloadsDir() => setDownloadsDir(defaultDownloadsDir());
+
   /// Songs the user saved with their lyrics; kept apart from the caches, so clearing caches never removes them.
   late final DownloadStore downloads = DownloadStore(
-    dir: p.join(supportDir(), 'downloads'),
+    dir: resolvedDownloadsDir(),
   );
   StreamSubscription<String>? _cacheSub;
 
@@ -3185,6 +3231,9 @@ class AppState extends ChangeNotifier {
 
   late final List<m.Track> _recentPlayed = _loadRecentPlayed();
 
+  /// Recently played songs, newest first, for the home page section.
+  List<Track> get recentPlayed => [for (final t in _recentPlayed) Track.of(t)];
+
   List<m.Track> _loadRecentPlayed() {
     final raw = _prefs()['recentPlayed'];
     if (raw is! List) return [];
@@ -3200,7 +3249,7 @@ class AppState extends ChangeNotifier {
 
   void _rememberPlayed(Track t) {
     final ref = t.ref;
-    if (ref == null || ref.source == 'local') return;
+    if (ref == null) return;
     final wasFirst =
         _recentPlayed.isNotEmpty && _recentPlayed.first.key == ref.key;
     _recentPlayed.removeWhere((x) => x.key == ref.key);
@@ -5179,6 +5228,53 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  LyricsStyle _lyricsStyle = LyricsStyle.values.firstWhere(
+    (x) => x.name == _prefs()['lyricsStyle'],
+    orElse: () => LyricsStyle.classic,
+  );
+  LyricsStyle get lyricsStyle => _lyricsStyle;
+  void setLyricsStyle(LyricsStyle s) {
+    if (_lyricsStyle == s) return;
+    _lyricsStyle = s;
+    _savePrefs({'lyricsStyle': s.name});
+    notifyListeners();
+  }
+
+  LyricsSize _lyricsSize = LyricsSize.values.firstWhere(
+    (x) => x.name == _prefs()['lyricsSize'],
+    orElse: () => LyricsSize.medium,
+  );
+  LyricsSize get lyricsSize => _lyricsSize;
+  void setLyricsSize(LyricsSize s) {
+    if (_lyricsSize == s) return;
+    _lyricsSize = s;
+    _savePrefs({'lyricsSize': s.name});
+    notifyListeners();
+  }
+
+  LyricsAlign _lyricsAlign = LyricsAlign.values.firstWhere(
+    (x) => x.name == _prefs()['lyricsAlign'],
+    orElse: () => LyricsAlign.left,
+  );
+  LyricsAlign get lyricsAlign => _lyricsAlign;
+  void setLyricsAlign(LyricsAlign a) {
+    if (_lyricsAlign == a) return;
+    _lyricsAlign = a;
+    _savePrefs({'lyricsAlign': a.name});
+    notifyListeners();
+  }
+
+  /// Translucent glass look across the app. On by default.
+  bool _glassmorphism = _prefs()['glassmorphism'] != false;
+  bool get glassmorphism => _glassmorphism;
+  void setGlassmorphism(bool on) {
+    if (_glassmorphism == on) return;
+    _glassmorphism = on;
+    _savePrefs({'glassmorphism': on});
+    applyTheme();
+    notifyListeners();
+  }
+
   /// On: the mini player always shows the current lyric. Off: only while hovering its progress bar.
   bool _miniLyric = _prefs()['miniLyric'] == true;
   bool get miniLyric => _miniLyric;
@@ -5407,6 +5503,8 @@ class AppState extends ChangeNotifier {
   void applyTheme() {
     P = isDark ? Palette.darkPalette : Palette.lightPalette;
     accent = (isDark ? swatchesDark : swatchesLight)[swatch];
+    glassOn = _glassmorphism;
+    if (glassOn) P = glassPalette(P);
   }
 
   void update(void Function() f) {

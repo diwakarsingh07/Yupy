@@ -20,6 +20,7 @@ import '../ui.dart';
 import 'album.dart';
 import 'artist.dart';
 import 'common.dart';
+import 'home_extras.dart';
 import 'home_sections.dart';
 import 'home_skeleton.dart';
 import 'library.dart' show addedText;
@@ -676,6 +677,7 @@ class _BrowseBody extends StatelessWidget {
         browse,
         restorationPrefix: ['home', source],
       ),
+      HomeExtras(source: source, browse: browse),
     ],
   );
 }
