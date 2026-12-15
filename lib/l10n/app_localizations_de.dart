@@ -2222,4 +2222,37 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Konsolenausgaben, Lebenszyklusereignisse und Aufrufergebnisse dieser App-Sitzung erscheinen hier';
+
+  @override
+  String get actionOff => 'Aus';
+
+  @override
+  String get menuDownload => 'Herunterladen';
+
+  @override
+  String get menuDownloading => 'Wird heruntergeladen…';
+
+  @override
+  String get menuRemoveDownload => 'Download entfernen';
+
+  @override
+  String get downloadDone => 'Heruntergeladen';
+
+  @override
+  String get downloadFailed => 'Download fehlgeschlagen';
+
+  @override
+  String get downloadRemoved => 'Download entfernt';
+
+  @override
+  String get downloadsCleared => 'Downloads entfernt';
+
+  @override
+  String get storageDownloads => 'Downloads';
+
+  @override
+  String get storageClearDownloads => 'Alle Downloads entfernen';
+
+  @override
+  String get storageRecentCache => 'Zuletzt Gehörtes behalten';
 }

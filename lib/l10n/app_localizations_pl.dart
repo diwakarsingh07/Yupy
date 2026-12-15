@@ -2219,4 +2219,37 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Wyjście konsoli, zdarzenia cyklu życia i wyniki wywołań z tej sesji pojawią się tutaj';
+
+  @override
+  String get actionOff => 'Wyłączone';
+
+  @override
+  String get menuDownload => 'Pobierz';
+
+  @override
+  String get menuDownloading => 'Pobieranie…';
+
+  @override
+  String get menuRemoveDownload => 'Usuń pobieranie';
+
+  @override
+  String get downloadDone => 'Pobrano';
+
+  @override
+  String get downloadFailed => 'Pobieranie nie powiodło się';
+
+  @override
+  String get downloadRemoved => 'Usunięto pobranie';
+
+  @override
+  String get downloadsCleared => 'Usunięto pobrania';
+
+  @override
+  String get storageDownloads => 'Pobrane';
+
+  @override
+  String get storageClearDownloads => 'Usuń wszystkie pobrania';
+
+  @override
+  String get storageRecentCache => 'Zachowuj ostatnio odtwarzane';
 }

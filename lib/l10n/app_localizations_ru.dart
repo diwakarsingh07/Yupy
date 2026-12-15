@@ -2208,4 +2208,37 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Вывод консоли, события жизненного цикла и результаты вызовов за этот сеанс приложения появятся здесь';
+
+  @override
+  String get actionOff => 'Выкл.';
+
+  @override
+  String get menuDownload => 'Скачать';
+
+  @override
+  String get menuDownloading => 'Загрузка…';
+
+  @override
+  String get menuRemoveDownload => 'Удалить загрузку';
+
+  @override
+  String get downloadDone => 'Загружено';
+
+  @override
+  String get downloadFailed => 'Ошибка загрузки';
+
+  @override
+  String get downloadRemoved => 'Загрузка удалена';
+
+  @override
+  String get downloadsCleared => 'Загрузки удалены';
+
+  @override
+  String get storageDownloads => 'Загрузки';
+
+  @override
+  String get storageClearDownloads => 'Удалить все загрузки';
+
+  @override
+  String get storageRecentCache => 'Хранить недавно прослушанное';
 }

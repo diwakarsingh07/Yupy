@@ -2162,4 +2162,37 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'このアプリセッションのコンソール出力、ライフサイクルイベント、呼び出し結果がここに表示されます';
+
+  @override
+  String get actionOff => 'オフ';
+
+  @override
+  String get menuDownload => 'ダウンロード';
+
+  @override
+  String get menuDownloading => 'ダウンロード中…';
+
+  @override
+  String get menuRemoveDownload => 'ダウンロードを削除';
+
+  @override
+  String get downloadDone => 'ダウンロード済み';
+
+  @override
+  String get downloadFailed => 'ダウンロードに失敗しました';
+
+  @override
+  String get downloadRemoved => 'ダウンロードを削除しました';
+
+  @override
+  String get downloadsCleared => 'すべてのダウンロードを削除しました';
+
+  @override
+  String get storageDownloads => 'ダウンロード';
+
+  @override
+  String get storageClearDownloads => 'すべてのダウンロードを削除';
+
+  @override
+  String get storageRecentCache => '最近再生した曲を保持';
 }

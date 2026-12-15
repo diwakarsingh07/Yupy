@@ -1187,6 +1187,9 @@ String _formatCacheLimit(AppLocalizations l, int bytes) {
 }
 
 // Three colors in the cache bar: API, audio, images
+String _recentCacheName(AppLocalizations l, int n) =>
+    n <= 0 ? l.actionOff : l.countTracks(n);
+
 const _cacheApi = Color(0xFF2F7DE1);
 const _cacheImg = Color(0xFF6E56CF);
 const _cacheAudio = Color(0xFFE0892B);
@@ -1270,6 +1273,12 @@ class _StorageState extends State<_Storage> {
       if (mounted) setState(() => _switchingDir = false);
     }
     await _measure();
+  }
+
+  void _openDownloads() {
+    final dir = context.appRead.downloads.dir;
+    Directory(dir).createSync(recursive: true);
+    openExternal(dir);
   }
 
   @override
@@ -1416,6 +1425,55 @@ class _StorageState extends State<_Storage> {
             hint: app.cacheRoot,
           ),
         ],
+        _rule(),
+        _row(
+          72,
+          l.storageDownloads,
+          Padding(
+            padding: const EdgeInsets.only(left: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (app.downloads.count > 0) ...[
+                  Btn(
+                    label: l.storageClearDownloads,
+                    size: BtnSize.s,
+                    kind: BtnKind.secondary,
+                    enabled: !_clearing && !_switchingDir,
+                    onTap: () => context.appRead.clearDownloads(),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                Btn(
+                  label: l.actionOpen,
+                  size: BtnSize.s,
+                  kind: BtnKind.secondary,
+                  onTap: _openDownloads,
+                ),
+              ],
+            ),
+          ),
+          hint: app.downloads.count == 0
+              ? ''
+              : '${l.countTracks(app.downloads.count)} · ${_mb(app.downloads.totalBytes)}',
+        ),
+        _rule(),
+        _row(
+          64,
+          l.storageRecentCache,
+          _Pick(
+            label: _recentCacheName(l, app.recentCacheCount),
+            items: [
+              for (final n in AppState.recentCachePresets)
+                MenuItem(
+                  '',
+                  _recentCacheName(l, n),
+                  checked: app.recentCacheCount == n,
+                  onTap: () => app.setRecentCacheCount(n),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }

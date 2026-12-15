@@ -662,5 +662,16 @@
 
   "pluginDiagnostics": "Diagnostik",
   "pluginDiagnosticsEmpty": "Belum ada catatan diagnostik",
-  "pluginDiagnosticsEmptySub": "Output konsol, peristiwa siklus hidup, dan hasil panggilan dari sesi ini akan muncul di sini"
+  "pluginDiagnosticsEmptySub": "Output konsol, peristiwa siklus hidup, dan hasil panggilan dari sesi ini akan muncul di sini",
+  "actionOff": "Mati",
+  "menuDownload": "Unduh",
+  "menuDownloading": "Mengunduh…",
+  "menuRemoveDownload": "Hapus unduhan",
+  "downloadDone": "Terunduh",
+  "downloadFailed": "Gagal mengunduh",
+  "downloadRemoved": "Unduhan dihapus",
+  "downloadsCleared": "Semua unduhan dihapus",
+  "storageDownloads": "Unduhan",
+  "storageClearDownloads": "Hapus semua unduhan",
+  "storageRecentCache": "Simpan lagu terakhir diputar"
 }

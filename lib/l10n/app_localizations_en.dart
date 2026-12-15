@@ -2201,4 +2201,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Console output, lifecycle events, and call results from this app session will appear here';
+
+  @override
+  String get actionOff => 'Off';
+
+  @override
+  String get menuDownload => 'Download';
+
+  @override
+  String get menuDownloading => 'Downloading…';
+
+  @override
+  String get menuRemoveDownload => 'Remove download';
+
+  @override
+  String get downloadDone => 'Downloaded';
+
+  @override
+  String get downloadFailed => 'Download failed';
+
+  @override
+  String get downloadRemoved => 'Download removed';
+
+  @override
+  String get downloadsCleared => 'Downloads removed';
+
+  @override
+  String get storageDownloads => 'Downloads';
+
+  @override
+  String get storageClearDownloads => 'Remove all downloads';
+
+  @override
+  String get storageRecentCache => 'Keep recently played';
 }

@@ -650,5 +650,16 @@
   "pluginErrSyncIdMismatch": "目錄中的外掛 id 為 {actual}，與目前外掛 {expected} 不一致",
   "pluginDiagnostics": "診斷日誌",
   "pluginDiagnosticsEmpty": "還沒有診斷記錄",
-  "pluginDiagnosticsEmptySub": "本次應用程式執行期間的控制台輸出、生命週期事件和呼叫結果會顯示在這裡"
+  "pluginDiagnosticsEmptySub": "本次應用程式執行期間的控制台輸出、生命週期事件和呼叫結果會顯示在這裡",
+  "actionOff": "關閉",
+  "menuDownload": "下載",
+  "menuDownloading": "正在下載…",
+  "menuRemoveDownload": "移除下載",
+  "downloadDone": "已下載",
+  "downloadFailed": "下載失敗",
+  "downloadRemoved": "已移除下載",
+  "downloadsCleared": "已移除全部下載",
+  "storageDownloads": "下載",
+  "storageClearDownloads": "移除全部下載",
+  "storageRecentCache": "快取最近播放"
 }

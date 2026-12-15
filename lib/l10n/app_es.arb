@@ -650,5 +650,16 @@
   "pluginErrSyncIdMismatch": "La carpeta contiene el plugin “{actual}”, se esperaba “{expected}”",
   "pluginDiagnostics": "Diagnóstico",
   "pluginDiagnosticsEmpty": "Aún no hay diagnósticos",
-  "pluginDiagnosticsEmptySub": "La salida de consola, los eventos de ciclo de vida y los resultados de llamadas de esta sesión aparecerán aquí"
+  "pluginDiagnosticsEmptySub": "La salida de consola, los eventos de ciclo de vida y los resultados de llamadas de esta sesión aparecerán aquí",
+  "actionOff": "Desactivado",
+  "menuDownload": "Descargar",
+  "menuDownloading": "Descargando…",
+  "menuRemoveDownload": "Quitar descarga",
+  "downloadDone": "Descargado",
+  "downloadFailed": "Error al descargar",
+  "downloadRemoved": "Descarga eliminada",
+  "downloadsCleared": "Descargas eliminadas",
+  "storageDownloads": "Descargas",
+  "storageClearDownloads": "Quitar todas las descargas",
+  "storageRecentCache": "Guardar reproducción reciente"
 }

@@ -2163,4 +2163,37 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       '이 앱 세션의 콘솔 출력, 수명 주기 이벤트, 호출 결과가 여기에 표시됩니다';
+
+  @override
+  String get actionOff => '끔';
+
+  @override
+  String get menuDownload => '다운로드';
+
+  @override
+  String get menuDownloading => '다운로드 중…';
+
+  @override
+  String get menuRemoveDownload => '다운로드 삭제';
+
+  @override
+  String get downloadDone => '다운로드됨';
+
+  @override
+  String get downloadFailed => '다운로드 실패';
+
+  @override
+  String get downloadRemoved => '다운로드 삭제됨';
+
+  @override
+  String get downloadsCleared => '모든 다운로드 삭제됨';
+
+  @override
+  String get storageDownloads => '다운로드';
+
+  @override
+  String get storageClearDownloads => '모든 다운로드 삭제';
+
+  @override
+  String get storageRecentCache => '최근 재생곡 유지';
 }

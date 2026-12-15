@@ -3861,6 +3861,72 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'本次应用运行期间的控制台输出、生命周期事件和调用结果会显示在这里'**
   String get pluginDiagnosticsEmptySub;
+
+  /// Generic Off option label in a picker
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭'**
+  String get actionOff;
+
+  /// Track menu item that downloads the song with its lyrics
+  ///
+  /// In zh, this message translates to:
+  /// **'下载'**
+  String get menuDownload;
+
+  /// Track menu item shown while a download is running
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载…'**
+  String get menuDownloading;
+
+  /// Track menu item that deletes the downloaded song and lyrics
+  ///
+  /// In zh, this message translates to:
+  /// **'移除下载'**
+  String get menuRemoveDownload;
+
+  /// Toast after a song download finishes
+  ///
+  /// In zh, this message translates to:
+  /// **'已下载'**
+  String get downloadDone;
+
+  /// Toast when a song download fails
+  ///
+  /// In zh, this message translates to:
+  /// **'下载失败'**
+  String get downloadFailed;
+
+  /// Toast after a downloaded song is removed
+  ///
+  /// In zh, this message translates to:
+  /// **'已移除下载'**
+  String get downloadRemoved;
+
+  /// Toast after all downloads are removed
+  ///
+  /// In zh, this message translates to:
+  /// **'已移除全部下载'**
+  String get downloadsCleared;
+
+  /// Settings storage row label for downloaded songs
+  ///
+  /// In zh, this message translates to:
+  /// **'下载'**
+  String get storageDownloads;
+
+  /// Button that removes all downloaded songs
+  ///
+  /// In zh, this message translates to:
+  /// **'移除全部下载'**
+  String get storageClearDownloads;
+
+  /// Settings label for how many recently played songs stay cached
+  ///
+  /// In zh, this message translates to:
+  /// **'缓存最近播放'**
+  String get storageRecentCache;
 }
 
 class _AppLocalizationsDelegate

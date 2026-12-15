@@ -2184,4 +2184,37 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'ข้อความคอนโซล เหตุการณ์วงจรชีวิต และผลลัพธ์การเรียกใช้งานในเซสชันนี้จะแสดงที่นี่';
+
+  @override
+  String get actionOff => 'ปิด';
+
+  @override
+  String get menuDownload => 'ดาวน์โหลด';
+
+  @override
+  String get menuDownloading => 'กำลังดาวน์โหลด…';
+
+  @override
+  String get menuRemoveDownload => 'ลบการดาวน์โหลด';
+
+  @override
+  String get downloadDone => 'ดาวน์โหลดแล้ว';
+
+  @override
+  String get downloadFailed => 'ดาวน์โหลดไม่สำเร็จ';
+
+  @override
+  String get downloadRemoved => 'ลบการดาวน์โหลดแล้ว';
+
+  @override
+  String get downloadsCleared => 'ลบการดาวน์โหลดทั้งหมดแล้ว';
+
+  @override
+  String get storageDownloads => 'ดาวน์โหลด';
+
+  @override
+  String get storageClearDownloads => 'ลบการดาวน์โหลดทั้งหมด';
+
+  @override
+  String get storageRecentCache => 'เก็บเพลงที่เล่นล่าสุด';
 }

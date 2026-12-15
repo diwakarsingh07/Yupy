@@ -2200,4 +2200,37 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Output konsol, peristiwa siklus hidup, dan hasil panggilan dari sesi ini akan muncul di sini';
+
+  @override
+  String get actionOff => 'Mati';
+
+  @override
+  String get menuDownload => 'Unduh';
+
+  @override
+  String get menuDownloading => 'Mengunduh…';
+
+  @override
+  String get menuRemoveDownload => 'Hapus unduhan';
+
+  @override
+  String get downloadDone => 'Terunduh';
+
+  @override
+  String get downloadFailed => 'Gagal mengunduh';
+
+  @override
+  String get downloadRemoved => 'Unduhan dihapus';
+
+  @override
+  String get downloadsCleared => 'Semua unduhan dihapus';
+
+  @override
+  String get storageDownloads => 'Unduhan';
+
+  @override
+  String get storageClearDownloads => 'Hapus semua unduhan';
+
+  @override
+  String get storageRecentCache => 'Simpan lagu terakhir diputar';
 }

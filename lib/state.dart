@@ -19,6 +19,7 @@ import 'music/local/local_source.dart';
 import 'music/lrc.dart' as lrc;
 import 'music/lyrics_providers.dart';
 import 'cache/audio_cache.dart';
+import 'cache/downloads.dart';
 import 'cache/image_cache.dart';
 import 'cache/playlist_mutations.dart';
 import 'cache/requests.dart';
@@ -129,6 +130,8 @@ class AppState extends ChangeNotifier {
     _restorePlayer();
     _loadSearchHistory();
     pos.addListener(_savePlayerSoon);
+    downloads.load();
+    downloads.changes.listen((_) => _notifySoon());
   }
 
   Timer? _trimTimer;
@@ -1557,6 +1560,11 @@ class AppState extends ChangeNotifier {
     dir: p.join(_cacheRoot, 'audio'),
     maxBytes: _cacheLimitBytes,
   );
+
+  /// Songs the user saved with their lyrics; kept apart from the caches, so clearing caches never removes them.
+  late final DownloadStore downloads = DownloadStore(
+    dir: p.join(supportDir(), 'downloads'),
+  );
   StreamSubscription<String>? _cacheSub;
 
   /// Sources that aren't cached, like local music: results are kept in memory for this run.
@@ -1776,6 +1784,9 @@ class AppState extends ChangeNotifier {
   void _scheduleRefresh([Duration delay = const Duration(seconds: 2)]) {
     _refreshTimer?.cancel();
     _refreshTimer = Timer(delay, _refreshIdle);
+    if (playing && _recentCacheCount > 0) {
+      _kickRecentCache(const Duration(seconds: 12));
+    }
   }
 
   void _refreshIdle() {
@@ -2970,7 +2981,8 @@ class AppState extends ChangeNotifier {
       if (ref == null) continue;
       if (ref.source != 'local' &&
           t.key != current &&
-          audio.length < _prefetchAudioCount) {
+          audio.length < _prefetchAudioCount &&
+          !downloads.has(t.key)) {
         final key = '${cacheSpace(ref.source)}/${ref.id}';
         if (seenAudio.add(key)) audio.add((t, key));
       }
@@ -3151,6 +3163,136 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  // ───── Recently played cache worker ─────
+  // Keeps the audio and lyrics of the newest [recentCacheCount] played songs in the disk cache, so
+  // playing them again starts at once and recent songs work offline. Runs while music plays, one
+  // song at a time, and never competes with the song being played or with the lookahead prefetch.
+
+  static const recentCachePresets = [0, 5, 10, 20];
+  static const _recentPlayedMax = 30;
+
+  int _recentCacheCount =
+      ((_prefs()['recentCacheCount'] as num?)?.toInt() ?? 10).clamp(0, 100);
+  int get recentCacheCount => _recentCacheCount;
+
+  Future<void> setRecentCacheCount(int n) async {
+    if (n < 0 || n == _recentCacheCount) return;
+    _recentCacheCount = n;
+    _savePrefs({'recentCacheCount': n});
+    notifyListeners();
+    _kickRecentCache(const Duration(seconds: 1));
+  }
+
+  late final List<m.Track> _recentPlayed = _loadRecentPlayed();
+
+  List<m.Track> _loadRecentPlayed() {
+    final raw = _prefs()['recentPlayed'];
+    if (raw is! List) return [];
+    final out = <m.Track>[];
+    for (final e in raw) {
+      if (e is! Map) continue;
+      try {
+        out.add(m.Track.fromJson(Map<String, dynamic>.from(e)));
+      } catch (_) {}
+    }
+    return out;
+  }
+
+  void _rememberPlayed(Track t) {
+    final ref = t.ref;
+    if (ref == null || ref.source == 'local') return;
+    final wasFirst =
+        _recentPlayed.isNotEmpty && _recentPlayed.first.key == ref.key;
+    _recentPlayed.removeWhere((x) => x.key == ref.key);
+    _recentPlayed.insert(0, ref);
+    if (_recentPlayed.length > _recentPlayedMax) {
+      _recentPlayed.removeRange(_recentPlayedMax, _recentPlayed.length);
+    }
+    if (!wasFirst) {
+      _savePrefs({
+        'recentPlayed': [for (final x in _recentPlayed) x.toJson()],
+      });
+      _kickRecentCache(const Duration(seconds: 4));
+    }
+  }
+
+  Timer? _recentTimer;
+  bool _recentPumping = false;
+
+  void _kickRecentCache(Duration delay) {
+    if (_disposed || _recentCacheCount <= 0) return;
+    _recentTimer?.cancel();
+    _recentTimer = Timer(delay, () => unawaited(_recentCachePass()));
+  }
+
+  /// One worker pass over the newest [recentCacheCount] played songs: warm their lyrics and cache
+  /// their audio files. Stops as soon as the app stops playing or the setting turns off.
+  Future<void> _recentCachePass() async {
+    if (_disposed || _recentPumping || _recentCacheCount <= 0 || !playing) {
+      return;
+    }
+    if (_prefetchPumping || _downloadingTracks.isNotEmpty) {
+      // Let the lookahead prefetch or a user download finish first
+      _kickRecentCache(const Duration(seconds: 20));
+      return;
+    }
+    _recentPumping = true;
+    try {
+      final list = _recentPlayed.take(_recentCacheCount).toList();
+      for (final t in list) {
+        if (_disposed || !playing || _recentCacheCount <= 0) return;
+        final ref = t;
+        if (ref.source == 'local') continue;
+        // Saved songs play from their own file
+        if (downloads.has(ref.key)) continue;
+        final src = sources[ref.source];
+        if (src == null || !src.can(Op.stream)) continue;
+        // Lyrics: the source result is cached on disk, so the lyrics tab opens at once
+        if (src.can(Op.lyrics)) {
+          final req = DataReq.lyrics(ref.source, ref.id);
+          if (peekData(req) == null) {
+            try {
+              await getData(req);
+            } catch (_) {}
+            if (_disposed || !playing) return;
+          }
+        }
+        // Never compete with the download of the song being played
+        final userKey = _cachingAudioKey;
+        if (userKey != null) {
+          final inflight = audioCache.inflight(userKey);
+          if (inflight != null) await inflight;
+        }
+        if (_disposed || !playing) return;
+        final key = '${cacheSpace(ref.source)}/${ref.id}';
+        if (key == _cachingAudioKey || key == _preloadingAudioKey) continue;
+        if (audioCache.inflight(key) != null) continue;
+        if (await audioCache.get(key) != null) continue;
+        m.AudioStream s;
+        try {
+          s = await sources.stream(ref);
+        } catch (_) {
+          continue;
+        }
+        if (_downloadingTracks.isNotEmpty) return;
+        if (!AudioDiskCache.isCacheable(s)) continue;
+        if (await audioCache.get(key) != null) continue;
+        await audioCache.cache(key, s);
+      }
+    } finally {
+      _recentPumping = false;
+      if (!_disposed &&
+          playing &&
+          _recentCacheCount > 0 &&
+          !(_recentTimer?.isActive ?? false)) {
+        _recentTimer = Timer(
+          const Duration(minutes: 3),
+          () => unawaited(_recentCachePass()),
+        );
+      }
+    }
+  }
+
   // ───── Gapless playback ─────
   // Shortly before the current track ends, queue the next one (a local file or
   // cached audio) in mpv, which continues by itself; [_onAdvanced] then moves the
@@ -3226,7 +3368,8 @@ class AppState extends ChangeNotifier {
       // Only queue local files: no headers or expiring URLs, and mpv prefetches them fast
       final m.AudioStream? s = ref.source == 'local'
           ? await sources.stream(ref)
-          : await audioCache.get('${cacheSpace(ref.source)}/${ref.id}');
+          : (await downloads.audio(t.key) ??
+                await audioCache.get('${cacheSpace(ref.source)}/${ref.id}'));
       if (s == null || !s.url.startsWith('file:')) {
         _armMissSig = sig;
         _armMissAt = DateTime.now();
@@ -3512,10 +3655,10 @@ class AppState extends ChangeNotifier {
     // Cancels prefetch downloads that fell out of the lookahead right away;
     // the next pass is only re-debounced once this track actually opens
     _reconcilePrefetch();
-    // Disk audio cache hit (valid for a month): play the local file directly, no network and no SWR
+    // Disk audio cache hit (valid for a month) or a saved download: play the local file directly, no network and no SWR
     m.AudioStream? cached;
     if (audioKey != null) {
-      cached = await audioCache.get(audioKey);
+      cached = await downloads.audio(t.key) ?? await audioCache.get(audioKey);
       if (_loadedKey != t.key) return;
     }
     final preloaded = cached == null ? _takePreloadedStream(t.key) : null;
@@ -3553,6 +3696,7 @@ class AppState extends ChangeNotifier {
         _playbackSoon(force: true);
         // Record only which source, not which song; restoring the queue at launch (without playing) doesn't count
         if (playing) {
+          _rememberPlayed(t);
           Analytics.instance.event('play', {
             'music_source': ref.source,
             'from_cache': '${cached != null}',
@@ -4796,6 +4940,12 @@ class AppState extends ChangeNotifier {
     _lyricsRequests[t.key] = request;
     bool currentRequest() => current() && _lyricsRequests[t.key] == request;
     try {
+      final saved = await downloads.lyrics(t.key);
+      if (!currentRequest()) return;
+      if (saved != null) {
+        _settleLyrics(t, m.Lyrics(lrc: saved));
+        return;
+      }
       final l = src == null || !src.can(Op.lyrics)
           ? const m.Lyrics()
           : await getData(DataReq.lyrics(ref.source, ref.id));
@@ -4848,6 +4998,97 @@ class AppState extends ChangeNotifier {
     _lyricsKey = t.key;
     _broadcastLyricsChanged();
     notifyListeners();
+  }
+
+  // ───── Downloads ─────
+  // Songs the user saves: the audio file plus its lyrics, kept until removed and played without the network.
+
+  final Set<String> _downloadingTracks = {};
+
+  /// [t] is saved in the downloads folder. Local files need no download.
+  bool isDownloaded(Track t) => downloads.has(t.key);
+
+  /// A download of [t] is running now.
+  bool isDownloading(Track t) => _downloadingTracks.contains(t.key);
+
+  /// Saves [t] (audio and, when found, its lyrics) into the downloads folder.
+  Future<void> downloadTrack(Track t) async {
+    final ref = t.ref;
+    if (ref == null || ref.source == 'local') return;
+    final key = t.key;
+    if (_downloadingTracks.contains(key) || downloads.has(key)) return;
+    _downloadingTracks.add(key);
+    notifyListeners();
+    try {
+      final s = await sources.stream(ref);
+      if (!AudioDiskCache.isCacheable(s)) {
+        showToast(L.downloadFailed);
+        return;
+      }
+      final text = await _lyricsTextFor(t, ref.source, ref.id);
+      final ok = await downloads.add(ref, s, lyrics: text);
+      showToast(ok ? L.downloadDone : L.downloadFailed);
+    } catch (_) {
+      showToast(L.downloadFailed);
+    } finally {
+      _downloadingTracks.remove(key);
+      notifyListeners();
+    }
+  }
+
+  /// Deletes the downloaded audio and lyrics of [t].
+  Future<void> removeDownload(Track t) async {
+    if (!downloads.has(t.key)) return;
+    await downloads.remove(t.key);
+    notifyListeners();
+    showToast(L.downloadRemoved);
+  }
+
+  /// Deletes all downloads.
+  Future<void> clearDownloads() async {
+    if (downloads.count == 0) return;
+    await downloads.clear();
+    notifyListeners();
+    showToast(L.downloadsCleared);
+  }
+
+  /// The lyrics of a song as LRC text: from its source first, then the online providers.
+  Future<String> _lyricsTextFor(Track t, String source, String id) async {
+    try {
+      final src = sources[source];
+      if (src != null && src.can(Op.lyrics)) {
+        final l = await getData(DataReq.lyrics(source, id));
+        if (!l.isEmpty) return _lyricsToLrc(l);
+      }
+    } catch (_) {}
+    try {
+      final online = await _onlineLyrics(t);
+      if (online != null && !online.isEmpty) return _lyricsToLrc(online);
+    } catch (_) {}
+    return '';
+  }
+
+  /// [ly] as LRC text, with the translation on the next line with the same timestamp.
+  static String _lyricsToLrc(m.Lyrics ly) {
+    if (ly.lrc.trim().isNotEmpty && ly.translation.trim().isEmpty) {
+      return ly.lrc;
+    }
+    final lines = lrc.lyricLines(ly);
+    String stamp(int ms) {
+      final mnt = ms ~/ 60000;
+      final sec = (ms % 60000) ~/ 1000;
+      final cs = (ms % 1000) ~/ 10;
+      return '[${mnt.toString().padLeft(2, '0')}:${sec.toString().padLeft(2, '0')}.${cs.toString().padLeft(2, '0')}]';
+    }
+
+    final b = StringBuffer();
+    for (final line in lines) {
+      if (line.text.isNotEmpty) b.writeln('${stamp(line.start)}${line.text}');
+      if (line.translation.isNotEmpty) {
+        b.writeln('${stamp(line.start)}${line.translation}');
+      }
+    }
+    return b.toString();
   }
 
   double get effectiveVolume => muted ? 0 : volume;
@@ -5038,6 +5279,8 @@ class AppState extends ChangeNotifier {
     if (targets.contains(CacheCategory.audio)) {
       _cancelPrefetch();
       _preloadedStreams.clear();
+      _recentTimer?.cancel();
+      _recentTimer = null;
       await audioCache.clear();
     }
     if (targets.contains(CacheCategory.images)) {
@@ -5280,6 +5523,7 @@ class AppState extends ChangeNotifier {
     _refreshTimer?.cancel();
     _pluginUpdateTimer?.cancel();
     _prefetchTimer?.cancel();
+    _recentTimer?.cancel();
     _sleepTick?.cancel();
     if (_eqSave?.isActive ?? false) {
       _eqSave!.cancel();
@@ -5304,6 +5548,7 @@ class AppState extends ChangeNotifier {
     _cacheInvalidationQueue.dispose();
     _pluginDiagnostics.dispose();
     audioCache.dispose();
+    downloads.dispose();
     cache.dispose();
     sources.closeAll();
     pos.dispose();

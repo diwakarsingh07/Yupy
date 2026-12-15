@@ -650,5 +650,16 @@
   "pluginErrSyncIdMismatch": "Le dossier contient le plugin « {actual} » au lieu de « {expected} »",
   "pluginDiagnostics": "Diagnostic",
   "pluginDiagnosticsEmpty": "Aucun diagnostic pour le moment",
-  "pluginDiagnosticsEmptySub": "Les messages console, événements de cycle de vie et résultats d’appels de cette session apparaîtront ici"
+  "pluginDiagnosticsEmptySub": "Les messages console, événements de cycle de vie et résultats d’appels de cette session apparaîtront ici",
+  "actionOff": "Désactivé",
+  "menuDownload": "Télécharger",
+  "menuDownloading": "Téléchargement…",
+  "menuRemoveDownload": "Supprimer le téléchargement",
+  "downloadDone": "Téléchargé",
+  "downloadFailed": "Échec du téléchargement",
+  "downloadRemoved": "Téléchargement supprimé",
+  "downloadsCleared": "Téléchargements supprimés",
+  "storageDownloads": "Téléchargements",
+  "storageClearDownloads": "Supprimer tous les téléchargements",
+  "storageRecentCache": "Garder les écoutes récentes"
 }

@@ -2222,4 +2222,37 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Les messages console, événements de cycle de vie et résultats d’appels de cette session apparaîtront ici';
+
+  @override
+  String get actionOff => 'Désactivé';
+
+  @override
+  String get menuDownload => 'Télécharger';
+
+  @override
+  String get menuDownloading => 'Téléchargement…';
+
+  @override
+  String get menuRemoveDownload => 'Supprimer le téléchargement';
+
+  @override
+  String get downloadDone => 'Téléchargé';
+
+  @override
+  String get downloadFailed => 'Échec du téléchargement';
+
+  @override
+  String get downloadRemoved => 'Téléchargement supprimé';
+
+  @override
+  String get downloadsCleared => 'Téléchargements supprimés';
+
+  @override
+  String get storageDownloads => 'Téléchargements';
+
+  @override
+  String get storageClearDownloads => 'Supprimer tous les téléchargements';
+
+  @override
+  String get storageRecentCache => 'Garder les écoutes récentes';
 }

@@ -2214,4 +2214,37 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'La salida de consola, los eventos de ciclo de vida y los resultados de llamadas de esta sesión aparecerán aquí';
+
+  @override
+  String get actionOff => 'Desactivado';
+
+  @override
+  String get menuDownload => 'Descargar';
+
+  @override
+  String get menuDownloading => 'Descargando…';
+
+  @override
+  String get menuRemoveDownload => 'Quitar descarga';
+
+  @override
+  String get downloadDone => 'Descargado';
+
+  @override
+  String get downloadFailed => 'Error al descargar';
+
+  @override
+  String get downloadRemoved => 'Descarga eliminada';
+
+  @override
+  String get downloadsCleared => 'Descargas eliminadas';
+
+  @override
+  String get storageDownloads => 'Descargas';
+
+  @override
+  String get storageClearDownloads => 'Quitar todas las descargas';
+
+  @override
+  String get storageRecentCache => 'Guardar reproducción reciente';
 }

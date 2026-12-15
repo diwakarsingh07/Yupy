@@ -650,5 +650,16 @@
   "pluginErrSyncIdMismatch": "Der Ordner enthält das Plugin „{actual}“, erwartet wurde „{expected}“",
   "pluginDiagnostics": "Diagnose",
   "pluginDiagnosticsEmpty": "Noch keine Diagnosen",
-  "pluginDiagnosticsEmptySub": "Konsolenausgaben, Lebenszyklusereignisse und Aufrufergebnisse dieser App-Sitzung erscheinen hier"
+  "pluginDiagnosticsEmptySub": "Konsolenausgaben, Lebenszyklusereignisse und Aufrufergebnisse dieser App-Sitzung erscheinen hier",
+  "actionOff": "Aus",
+  "menuDownload": "Herunterladen",
+  "menuDownloading": "Wird heruntergeladen…",
+  "menuRemoveDownload": "Download entfernen",
+  "downloadDone": "Heruntergeladen",
+  "downloadFailed": "Download fehlgeschlagen",
+  "downloadRemoved": "Download entfernt",
+  "downloadsCleared": "Downloads entfernt",
+  "storageDownloads": "Downloads",
+  "storageClearDownloads": "Alle Downloads entfernen",
+  "storageRecentCache": "Zuletzt Gehörtes behalten"
 }

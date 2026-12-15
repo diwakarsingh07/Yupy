@@ -2216,4 +2216,37 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Console-uitvoer, levenscyclusgebeurtenissen en aanroepresultaten van deze sessie verschijnen hier';
+
+  @override
+  String get actionOff => 'Uit';
+
+  @override
+  String get menuDownload => 'Downloaden';
+
+  @override
+  String get menuDownloading => 'Downloaden…';
+
+  @override
+  String get menuRemoveDownload => 'Download verwijderen';
+
+  @override
+  String get downloadDone => 'Gedownload';
+
+  @override
+  String get downloadFailed => 'Downloaden mislukt';
+
+  @override
+  String get downloadRemoved => 'Download verwijderd';
+
+  @override
+  String get downloadsCleared => 'Downloads verwijderd';
+
+  @override
+  String get storageDownloads => 'Downloads';
+
+  @override
+  String get storageClearDownloads => 'Alle downloads verwijderen';
+
+  @override
+  String get storageRecentCache => 'Recent afgespeeld bewaren';
 }

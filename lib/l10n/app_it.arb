@@ -662,5 +662,16 @@
 
   "pluginDiagnostics": "Diagnostica",
   "pluginDiagnosticsEmpty": "Nessun evento di diagnostica",
-  "pluginDiagnosticsEmptySub": "Output della console, eventi del ciclo di vita e risultati delle chiamate di questa sessione appariranno qui"
+  "pluginDiagnosticsEmptySub": "Output della console, eventi del ciclo di vita e risultati delle chiamate di questa sessione appariranno qui",
+  "actionOff": "Disattivato",
+  "menuDownload": "Scarica",
+  "menuDownloading": "Download in corso…",
+  "menuRemoveDownload": "Rimuovi download",
+  "downloadDone": "Scaricato",
+  "downloadFailed": "Download non riuscito",
+  "downloadRemoved": "Download rimosso",
+  "downloadsCleared": "Download rimossi",
+  "storageDownloads": "Download",
+  "storageClearDownloads": "Rimuovi tutti i download",
+  "storageRecentCache": "Mantieni i brani recenti"
 }

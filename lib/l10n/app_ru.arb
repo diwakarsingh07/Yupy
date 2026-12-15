@@ -650,5 +650,16 @@
   "pluginErrSyncIdMismatch": "В папке плагин «{actual}», ожидался «{expected}»",
   "pluginDiagnostics": "Диагностика",
   "pluginDiagnosticsEmpty": "Диагностики пока нет",
-  "pluginDiagnosticsEmptySub": "Вывод консоли, события жизненного цикла и результаты вызовов за этот сеанс приложения появятся здесь"
+  "pluginDiagnosticsEmptySub": "Вывод консоли, события жизненного цикла и результаты вызовов за этот сеанс приложения появятся здесь",
+  "actionOff": "Выкл.",
+  "menuDownload": "Скачать",
+  "menuDownloading": "Загрузка…",
+  "menuRemoveDownload": "Удалить загрузку",
+  "downloadDone": "Загружено",
+  "downloadFailed": "Ошибка загрузки",
+  "downloadRemoved": "Загрузка удалена",
+  "downloadsCleared": "Загрузки удалены",
+  "storageDownloads": "Загрузки",
+  "storageClearDownloads": "Удалить все загрузки",
+  "storageRecentCache": "Хранить недавно прослушанное"
 }

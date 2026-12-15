@@ -99,6 +99,21 @@ MenuSpec trackMenu(
             id: 'like',
             onTap: () => app.toggleLike(t),
           ),
+        if (can(Op.stream) && !app.isDownloaded(t))
+          MenuItem(
+            'download',
+            app.isDownloading(t) ? l.menuDownloading : l.menuDownload,
+            id: 'download',
+            enabled: !app.isDownloading(t),
+            onTap: () => app.downloadTrack(t),
+          )
+        else if (app.isDownloaded(t))
+          MenuItem(
+            'trash',
+            l.menuRemoveDownload,
+            id: 'download',
+            onTap: () => app.removeDownload(t),
+          ),
         if (can(Op.addToPlaylist))
           MenuItem(
             'plus',

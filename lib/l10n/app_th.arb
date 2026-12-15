@@ -662,5 +662,16 @@
 
   "pluginDiagnostics": "บันทึกการวินิจฉัย",
   "pluginDiagnosticsEmpty": "ยังไม่มีบันทึกการวินิจฉัย",
-  "pluginDiagnosticsEmptySub": "ข้อความคอนโซล เหตุการณ์วงจรชีวิต และผลลัพธ์การเรียกใช้งานในเซสชันนี้จะแสดงที่นี่"
+  "pluginDiagnosticsEmptySub": "ข้อความคอนโซล เหตุการณ์วงจรชีวิต และผลลัพธ์การเรียกใช้งานในเซสชันนี้จะแสดงที่นี่",
+  "actionOff": "ปิด",
+  "menuDownload": "ดาวน์โหลด",
+  "menuDownloading": "กำลังดาวน์โหลด…",
+  "menuRemoveDownload": "ลบการดาวน์โหลด",
+  "downloadDone": "ดาวน์โหลดแล้ว",
+  "downloadFailed": "ดาวน์โหลดไม่สำเร็จ",
+  "downloadRemoved": "ลบการดาวน์โหลดแล้ว",
+  "downloadsCleared": "ลบการดาวน์โหลดทั้งหมดแล้ว",
+  "storageDownloads": "ดาวน์โหลด",
+  "storageClearDownloads": "ลบการดาวน์โหลดทั้งหมด",
+  "storageRecentCache": "เก็บเพลงที่เล่นล่าสุด"
 }

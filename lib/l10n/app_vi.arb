@@ -662,5 +662,16 @@
 
   "pluginDiagnostics": "Chẩn đoán",
   "pluginDiagnosticsEmpty": "Chưa có bản ghi chẩn đoán",
-  "pluginDiagnosticsEmptySub": "Đầu ra bảng điều khiển, sự kiện vòng đời và kết quả gọi hàm trong phiên này sẽ hiển thị tại đây"
+  "pluginDiagnosticsEmptySub": "Đầu ra bảng điều khiển, sự kiện vòng đời và kết quả gọi hàm trong phiên này sẽ hiển thị tại đây",
+  "actionOff": "Tắt",
+  "menuDownload": "Tải xuống",
+  "menuDownloading": "Đang tải xuống…",
+  "menuRemoveDownload": "Xóa bản tải",
+  "downloadDone": "Đã tải xuống",
+  "downloadFailed": "Tải xuống thất bại",
+  "downloadRemoved": "Đã xóa bản tải",
+  "downloadsCleared": "Đã xóa các bản tải",
+  "storageDownloads": "Bản tải xuống",
+  "storageClearDownloads": "Xóa tất cả bản tải",
+  "storageRecentCache": "Lưu bài gần đây"
 }

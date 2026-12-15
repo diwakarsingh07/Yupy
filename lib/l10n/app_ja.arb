@@ -650,5 +650,16 @@
   "pluginErrSyncIdMismatch": "フォルダ内のプラグイン id は {actual} ですが、{expected} が必要です",
   "pluginDiagnostics": "診断ログ",
   "pluginDiagnosticsEmpty": "診断記録はまだありません",
-  "pluginDiagnosticsEmptySub": "このアプリセッションのコンソール出力、ライフサイクルイベント、呼び出し結果がここに表示されます"
+  "pluginDiagnosticsEmptySub": "このアプリセッションのコンソール出力、ライフサイクルイベント、呼び出し結果がここに表示されます",
+  "actionOff": "オフ",
+  "menuDownload": "ダウンロード",
+  "menuDownloading": "ダウンロード中…",
+  "menuRemoveDownload": "ダウンロードを削除",
+  "downloadDone": "ダウンロード済み",
+  "downloadFailed": "ダウンロードに失敗しました",
+  "downloadRemoved": "ダウンロードを削除しました",
+  "downloadsCleared": "すべてのダウンロードを削除しました",
+  "storageDownloads": "ダウンロード",
+  "storageClearDownloads": "すべてのダウンロードを削除",
+  "storageRecentCache": "最近再生した曲を保持"
 }

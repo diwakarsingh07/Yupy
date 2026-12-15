@@ -662,5 +662,16 @@
 
   "pluginDiagnostics": "Diagnóstico",
   "pluginDiagnosticsEmpty": "Nenhum registro de diagnóstico",
-  "pluginDiagnosticsEmptySub": "Saídas do console, eventos de ciclo de vida e resultados de chamadas desta sessão aparecerão aqui"
+  "pluginDiagnosticsEmptySub": "Saídas do console, eventos de ciclo de vida e resultados de chamadas desta sessão aparecerão aqui",
+  "actionOff": "Desativado",
+  "menuDownload": "Baixar",
+  "menuDownloading": "Baixando…",
+  "menuRemoveDownload": "Remover download",
+  "downloadDone": "Baixado",
+  "downloadFailed": "Falha no download",
+  "downloadRemoved": "Download removido",
+  "downloadsCleared": "Downloads removidos",
+  "storageDownloads": "Downloads",
+  "storageClearDownloads": "Remover todos os downloads",
+  "storageRecentCache": "Manter reproduções recentes"
 }

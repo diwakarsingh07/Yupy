@@ -2201,4 +2201,37 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Bu oturumdaki konsol çıktıları, yaşam döngüsü olayları ve çağrı sonuçları burada görünür';
+
+  @override
+  String get actionOff => 'Kapalı';
+
+  @override
+  String get menuDownload => 'İndir';
+
+  @override
+  String get menuDownloading => 'İndiriliyor…';
+
+  @override
+  String get menuRemoveDownload => 'İndirmeyi kaldır';
+
+  @override
+  String get downloadDone => 'İndirildi';
+
+  @override
+  String get downloadFailed => 'İndirme başarısız';
+
+  @override
+  String get downloadRemoved => 'İndirme kaldırıldı';
+
+  @override
+  String get downloadsCleared => 'İndirmeler kaldırıldı';
+
+  @override
+  String get storageDownloads => 'İndirmeler';
+
+  @override
+  String get storageClearDownloads => 'Tüm indirmeleri kaldır';
+
+  @override
+  String get storageRecentCache => 'Son çalınanları sakla';
 }

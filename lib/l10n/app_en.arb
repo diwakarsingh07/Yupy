@@ -652,5 +652,16 @@
   "pluginErrSyncIdMismatch": "Folder contains plugin “{actual}”, expected “{expected}”",
   "pluginDiagnostics": "Diagnostics",
   "pluginDiagnosticsEmpty": "No diagnostics yet",
-  "pluginDiagnosticsEmptySub": "Console output, lifecycle events, and call results from this app session will appear here"
+  "pluginDiagnosticsEmptySub": "Console output, lifecycle events, and call results from this app session will appear here",
+  "actionOff": "Off",
+  "menuDownload": "Download",
+  "menuDownloading": "Downloading…",
+  "menuRemoveDownload": "Remove download",
+  "downloadDone": "Downloaded",
+  "downloadFailed": "Download failed",
+  "downloadRemoved": "Download removed",
+  "downloadsCleared": "Downloads removed",
+  "storageDownloads": "Downloads",
+  "storageClearDownloads": "Remove all downloads",
+  "storageRecentCache": "Keep recently played"
 }

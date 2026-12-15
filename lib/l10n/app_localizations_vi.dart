@@ -2199,4 +2199,37 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get pluginDiagnosticsEmptySub =>
       'Đầu ra bảng điều khiển, sự kiện vòng đời và kết quả gọi hàm trong phiên này sẽ hiển thị tại đây';
+
+  @override
+  String get actionOff => 'Tắt';
+
+  @override
+  String get menuDownload => 'Tải xuống';
+
+  @override
+  String get menuDownloading => 'Đang tải xuống…';
+
+  @override
+  String get menuRemoveDownload => 'Xóa bản tải';
+
+  @override
+  String get downloadDone => 'Đã tải xuống';
+
+  @override
+  String get downloadFailed => 'Tải xuống thất bại';
+
+  @override
+  String get downloadRemoved => 'Đã xóa bản tải';
+
+  @override
+  String get downloadsCleared => 'Đã xóa các bản tải';
+
+  @override
+  String get storageDownloads => 'Bản tải xuống';
+
+  @override
+  String get storageClearDownloads => 'Xóa tất cả bản tải';
+
+  @override
+  String get storageRecentCache => 'Lưu bài gần đây';
 }

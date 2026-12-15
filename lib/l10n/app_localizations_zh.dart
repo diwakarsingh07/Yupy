@@ -2149,6 +2149,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pluginDiagnosticsEmptySub => '本次应用运行期间的控制台输出、生命周期事件和调用结果会显示在这里';
+
+  @override
+  String get actionOff => '关闭';
+
+  @override
+  String get menuDownload => '下载';
+
+  @override
+  String get menuDownloading => '正在下载…';
+
+  @override
+  String get menuRemoveDownload => '移除下载';
+
+  @override
+  String get downloadDone => '已下载';
+
+  @override
+  String get downloadFailed => '下载失败';
+
+  @override
+  String get downloadRemoved => '已移除下载';
+
+  @override
+  String get downloadsCleared => '已移除全部下载';
+
+  @override
+  String get storageDownloads => '下载';
+
+  @override
+  String get storageClearDownloads => '移除全部下载';
+
+  @override
+  String get storageRecentCache => '缓存最近播放';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4295,4 +4328,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pluginDiagnosticsEmptySub => '本次應用程式執行期間的控制台輸出、生命週期事件和呼叫結果會顯示在這裡';
+
+  @override
+  String get actionOff => '關閉';
+
+  @override
+  String get menuDownload => '下載';
+
+  @override
+  String get menuDownloading => '正在下載…';
+
+  @override
+  String get menuRemoveDownload => '移除下載';
+
+  @override
+  String get downloadDone => '已下載';
+
+  @override
+  String get downloadFailed => '下載失敗';
+
+  @override
+  String get downloadRemoved => '已移除下載';
+
+  @override
+  String get downloadsCleared => '已移除全部下載';
+
+  @override
+  String get storageDownloads => '下載';
+
+  @override
+  String get storageClearDownloads => '移除全部下載';
+
+  @override
+  String get storageRecentCache => '快取最近播放';
 }
