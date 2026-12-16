@@ -222,7 +222,7 @@ class Updater extends ChangeNotifier {
       progress = 1;
       downloading = false;
       notifyListeners();
-      _install(file.path);
+      await _install(file.path);
     } catch (e) {
       try {
         await sink?.close();
@@ -237,23 +237,24 @@ class Updater extends ChangeNotifier {
 
   /// Starts the downloaded package: runs the Windows installer, opens the macOS disk image,
   /// or opens the folder that holds the file so the user can install it.
-  static void _install(String path) {
-    final lower = path.toLowerCase();
+  /// The app quits only after the Windows installer process has started.
+  static Future<void> _install(String path) async {
+    final file = File(path);
+    final name = p.basename(path).toLowerCase();
     try {
-      if (Platform.isWindows && lower.endsWith('.exe')) {
-        Process.start(path, const [], mode: ProcessStartMode.detached);
-        // Give the installer a moment to start, then quit so it can replace the app files.
-        Future<void>.delayed(const Duration(milliseconds: 800), () => exit(0));
+      if (Platform.isWindows && name.endsWith('-setup.exe')) {
+        await Process.start(path, const [], mode: ProcessStartMode.detached);
+        // The installer is running now; quit so it can replace the app files.
+        exit(0);
+      }
+      if (Platform.isMacOS && name.endsWith('.dmg')) {
+        await Process.start('open', [path], mode: ProcessStartMode.detached);
         return;
       }
-      if (Platform.isMacOS && lower.endsWith('.dmg')) {
-        Process.start('open', [path], mode: ProcessStartMode.detached);
-        return;
-      }
-      openExternal(File(path).parent.path);
+      openExternal(file.parent.path);
     } catch (e) {
       debugPrint('updater install: $e');
-      openExternal(File(path).parent.path);
+      openExternal(file.parent.path);
     }
   }
 
@@ -272,39 +273,51 @@ class Updater extends ChangeNotifier {
   }
 
   /// The package in [assets] that fits this computer: (file name, download URL).
-  static (String, String)? _pickAsset(Map<String, String> assets) {
-    final arch = _arch();
-    (String, String)? find(bool Function(String name) test) {
+  static (String, String)? _pickAsset(Map<String, String> assets) => pickAsset(
+    assets,
+    os: Platform.isWindows
+        ? 'windows'
+        : Platform.isMacOS
+        ? 'macos'
+        : 'linux',
+    arch: _arch(),
+  );
+
+  /// Picks the package for [os] ('windows', 'macos' or 'linux') and [arch]
+  /// ('x64' or 'arm64'). A package for another system or architecture is never
+  /// picked. Matches the release asset names, for example:
+  /// `YesPlayMusic-1.0.0-windows-x64-setup.exe`,
+  /// `YesPlayMusic-1.0.0-windows-arm64-portable.zip`,
+  /// `YesPlayMusic-1.0.0-macos.dmg` (Apple Silicon),
+  /// `YesPlayMusic-1.0.0-macos-x64.dmg`,
+  /// `YesPlayMusic-1.0.0-linux-x64.tar.gz`.
+  static (String, String)? pickAsset(
+    Map<String, String> assets, {
+    required String os,
+    required String arch,
+  }) {
+    (String, String)? find(RegExp pattern) {
       for (final e in assets.entries) {
-        final n = e.key.toLowerCase();
-        if (test(n)) return (e.key, e.value);
+        if (pattern.hasMatch(e.key.toLowerCase())) return (e.key, e.value);
       }
       return null;
     }
 
-    if (Platform.isWindows) {
-      return find(
-            (n) => n.contains('-windows-$arch-setup') && n.endsWith('.exe'),
-          ) ??
-          find(
-            (n) => n.contains('-windows-$arch-portable') && n.endsWith('.zip'),
-          ) ??
-          find((n) => n.contains('-windows-') && n.endsWith('-setup.exe')) ??
-          find((n) => n.contains('-windows-') && n.endsWith('-portable.zip'));
-    }
-    if (Platform.isMacOS) {
-      if (arch == 'x64') {
-        return find((n) => n.contains('macos-x64') && n.endsWith('.dmg')) ??
-            find((n) => n.endsWith('.dmg'));
+    if (os == 'windows') {
+      if (arch == 'arm64') {
+        return find(RegExp('-windows-arm64-setup\\.exe\$')) ??
+            find(RegExp('-windows-arm64-portable\\.zip\$'));
       }
-      return find(
-            (n) =>
-                n.contains('macos') && !n.contains('x64') && n.endsWith('.dmg'),
-          ) ??
-          find((n) => n.endsWith('.dmg'));
+      return find(RegExp('-windows-x64-setup\\.exe\$')) ??
+          find(RegExp('-windows-x64-portable\\.zip\$'));
     }
-    return find((n) => n.contains('-linux-$arch') && n.endsWith('.tar.gz')) ??
-        find((n) => n.contains('-linux-') && n.endsWith('.tar.gz'));
+    if (os == 'macos') {
+      if (arch == 'x64') return find(RegExp('-macos-x64\\.dmg\$'));
+      // Apple Silicon disk images have no architecture suffix.
+      return find(RegExp('-macos\\.dmg\$'));
+    }
+    if (arch == 'arm64') return find(RegExp('-linux-arm64\\.tar\\.gz\$'));
+    return find(RegExp('-linux-x64\\.tar\\.gz\$'));
   }
 
   /// The latest stable release on GitHub: (version, page, asset name → URL).
