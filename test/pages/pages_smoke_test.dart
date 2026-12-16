@@ -124,7 +124,7 @@ void main() {
       (w) =>
           w is Image &&
           w.image is AssetImage &&
-          (w.image as AssetImage).assetName == 'assets/icons/png/24/logo.png',
+          (w.image as AssetImage).assetName == 'assets/app_icon.png',
     );
     expect(logo, findsOneWidget);
     expect(find.ancestor(of: logo, matching: find.byType(Tap)), findsNothing);
