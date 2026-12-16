@@ -100,8 +100,7 @@ bool ParseOptions(std::istream& input, Options* options) {
     }
   }
   return ended && !options->url.empty() && !options->cookies_of.empty() &&
-         !options->until.empty() && IsHttpUrl(options->url) &&
-         IsHttpUrl(options->cookies_of);
+         IsHttpUrl(options->url) && IsHttpUrl(options->cookies_of);
 }
 
 void WriteErrorUnlocked(const std::string& code, const std::string& message) {
@@ -178,6 +177,8 @@ void CookiesReady(GObject* source, GAsyncResult* result, gpointer user_data) {
 }
 
 void CheckCookies(SignInState* state) {
+  // No required cookies: a plain browser window; closing it completes sign-in.
+  if (state->options.until.empty()) return;
   if (state->finished || state->cookies == nullptr) return;
   if (!state->cookie_check.Begin()) return;
   webkit_cookie_manager_get_cookies(state->cookies,
@@ -228,7 +229,11 @@ gboolean DeleteEvent(GtkWidget*, GdkEvent*, gpointer user_data) {
 
 void WindowDestroyed(GtkWidget*, gpointer user_data) {
   SignInState* state = static_cast<SignInState*>(user_data);
-  FinishError(state, "cancelled", "the sign-in window was closed");
+  if (state->options.until.empty()) {
+    FinishSuccess(state, "");
+  } else {
+    FinishError(state, "cancelled", "the sign-in window was closed");
+  }
 }
 
 void InstallParentDeathWatch(long long parent_pid) {
@@ -270,8 +275,8 @@ int main(int argc, char** argv) {
   state.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
   gtk_window_set_default_size(GTK_WINDOW(state.window), 480, 700);
   const std::string title = state.options.title.empty()
-                                ? "登录"
-                                : "登录 " + state.options.title;
+                                ? "Sign in"
+                                : "Sign in " + state.options.title;
   gtk_window_set_title(GTK_WINDOW(state.window), title.c_str());
 
   state.web_view = webkit_web_view_new_with_context(state.context);

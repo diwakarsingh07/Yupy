@@ -214,20 +214,20 @@ jobs:
         run: scripts/build-macos.sh "${{ matrix.arch }}"
       - name: Verify macOS SDK linkage
         if: matrix.os == 'macos'
-        run: scripts/check-macos-sdk.sh "build/macos/packages/${{ matrix.arch }}/YesPlayMusic.app"
+        run: scripts/check-macos-sdk.sh "build/macos/packages/${{ matrix.arch }}/Yupy.app"
       - name: Upload macOS app
         if: matrix.os == 'macos' && github.event_name == 'workflow_dispatch'
-        # Zip first so the artifact extracts as a single YesPlayMusic.app
+        # Zip first so the artifact extracts as a single Yupy.app
         # bundle instead of a bare Contents directory.
         run: |
           ditto -c -k --sequesterRsrc --keepParent \
-            "build/macos/packages/${{ matrix.arch }}/YesPlayMusic.app" \
-            "build/macos/packages/${{ matrix.arch }}/YesPlayMusic-macos-${{ matrix.arch }}.zip"
+            "build/macos/packages/${{ matrix.arch }}/Yupy.app" \
+            "build/macos/packages/${{ matrix.arch }}/Yupy-macos-${{ matrix.arch }}.zip"
       - if: matrix.os == 'macos' && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
           name: ci-app-macos-${{ matrix.arch }}
-          path: build/macos/packages/${{ matrix.arch }}/YesPlayMusic-macos-${{ matrix.arch }}.zip
+          path: build/macos/packages/${{ matrix.arch }}/Yupy-macos-${{ matrix.arch }}.zip
           compression-level: 0
       - name: Verify media_kit libmpv archive
         if: matrix.os == 'windows'
@@ -237,7 +237,7 @@ jobs:
         run: flutter build ${{ matrix.os }} --release
       - if: matrix.os == 'windows' && github.event_name == 'workflow_dispatch'
         # Upload the Release folder itself, so the downloaded artifact holds
-        # YesPlayMusic.exe at the top level instead of a second zip.
+        # Yupy.exe at the top level instead of a second zip.
         uses: actions/upload-artifact@v7
         with:
           name: Yupy-windows-${{ matrix.arch }}
@@ -245,4 +245,4 @@ jobs:
           compression-level: 6
       - name: Check Linux unwinder order
         if: matrix.os == 'linux'
-        run: scripts/check-linux-unwind.sh "build/linux/${{ matrix.arch }}/release/bundle/yesplaymusic"
+        run: scripts/check-linux-unwind.sh "build/linux/${{ matrix.arch }}/release/bundle/yupy"

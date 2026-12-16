@@ -354,7 +354,7 @@ static void notification_method_cb(FlMethodChannel* channel, FlMethodCall* call,
           self->session_bus, "org.freedesktop.Notifications",
           "/org/freedesktop/Notifications", "org.freedesktop.Notifications",
           "Notify",
-          g_variant_new("(susss@as@a{sv}i)", "YesPlayMusic",
+          g_variant_new("(susss@as@a{sv}i)", "Yupy",
                         self->notification_id, icon, title, body,
                         g_variant_builder_end(&actions),
                         g_variant_builder_end(&hints), -1),
@@ -458,14 +458,14 @@ static void my_application_activate(GApplication* application) {
   // gtk_header_bar_set_show_close_button(header_bar, TRUE);
   // gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
 
-  gtk_window_set_title(window, "YesPlayMusic");
+  gtk_window_set_title(window, "Yupy");
   // 打包时图标装在 <可执行文件目录>/data/yesplaymusic.png；装进系统的话用主题图标
   g_autofree gchar* exe = g_file_read_link("/proc/self/exe", nullptr);
   g_autofree gchar* dir = exe ? g_path_get_dirname(exe) : nullptr;
   g_autofree gchar* icon =
-      dir ? g_build_filename(dir, "data", "yesplaymusic.png", nullptr) : nullptr;
+      dir ? g_build_filename(dir, "data", "yupy.png", nullptr) : nullptr;
   if (icon == nullptr || !gtk_window_set_icon_from_file(window, icon, nullptr)) {
-    gtk_window_set_icon_name(window, "yesplaymusic");
+    gtk_window_set_icon_name(window, "yupy");
   }
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();

@@ -1161,7 +1161,7 @@
       "id": { "type": "String" }
     }
   },
-  "pluginErrMinAppVersion": "需要 YesPlayMusic {required} 或更新的版本，当前是 {current}",
+  "pluginErrMinAppVersion": "需要 Yupy {required} 或更新的版本，当前是 {current}",
   "@pluginErrMinAppVersion": {
     "placeholders": {
       "required": { "type": "String" },
@@ -1256,7 +1256,7 @@
       "dir": { "type": "String" }
     }
   },
-  "pluginErrMinVersionSimple": "{name} 需要 YesPlayMusic {version} 或更新的版本",
+  "pluginErrMinVersionSimple": "{name} 需要 Yupy {version} 或更新的版本",
   "@pluginErrMinVersionSimple": {
     "placeholders": {
       "name": { "type": "String" },
@@ -1557,6 +1557,9 @@
   "menuDownload": "下载",
   "@menuDownload": {"description": "Track menu item that downloads the song with its lyrics"},
   "menuDownloading": "正在下载…",
+  "menuDownloadingPercent": "正在下载… {percent}",
+  "@menuDownloadingPercent": {"description": "Progress tooltip shown around the download button; {{percent}} is like 42%", "placeholders": {"percent": {"type": "String"}}},
+
   "@menuDownloading": {"description": "Track menu item shown while a download is running"},
   "menuRemoveDownload": "移除下载",
   "@menuRemoveDownload": {"description": "Track menu item that deletes the downloaded song and lyrics"},

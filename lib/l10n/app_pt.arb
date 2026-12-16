@@ -545,7 +545,7 @@
   "toastPlaylistUnsaved": "Removida da biblioteca",
 
   "pluginErrIdTaken": "id {id} já está em uso",
-  "pluginErrMinAppVersion": "Requer YesPlayMusic {required} ou superior (atual: {current})",
+  "pluginErrMinAppVersion": "Requer Yupy {required} ou superior (atual: {current})",
   "pluginErrEmptyLink": "Insira um link",
   "pluginErrInvalidLink": "Link não reconhecido",
   "pluginErrDownloadNetwork": "Falha no download, verifique sua rede: {error}",
@@ -568,7 +568,7 @@
   "pluginErrManifestIcon": "icon \"{file}\" deve ser um arquivo png, jpg ou webp dentro da pasta do plugin",
   "pluginErrStopped": "{name} parou",
   "pluginErrNoManifestDir": "{dir}: plugin.json ausente",
-  "pluginErrMinVersionSimple": "{name} requer YesPlayMusic {version} ou superior",
+  "pluginErrMinVersionSimple": "{name} requer Yupy {version} ou superior",
   "pluginErrProcessExited": "{name}: o processo do plugin foi encerrado inesperadamente",
   "pluginErrNotObject": "{name}.{op} não retornou um objeto",
   "pluginErrNotArray": "{name}.{op} não retornou uma lista",
@@ -666,6 +666,8 @@
   "actionOff": "Desativado",
   "menuDownload": "Baixar",
   "menuDownloading": "Baixando…",
+  "menuDownloadingPercent": "Baixando… {percent}",
+
   "menuRemoveDownload": "Remover download",
   "downloadDone": "Baixado",
   "downloadFailed": "Falha no download",

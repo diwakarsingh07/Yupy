@@ -1,4 +1,4 @@
-// YesPlayMusic's in-app MCP server (Streamable HTTP + SSE notifications + lazy loading).
+// Yupy's in-app MCP server (Streamable HTTP + SSE notifications + lazy loading).
 //
 // Binds to 127.0.0.1 only, checks Origin against CSRF/DNS rebinding, optional Bearer token.
 // Endpoints:
@@ -526,12 +526,12 @@ class McpServer {
       },
       'serverInfo': {'name': 'yesplaymusic', 'version': appVersion},
       'instructions': _config.lazyLoading
-          ? 'YesPlayMusic MCP Server (lazy-loading mode). Core playback/search/queue '
+          ? 'Yupy MCP Server (lazy-loading mode). Core playback/search/queue '
                 'tools are directly available. Call ypm_discover_tools(category or query) '
                 'to inspect and unlock additional toolsets (lyrics, playlist, library, '
                 'discovery, radio, comments, sources, navigation), then call them directly '
                 'or via ypm_call_tool.'
-          : 'YesPlayMusic MCP Server (full-exposure mode). All tools supported by currently '
+          : 'Yupy MCP Server (full-exposure mode). All tools supported by currently '
                 'loaded music sources are available directly.',
     };
   }

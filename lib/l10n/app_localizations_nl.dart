@@ -1798,7 +1798,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'Vereist YesPlayMusic $required of nieuwer (huidig: $current)';
+    return 'Vereist Yupy $required of nieuwer (huidig: $current)';
   }
 
   @override
@@ -1898,7 +1898,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name vereist YesPlayMusic $version of nieuwer';
+    return '$name vereist Yupy $version of nieuwer';
   }
 
   @override
@@ -2225,6 +2225,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get menuDownloading => 'Downloaden…';
+
+  @override
+  String menuDownloadingPercent(String percent) {
+    return 'Downloaden… $percent';
+  }
 
   @override
   String get menuRemoveDownload => 'Download verwijderen';

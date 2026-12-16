@@ -339,7 +339,11 @@ class WebSignInSession : public std::enable_shared_from_this<WebSignInSession> {
         }
         break;
       case WM_CLOSE:
-        session->Cancel();
+        if (session->manual()) {
+          session->FinishSuccess("");
+        } else {
+          session->Cancel();
+        }
         return 0;
       case WM_DESTROY:
         session->HandleWindowDestroyed();
@@ -349,6 +353,9 @@ class WebSignInSession : public std::enable_shared_from_this<WebSignInSession> {
   }
 
   bool settled() const { return settled_; }
+
+  // No required cookies: a plain browser window; closing it completes sign-in.
+  bool manual() const { return until_.empty(); }
 
   void Start() {
     LPWSTR version = nullptr;
@@ -423,7 +430,7 @@ class WebSignInSession : public std::enable_shared_from_this<WebSignInSession> {
       }
     }
 
-    std::wstring title = title_.empty() ? L"登录" : L"登录 " + title_;
+    std::wstring title = title_.empty() ? L"Sign in" : L"Sign in " + title_;
     window_ = CreateWindowExW(
         0, kWindowClassName, title.c_str(),
         WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME, x, y, width,
@@ -564,7 +571,7 @@ class WebSignInSession : public std::enable_shared_from_this<WebSignInSession> {
   }
 
   void CheckCookies() {
-    if (settled_ || checking_cookies_ || cookies_ == nullptr) return;
+    if (settled_ || manual() || checking_cookies_ || cookies_ == nullptr) return;
     checking_cookies_ = true;
     std::shared_ptr<WebSignInSession> self = shared_from_this();
     auto handler = Callback<ICoreWebView2GetCookiesCompletedHandler>(
@@ -579,7 +586,7 @@ class WebSignInSession : public std::enable_shared_from_this<WebSignInSession> {
   }
 
   void OnCookies(HRESULT result, ICoreWebView2CookieList* cookies) {
-    if (settled_ || FAILED(result) || cookies == nullptr) return;
+    if (settled_ || manual() || FAILED(result) || cookies == nullptr) return;
     UINT32 count = 0;
     if (FAILED(cookies->get_Count(&count))) return;
 
@@ -776,7 +783,7 @@ void WebSignInHost::HandleMethodCall(
     const auto* names = until_value == nullptr
                             ? nullptr
                             : std::get_if<flutter::EncodableList>(until_value);
-    valid = names != nullptr && !names->empty();
+    valid = names != nullptr;
     if (valid) {
       for (const auto& item : *names) {
         const auto* name = std::get_if<std::string>(&item);
@@ -796,7 +803,6 @@ void WebSignInHost::HandleMethodCall(
   const std::wstring wide_url = Utf16FromUtf8(url);
   const std::wstring wide_cookies_of = Utf16FromUtf8(cookies_of);
   valid = valid && IsHttpUrl(wide_url) && IsHttpUrl(wide_cookies_of) &&
-          !until.empty() &&
           std::find_if(until.begin(), until.end(), [](const std::wstring& s) {
             return s.empty();
           }) == until.end();

@@ -63,7 +63,7 @@ jobs:
             suffix: -x64
     env:
       MACOS_ARCH: ${{ matrix.arch }}
-      MACOS_APP: build/macos/packages/${{ matrix.arch }}/YesPlayMusic.app
+      MACOS_APP: build/macos/packages/${{ matrix.arch }}/Yupy.app
       MACOS_SUFFIX: ${{ matrix.suffix }}
       VERSION: ${{ needs.version.outputs.version }}
       BUILD: ${{ needs.version.outputs.build }}
@@ -132,16 +132,16 @@ jobs:
           mkdir -p dist "$RUNNER_TEMP/dmg"
           APP="$MACOS_APP"
           # Sparkle update archive.
-          ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/YesPlayMusic-$VERSION-macos${MACOS_SUFFIX}.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/Yupy-$VERSION-macos${MACOS_SUFFIX}.zip"
           # Downloadable disk image with the app and Applications shortcut.
           cp -R "$APP" "$RUNNER_TEMP/dmg/"
           ln -s /Applications "$RUNNER_TEMP/dmg/Applications"
-          hdiutil create -volname YesPlayMusic -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO "dist/YesPlayMusic-$VERSION-macos${MACOS_SUFFIX}.dmg"
+          hdiutil create -volname Yupy -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO "dist/Yupy-$VERSION-macos${MACOS_SUFFIX}.dmg"
 
       - name: Sign and notarize the dmg
         if: env.MACOS_CERTIFICATE_P12 != '' && env.APPLE_API_KEY_P8 != ''
         run: |
-          DMG="dist/YesPlayMusic-$VERSION-macos${MACOS_SUFFIX}.dmg"
+          DMG="dist/Yupy-$VERSION-macos${MACOS_SUFFIX}.dmg"
           codesign --force --timestamp --sign "$MACOS_SIGNING_IDENTITY" "$DMG"
           xcrun notarytool submit "$DMG" --key "$RUNNER_TEMP/key.p8" \
             --key-id "$APPLE_API_KEY_ID" --issuer "$APPLE_API_ISSUER_ID" --wait
@@ -150,7 +150,7 @@ jobs:
       - name: Appcast
         if: steps.sparkle.outcome == 'success'
         run: |
-          ZIP="dist/YesPlayMusic-$VERSION-macos${MACOS_SUFFIX}.zip"
+          ZIP="dist/Yupy-$VERSION-macos${MACOS_SUFFIX}.zip"
           printf '%s' "$SPARKLE_PRIVATE_KEY" > "$RUNNER_TEMP/sparkle.key"
           SIG=$(macos/Pods/Sparkle/bin/sign_update --ed-key-file "$RUNNER_TEMP/sparkle.key" "$ZIP" | sed -E 's/.*(sparkle:edSignature="[^"]+").*/\1/')
           rm "$RUNNER_TEMP/sparkle.key"
@@ -238,18 +238,18 @@ jobs:
         run: |
           mkdir -p dist
           BUILD_DIR="build/windows/$ARCH/runner/Release"
-          test -f "$BUILD_DIR/YesPlayMusic.exe"
-          OUTPUT_BASE="YesPlayMusic-$VERSION-windows-$ARCH-setup"
+          test -f "$BUILD_DIR/Yupy.exe"
+          OUTPUT_BASE="Yupy-$VERSION-windows-$ARCH-setup"
           REL="$(cygpath -w "$PWD/$BUILD_DIR")"
           ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
           [ -x "$ISCC" ] || choco install innosetup --no-progress -y
           "$ISCC" "//DAppVersion=$VERSION" "//DAppArch=$ARCH" "//DSourceDir=$REL" "//DOutputBaseFilename=$OUTPUT_BASE" windows/packaging/installer.iss
-          (cd "$BUILD_DIR" && 7z a -tzip "$GITHUB_WORKSPACE/dist/YesPlayMusic-$VERSION-windows-$ARCH-portable.zip" .)
+          (cd "$BUILD_DIR" && 7z a -tzip "$GITHUB_WORKSPACE/dist/Yupy-$VERSION-windows-$ARCH-portable.zip" .)
 
       - name: Appcast
         if: steps.sparkle.outcome == 'success'
         run: |
-          EXE="dist/YesPlayMusic-$VERSION-windows-$ARCH-setup.exe"
+          EXE="dist/Yupy-$VERSION-windows-$ARCH-setup.exe"
           test -f "$EXE"
           printf '%s\n' "$WINDOWS_DSA_PRIVATE_KEY" > "$RUNNER_TEMP/dsa_priv.pem"
           # WinSparkle 的 DSA 签名：对文件的 SHA-1 再做 DSA(SHA-1) 签名
@@ -300,13 +300,13 @@ jobs:
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev liblzma-dev libmpv-dev binutils
       - run: flutter build linux --release --build-name "$VERSION" --build-number "$BUILD"
       - name: Check unwinder order
-        run: scripts/check-linux-unwind.sh "build/linux/${{ matrix.arch }}/release/bundle/yesplaymusic"
+        run: scripts/check-linux-unwind.sh "build/linux/${{ matrix.arch }}/release/bundle/yupy"
       - name: Package
         run: |
           mkdir -p dist
-          DIR="YesPlayMusic-$VERSION-linux-${{ matrix.arch }}"
+          DIR="Yupy-$VERSION-linux-${{ matrix.arch }}"
           cp -r "build/linux/${{ matrix.arch }}/release/bundle" "$DIR"
-          cp linux/packaging/yesplaymusic.desktop linux/packaging/yesplaymusic.png "$DIR/"
+          cp linux/packaging/yupy.desktop linux/packaging/yupy.png "$DIR/"
           tar -czf "dist/$DIR.tar.gz" "$DIR"
 
       - uses: actions/upload-artifact@v7
@@ -368,4 +368,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$TAG" dist/* --draft --verify-tag \
-            --title "YesPlayMusic $VERSION" --notes-file notes.md
+            --title "Yupy $VERSION" --notes-file notes.md

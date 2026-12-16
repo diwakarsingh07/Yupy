@@ -1751,7 +1751,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'YesPlayMusic $required 以降が必要です（現在：$current）';
+    return 'Yupy $required 以降が必要です（現在：$current）';
   }
 
   @override
@@ -1849,7 +1849,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name には YesPlayMusic $version 以降が必要です';
+    return '$name には Yupy $version 以降が必要です';
   }
 
   @override
@@ -2171,6 +2171,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get menuDownloading => 'ダウンロード中…';
+
+  @override
+  String menuDownloadingPercent(String percent) {
+    return 'ダウンロード中… $percent';
+  }
 
   @override
   String get menuRemoveDownload => 'ダウンロードを削除';

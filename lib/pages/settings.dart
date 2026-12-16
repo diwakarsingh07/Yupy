@@ -1772,7 +1772,7 @@ class _ClearCacheDialogBodyState extends State<_ClearCacheDialogBody> {
 // ───────────── Plugin settings page (Sketch final "v31 / 设置 · 插件（卡片）") ─────────────
 
 const _docsUrl =
-    'https://github.com/qier222/YesPlayMusic/blob/main/docs/plugins.md';
+    'https://github.com/diwakarsingh07/Yupy/blob/main/docs/plugins.md';
 const _findPluginsUrl =
     'https://github.com/search?q=topic%3Ayesplaymusic-plugin&type=repositories';
 
@@ -2506,7 +2506,7 @@ class _LocalCard extends StatelessWidget {
         UiBadge(l.sourceBuiltIn),
         if (isCurrent) UiBadge(l.sourceInUse, accented: true),
       ],
-      author: 'YesPlayMusic',
+      author: 'Yupy',
       description: l.sourceLocalDesc,
       status: (
         icon: 'folder',

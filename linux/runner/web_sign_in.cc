@@ -332,8 +332,7 @@ void WebSignInController::HandleMethodCall(FlMethodCall* call) {
           : nullptr;
   bool valid = url != nullptr && cookies_of != nullptr &&
                until_value != nullptr &&
-               fl_value_get_type(until_value) == FL_VALUE_TYPE_LIST &&
-               fl_value_get_length(until_value) > 0;
+               fl_value_get_type(until_value) == FL_VALUE_TYPE_LIST;
 
   std::vector<std::string> until;
   if (valid) {

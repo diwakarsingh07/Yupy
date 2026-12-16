@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="0" stop-color="#172334"/>
+      <stop offset="0.62" stop-color="#0c1018"/>
+      <stop offset="1" stop-color="#080a0f"/>
+    </radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f7cff"/>
+      <stop offset="0.5" stop-color="#2bc8ff"/>
+      <stop offset="1" stop-color="#67f7ff"/>
+    </linearGradient>
+    <linearGradient id="tri" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fd8ff"/>
+      <stop offset="1" stop-color="#2f8cff"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+  <rect x="14" y="14" width="996" height="996" rx="232" fill="url(#bg)"/>
+  <rect x="14" y="14" width="996" height="996" rx="232" fill="none" stroke="#3b4353" stroke-width="16"/>
+  <ellipse cx="512" cy="512" rx="330" ry="270" fill="#1f7dff" opacity="0.16" filter="url(#soft)"/>
+  <rect x="208.0" y="502" width="12" height="20" rx="6.0" fill="url(#g)"/>
+  <rect x="230.5" y="490" width="10" height="44" rx="5.0" fill="url(#g)"/>
+  <rect x="253.0" y="498" width="12" height="28" rx="6.0" fill="url(#g)"/>
+  <rect x="275.5" y="474" width="10" height="76" rx="5.0" fill="url(#g)"/>
+  <rect x="298.0" y="492" width="12" height="40" rx="6.0" fill="url(#g)"/>
+  <rect x="320.5" y="454" width="10" height="116" rx="5.0" fill="url(#g)"/>
+  <rect x="343.0" y="480" width="12" height="64" rx="6.0" fill="url(#g)"/>
+  <rect x="365.5" y="420" width="10" height="184" rx="5.0" fill="url(#g)"/>
+  <rect x="388.0" y="458" width="12" height="108" rx="6.0" fill="url(#g)"/>
+  <rect x="410.5" y="380" width="10" height="264" rx="5.0" fill="url(#g)"/>
+  <rect x="433.0" y="434" width="12" height="156" rx="6.0" fill="url(#g)"/>
+  <rect x="455.5" y="326" width="10" height="372" rx="5.0" fill="url(#g)"/>
+  <rect x="478.0" y="276" width="12" height="472" rx="6.0" fill="url(#g)"/>
+  <rect x="500.5" y="362" width="10" height="300" rx="5.0" fill="url(#g)"/>
+  <rect x="523.0" y="406" width="12" height="212" rx="6.0" fill="url(#g)"/>
+  <rect x="545.5" y="344" width="10" height="336" rx="5.0" fill="url(#g)"/>
+  <rect x="568.0" y="384" width="12" height="256" rx="6.0" fill="url(#g)"/>
+  <rect x="590.5" y="428" width="10" height="168" rx="5.0" fill="url(#g)"/>
+  <rect x="613.0" y="456" width="12" height="112" rx="6.0" fill="url(#g)"/>
+  <rect x="635.5" y="440" width="10" height="144" rx="5.0" fill="url(#g)"/>
+  <rect x="658.0" y="464" width="12" height="96" rx="6.0" fill="url(#g)"/>
+  <rect x="680.5" y="476" width="10" height="72" rx="5.0" fill="url(#g)"/>
+  <rect x="703.0" y="488" width="12" height="48" rx="6.0" fill="url(#g)"/>
+  <rect x="725.5" y="494" width="10" height="36" rx="5.0" fill="url(#g)"/>
+  <rect x="748.0" y="500" width="12" height="24" rx="6.0" fill="url(#g)"/>
+  <rect x="770.5" y="504" width="10" height="16" rx="5.0" fill="url(#g)"/>
+  <path d="M 386 292 Q 352 262 352 312 L 352 712 Q 352 762 396 734 L 742 548 Q 792 520 742 492 L 396 274 Z"
+        fill="none" stroke="url(#tri)" stroke-width="30" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M 386 292 Q 352 262 352 312 L 352 712 Q 352 762 396 734 L 742 548 Q 792 520 742 492 L 396 274 Z"
+        fill="none" stroke="#bdf6ff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+</svg>

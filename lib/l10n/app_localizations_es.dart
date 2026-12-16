@@ -1796,7 +1796,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'Requiere YesPlayMusic $required o superior (actual: $current)';
+    return 'Requiere Yupy $required o superior (actual: $current)';
   }
 
   @override
@@ -1896,7 +1896,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name requiere YesPlayMusic $version o superior';
+    return '$name requiere Yupy $version o superior';
   }
 
   @override
@@ -2223,6 +2223,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get menuDownloading => 'Descargando…';
+
+  @override
+  String menuDownloadingPercent(String percent) {
+    return 'Descargando… $percent';
+  }
 
   @override
   String get menuRemoveDownload => 'Quitar descarga';

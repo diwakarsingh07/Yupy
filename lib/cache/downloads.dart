@@ -230,6 +230,7 @@ class DownloadStore {
     m.Track track,
     m.AudioStream stream, {
     String lyrics = '',
+    void Function(int received, int total)? onProgress,
   }) async {
     if (_disposed) return false;
     final key = track.key;
@@ -242,7 +243,7 @@ class DownloadStore {
     final tmp = File(p.join(dir, '.$hash.tmp'));
     try {
       await Directory(dir).create(recursive: true);
-      final fetched = await _fetch(stream, tmp);
+      final fetched = await _fetch(stream, tmp, onProgress);
       if (fetched == null || _disposed) {
         await _deleteSafe(tmp);
         return false;
@@ -396,7 +397,11 @@ class DownloadStore {
   // ── Download ──
 
   /// Downloads the audio to [tmp]. Returns (extension, byte count) or null on failure.
-  Future<(String, int)?> _fetch(m.AudioStream s, File tmp) async {
+  Future<(String, int)?> _fetch(
+    m.AudioStream s,
+    File tmp, [
+    void Function(int received, int total)? onProgress,
+  ]) async {
     IOSink? sink;
     void closeSink() {
       final out = sink;
@@ -425,12 +430,14 @@ class DownloadStore {
       final out = tmp.openWrite();
       sink = out;
       var written = 0;
+      final total = res.contentLength > 0 ? res.contentLength : 0;
       final done = Completer<void>();
       final body = res.timeout(idleTimeout);
       body.listen(
         (chunk) {
           written += chunk.length;
           out.add(chunk);
+          onProgress?.call(written, total);
         },
         onError: (Object e, StackTrace st) {
           if (!done.isCompleted) done.completeError(e, st);

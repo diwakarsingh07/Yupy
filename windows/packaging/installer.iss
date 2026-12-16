@@ -8,32 +8,32 @@
 #ifndef AppArch
   #define AppArch "x64"
 #endif
-#define AppUserModelId "0xTangerine.YesPlayMusic"
+#define AppUserModelId "diwakarsingh07.Yupy"
 
 [Setup]
 AppId={{6F2C3E2A-6E1B-4C55-9C2A-3D2B0E9A7B10}
-AppName=YesPlayMusic
+AppName=Yupy
 AppVersion={#AppVersion}
-AppPublisher=0xTangerine
-AppPublisherURL=https://github.com/qier222/YesPlayMusic
-AppSupportURL=https://github.com/qier222/YesPlayMusic/issues
-AppUpdatesURL=https://github.com/qier222/YesPlayMusic/releases
-DefaultDirName={autopf}\YesPlayMusic-3
-DefaultGroupName=YesPlayMusic
+AppPublisher=diwakarsingh07
+AppPublisherURL=https://github.com/diwakarsingh07/Yupy
+AppSupportURL=https://github.com/diwakarsingh07/Yupy/issues
+AppUpdatesURL=https://github.com/diwakarsingh07/Yupy/releases
+DefaultDirName={autopf}\Yupy
+DefaultGroupName=Yupy
 DisableProgramGroupPage=yes
 LicenseFile=..\..\LICENSE
 OutputDir=..\..\dist
 #ifdef OutputBaseFilename
 OutputBaseFilename={#OutputBaseFilename}
 #elif AppArch == "arm64"
-OutputBaseFilename=YesPlayMusic-{#AppVersion}-windows-arm64-setup
+OutputBaseFilename=Yupy-{#AppVersion}-windows-arm64-setup
 #elif AppArch == "x64"
-OutputBaseFilename=YesPlayMusic-{#AppVersion}-windows-x64-setup
+OutputBaseFilename=Yupy-{#AppVersion}-windows-x64-setup
 #else
 #error Unsupported AppArch; expected x64 or arm64
 #endif
 SetupIconFile=..\runner\resources\app_icon.ico
-UninstallDisplayIcon={app}\YesPlayMusic.exe
+UninstallDisplayIcon={app}\Yupy.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -70,12 +70,12 @@ Source: "..\..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ign
 #endif
 
 [Icons]
-Name: "{autoprograms}\YesPlayMusic"; Filename: "{app}\YesPlayMusic.exe"; AppUserModelID: "{#AppUserModelId}"
-Name: "{autodesktop}\YesPlayMusic"; Filename: "{app}\YesPlayMusic.exe"; AppUserModelID: "{#AppUserModelId}"; Tasks: desktopicon
+Name: "{autoprograms}\Yupy"; Filename: "{app}\Yupy.exe"; AppUserModelID: "{#AppUserModelId}"
+Name: "{autodesktop}\Yupy"; Filename: "{app}\Yupy.exe"; AppUserModelID: "{#AppUserModelId}"; Tasks: desktopicon
 
 [Registry]
-Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#AppUserModelId}"; ValueType: string; ValueName: "DisplayName"; ValueData: "YesPlayMusic"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#AppUserModelId}"; ValueType: string; ValueName: "DisplayName"; ValueData: "Yupy"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#AppUserModelId}"; ValueType: string; ValueName: "IconUri"; ValueData: "{app}\data\flutter_assets\assets\app_icon.png"; Flags: uninsdeletekey
 
 [Run]
-Filename: "{app}\YesPlayMusic.exe"; Description: "{cm:LaunchProgram,YesPlayMusic}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Yupy.exe"; Description: "{cm:LaunchProgram,Yupy}"; Flags: nowait postinstall skipifsilent

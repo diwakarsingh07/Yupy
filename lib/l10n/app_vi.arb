@@ -545,7 +545,7 @@
   "toastPlaylistUnsaved": "Đã xóa khỏi thư viện",
 
   "pluginErrIdTaken": "id {id} đã được sử dụng",
-  "pluginErrMinAppVersion": "Yêu cầu YesPlayMusic {required} trở lên (hiện tại: {current})",
+  "pluginErrMinAppVersion": "Yêu cầu Yupy {required} trở lên (hiện tại: {current})",
   "pluginErrEmptyLink": "Vui lòng nhập liên kết",
   "pluginErrInvalidLink": "Không nhận diện được liên kết này",
   "pluginErrDownloadNetwork": "Tải xuống thất bại, hãy kiểm tra mạng: {error}",
@@ -568,7 +568,7 @@
   "pluginErrManifestIcon": "icon \"{file}\" phải là tệp png, jpg hoặc webp nằm trong thư mục plugin",
   "pluginErrStopped": "{name} đã dừng",
   "pluginErrNoManifestDir": "{dir}: thiếu plugin.json",
-  "pluginErrMinVersionSimple": "{name} yêu cầu YesPlayMusic {version} trở lên",
+  "pluginErrMinVersionSimple": "{name} yêu cầu Yupy {version} trở lên",
   "pluginErrProcessExited": "{name}: tiến trình plugin đã thoát bất ngờ",
   "pluginErrNotObject": "{name}.{op} không trả về một đối tượng",
   "pluginErrNotArray": "{name}.{op} không trả về một mảng",
@@ -666,6 +666,8 @@
   "actionOff": "Tắt",
   "menuDownload": "Tải xuống",
   "menuDownloading": "Đang tải xuống…",
+  "menuDownloadingPercent": "Đang tải xuống… {percent}",
+
   "menuRemoveDownload": "Xóa bản tải",
   "downloadDone": "Đã tải xuống",
   "downloadFailed": "Tải xuống thất bại",

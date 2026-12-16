@@ -1751,7 +1751,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'YesPlayMusic $required 이상이 필요합니다 (현재: $current)';
+    return 'Yupy $required 이상이 필요합니다 (현재: $current)';
   }
 
   @override
@@ -1849,7 +1849,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name에는 YesPlayMusic $version 이상이 필요합니다';
+    return '$name에는 Yupy $version 이상이 필요합니다';
   }
 
   @override
@@ -2172,6 +2172,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get menuDownloading => '다운로드 중…';
+
+  @override
+  String menuDownloadingPercent(String percent) {
+    return '다운로드 중… $percent';
+  }
 
   @override
   String get menuRemoveDownload => '다운로드 삭제';

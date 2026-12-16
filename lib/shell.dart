@@ -828,14 +828,15 @@ class Rail extends StatelessWidget {
                 Container(
                   width: 40,
                   height: 40,
-                  alignment: Alignment.center,
-                  decoration: squircle(14, color: P.ink),
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                   child: Image.asset(
-                    'assets/icons/png/24/logo.png',
-                    width: 22,
-                    height: 22,
-                    color: P.ground,
-                    colorBlendMode: BlendMode.srcIn,
+                    'assets/app_icon.png',
+                    width: 40,
+                    height: 40,
+                    fit: BoxFit.cover,
                     filterQuality: FilterQuality.medium,
                     gaplessPlayback: true,
                     excludeFromSemantics: true,
@@ -1109,23 +1110,34 @@ class _MiniPlayerState extends State<MiniPlayer> {
                       onTap: app.toggleRepeat,
                     ),
                     const SizedBox(width: 6),
-                    _IconSeg(
-                      icon: app.isDownloaded(app.track) ? 'check' : 'download',
-                      tip: app.isDownloading(app.track)
-                          ? context.l10n.menuDownloading
-                          : app.isDownloaded(app.track)
-                          ? context.l10n.downloadDone
-                          : context.l10n.menuDownload,
-                      color: app.isDownloaded(app.track) ? accent : pal.ink,
-                      dot: app.isDownloaded(app.track),
-                      onDark: onDark,
-                      onTap:
-                          app.isDownloaded(app.track) ||
-                              app.isDownloading(app.track)
-                          ? () {}
-                          : () => app.downloadTrack(app.track),
-                    ),
-                    const SizedBox(width: 6),
+                    if (app.isDownloaded(app.track) ||
+                        app.isDownloading(app.track) ||
+                        app.canDownload(app.track)) ...[
+                      _IconSeg(
+                        icon: app.isDownloaded(app.track)
+                            ? 'check'
+                            : 'download',
+                        tip: app.isDownloading(app.track)
+                            ? context.l10n.menuDownloadingPercent(
+                                '${(app.downloadProgress(app.track) * 100).round()}%',
+                              )
+                            : app.isDownloaded(app.track)
+                            ? context.l10n.downloadDone
+                            : context.l10n.menuDownload,
+                        color: app.isDownloaded(app.track) ? accent : pal.ink,
+                        dot: app.isDownloaded(app.track),
+                        progress: app.isDownloading(app.track)
+                            ? app.downloadProgress(app.track)
+                            : null,
+                        onDark: onDark,
+                        onTap:
+                            app.isDownloaded(app.track) ||
+                                app.isDownloading(app.track)
+                            ? () {}
+                            : () => app.downloadTrack(app.track),
+                      ),
+                      const SizedBox(width: 6),
+                    ],
                     VolumeSeg(
                       width: 52,
                       base: 64,
@@ -1162,10 +1174,12 @@ class _IconSeg extends StatelessWidget {
     required this.onTap,
     this.dot = false,
     this.onDark = false,
+    this.progress,
   });
   final String icon, tip;
   final Color color;
   final bool dot, onDark;
+  final double? progress;
   final VoidCallback onTap;
 
   @override
@@ -1184,7 +1198,13 @@ class _IconSeg extends StatelessWidget {
             PressScale(
               pressed: p,
               down: 0.86,
-              child: Ico(icon, size: 24, color: color),
+              child: progress == null
+                  ? Ico(icon, size: 24, color: color)
+                  : ProgressRing(
+                      progress: progress!,
+                      color: color,
+                      child: Ico(icon, size: 24, color: color),
+                    ),
             ),
             Positioned(
               top: 46,

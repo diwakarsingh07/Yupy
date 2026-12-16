@@ -1746,7 +1746,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return '需要 YesPlayMusic $required 或更新的版本，当前是 $current';
+    return '需要 Yupy $required 或更新的版本，当前是 $current';
   }
 
   @override
@@ -1843,7 +1843,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name 需要 YesPlayMusic $version 或更新的版本';
+    return '$name 需要 Yupy $version 或更新的版本';
   }
 
   @override
@@ -2158,6 +2158,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get menuDownloading => '正在下载…';
+
+  @override
+  String menuDownloadingPercent(String percent) {
+    return '正在下载… $percent';
+  }
 
   @override
   String get menuRemoveDownload => '移除下载';
@@ -4010,7 +4015,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return '需要 YesPlayMusic $required 或更新的版本，目前為 $current';
+    return '需要 Yupy $required 或更新的版本，目前為 $current';
   }
 
   @override
@@ -4107,7 +4112,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name 需要 YesPlayMusic $version 或更新的版本';
+    return '$name 需要 Yupy $version 或更新的版本';
   }
 
   @override
@@ -4422,6 +4427,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get menuDownloading => '正在下載…';
+
+  @override
+  String menuDownloadingPercent(String percent) {
+    return '正在下載… $percent';
+  }
 
   @override
   String get menuRemoveDownload => '移除下載';

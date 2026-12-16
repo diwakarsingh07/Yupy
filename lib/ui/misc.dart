@@ -235,3 +235,70 @@ class _ArcPainter extends CustomPainter {
   @override
   bool shouldRepaint(_ArcPainter old) => old.color != color;
 }
+
+/// A circular progress ring around [child]. [progress] runs from 0 to 1;
+/// the ring starts at the top and grows clockwise.
+class ProgressRing extends StatelessWidget {
+  const ProgressRing({
+    super.key,
+    required this.progress,
+    required this.color,
+    required this.child,
+    this.diameter = 38,
+    this.stroke = 2.6,
+  });
+
+  final double progress;
+  final Color color;
+  final Widget child;
+  final double diameter, stroke;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: diameter,
+    height: diameter,
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(
+          child: CustomPaint(painter: _RingPainter(progress, color, stroke)),
+        ),
+        child,
+      ],
+    ),
+  );
+}
+
+class _RingPainter extends CustomPainter {
+  const _RingPainter(this.progress, this.color, this.stroke);
+  final double progress;
+  final Color color;
+  final double stroke;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = (Offset.zero & size).deflate(stroke / 2);
+    final base = Paint()
+      ..color = color.withValues(alpha: 0.22)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke;
+    canvas.drawArc(r, 0, math.pi * 2, false, base);
+    final p = progress.clamp(0.0, 1.0);
+    if (p <= 0) return;
+    canvas.drawArc(
+      r,
+      -math.pi / 2,
+      math.pi * 2 * p,
+      false,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      old.progress != progress || old.color != color || old.stroke != stroke;
+}

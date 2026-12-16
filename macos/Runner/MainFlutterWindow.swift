@@ -123,7 +123,7 @@ class MainFlutterWindow: NSWindow {
       guard call.method == "open", let a = call.arguments as? [String: Any],
         let url = URL(string: a["url"] as? String ?? ""),
         let of = URL(string: a["cookiesOf"] as? String ?? ""),
-        let until = a["until"] as? [String], !until.isEmpty
+        let until = a["until"] as? [String] ?? []
       else { return result(FlutterMethodNotImplemented) }
       if let open = WebSignIn.current {
         open.window.makeKeyAndOrderFront(nil)
@@ -251,7 +251,7 @@ final class WebSignIn: NSObject, WKHTTPCookieStoreObserver, NSWindowDelegate {
       contentRect: NSRect(x: 0, y: 0, width: 480, height: 700),
       styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
     super.init()
-    window.title = title.isEmpty ? "登录" : "登录 \(title)"
+    window.title = title.isEmpty ? "Sign in" : "Sign in \(title)"
     window.isReleasedWhenClosed = false
     window.contentView = web
     window.delegate = self
@@ -267,6 +267,8 @@ final class WebSignIn: NSObject, WKHTTPCookieStoreObserver, NSWindowDelegate {
   }
 
   func cookiesDidChange(in store: WKHTTPCookieStore) {
+    // An empty [until] shows a plain browser window; closing it finishes sign-in.
+    guard !until.isEmpty else { return }
     store.getAllCookies { [weak self] all in
       guard let self = self, self.result != nil else { return }
       let fit = all.filter(self.sentTo)
@@ -301,7 +303,11 @@ final class WebSignIn: NSObject, WKHTTPCookieStoreObserver, NSWindowDelegate {
   }
 
   func windowWillClose(_ notification: Notification) {
-    finish(nil, FlutterError(code: "cancelled", message: "the sign-in window was closed", details: nil))
+    if until.isEmpty {
+      finish("", nil)
+    } else {
+      finish(nil, FlutterError(code: "cancelled", message: "the sign-in window was closed", details: nil))
+    }
   }
 }
 

@@ -1343,20 +1343,29 @@ class _BottomBar extends StatelessWidget {
           onTap: app.toggleRepeat,
         ),
         const SizedBox(width: 8),
-        _CoverSeg(
-          icon: app.isDownloaded(app.track) ? 'check' : 'download',
-          tip: app.isDownloading(app.track)
-              ? context.l10n.menuDownloading
-              : app.isDownloaded(app.track)
-              ? context.l10n.downloadDone
-              : context.l10n.menuDownload,
-          color: app.isDownloaded(app.track) ? accent : white,
-          dot: app.isDownloaded(app.track),
-          onTap: app.isDownloaded(app.track) || app.isDownloading(app.track)
-              ? () {}
-              : () => app.downloadTrack(app.track),
-        ),
-        const SizedBox(width: 8),
+        if (app.isDownloaded(app.track) ||
+            app.isDownloading(app.track) ||
+            app.canDownload(app.track)) ...[
+          _CoverSeg(
+            icon: app.isDownloaded(app.track) ? 'check' : 'download',
+            tip: app.isDownloading(app.track)
+                ? context.l10n.menuDownloadingPercent(
+                    '${(app.downloadProgress(app.track) * 100).round()}%',
+                  )
+                : app.isDownloaded(app.track)
+                ? context.l10n.downloadDone
+                : context.l10n.menuDownload,
+            color: app.isDownloaded(app.track) ? accent : white,
+            dot: app.isDownloaded(app.track),
+            progress: app.isDownloading(app.track)
+                ? app.downloadProgress(app.track)
+                : null,
+            onTap: app.isDownloaded(app.track) || app.isDownloading(app.track)
+                ? () {}
+                : () => app.downloadTrack(app.track),
+          ),
+          const SizedBox(width: 8),
+        ],
         _CoverSeg(
           icon: app.isLiked ? 'heart-filled' : 'heart',
           tip: app.isLiked
@@ -1407,16 +1416,25 @@ class _CoverSeg extends StatelessWidget {
     required this.onTap,
     this.dot = false,
     this.pop,
+    this.progress,
   });
   final String icon, tip;
   final Color color;
   final bool dot;
   final bool? pop;
+  final double? progress;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    Widget ico = Ico(icon, size: 24, color: color);
+    Widget ico = progress == null
+        ? Ico(icon, size: 24, color: color)
+        : ProgressRing(
+            progress: progress!,
+            color: color,
+            diameter: 42,
+            child: Ico(icon, size: 24, color: color),
+          );
     if (pop != null) {
       ico = TweenAnimationBuilder<double>(
         key: ValueKey(pop),

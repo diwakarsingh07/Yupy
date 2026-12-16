@@ -1769,7 +1769,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'ต้องใช้ YesPlayMusic $required ขึ้นไป (ปัจจุบัน: $current)';
+    return 'ต้องใช้ Yupy $required ขึ้นไป (ปัจจุบัน: $current)';
   }
 
   @override
@@ -1868,7 +1868,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name ต้องใช้ YesPlayMusic $version ขึ้นไป';
+    return '$name ต้องใช้ Yupy $version ขึ้นไป';
   }
 
   @override
@@ -2193,6 +2193,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get menuDownloading => 'กำลังดาวน์โหลด…';
+
+  @override
+  String menuDownloadingPercent(String percent) {
+    return 'กำลังดาวน์โหลด… $percent';
+  }
 
   @override
   String get menuRemoveDownload => 'ลบการดาวน์โหลด';

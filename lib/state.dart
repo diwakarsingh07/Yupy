@@ -786,6 +786,7 @@ class AppState extends ChangeNotifier {
         pluginUi.closePlugin(plugin);
     PluginSource.onAsk = _pluginAsk = (plugin, op, args) => switch (op) {
       'webSignIn' => webSignIn(args),
+      'signInBrowser' => _signInBrowser(plugin, args),
       'signInPrompt' => _signInPrompted(plugin, args),
       'player.current' => _playerAsk(plugin, 'state'),
       'player.lyrics' => _playerAsk(plugin, 'lyrics'),
@@ -1385,6 +1386,30 @@ class AppState extends ChangeNotifier {
       text: '${args['text'] ?? ''}',
     );
     notifyListeners();
+    return null;
+  }
+
+  /// Opens a sign-in page from a plugin in the app's own browser window.
+  Future<Object?> _signInBrowser(
+    PluginSource plugin,
+    Map<String, Object?> args,
+  ) async {
+    final url = '${args['url'] ?? ''}';
+    if (url.isEmpty) return null;
+    try {
+      await webSignIn({
+        'url': url,
+        'cookiesOf': url,
+        'until': const <String>[],
+        'userAgent': args['userAgent'],
+        'title': plugin.info.name,
+      });
+    } on StateError {
+      // No in-app browser on this computer: use the system browser instead.
+      openExternal(url);
+    } catch (_) {
+      // The user closed the window; the plugin's sign-in continues or times out.
+    }
     return null;
   }
 
@@ -3280,7 +3305,7 @@ class AppState extends ChangeNotifier {
     if (_disposed || _recentPumping || _recentCacheCount <= 0 || !playing) {
       return;
     }
-    if (_prefetchPumping || _downloadingTracks.isNotEmpty) {
+    if (_prefetchPumping || _downloadProgress.isNotEmpty) {
       // Let the lookahead prefetch or a user download finish first
       _kickRecentCache(const Duration(seconds: 20));
       return;
@@ -3336,7 +3361,7 @@ class AppState extends ChangeNotifier {
         } catch (_) {
           continue;
         }
-        if (_downloadingTracks.isNotEmpty) return;
+        if (_downloadProgress.isNotEmpty) return;
         if (!AudioDiskCache.isCacheable(s)) continue;
         if (await audioCache.get(key) != null) continue;
         await audioCache.cache(key, s);
@@ -5090,21 +5115,37 @@ class AppState extends ChangeNotifier {
   // ───── Downloads ─────
   // Songs the user saves: the audio file plus its lyrics, kept until removed and played without the network.
 
-  final Set<String> _downloadingTracks = {};
+  /// Downloads in progress: track key → progress from 0 to 1 (0 while the
+  /// stream address and lyrics are still loading, or when the size is unknown).
+  final Map<String, double> _downloadProgress = {};
 
   /// [t] is saved in the downloads folder. Local files need no download.
   bool isDownloaded(Track t) => downloads.has(t.key);
 
   /// A download of [t] is running now.
-  bool isDownloading(Track t) => _downloadingTracks.contains(t.key);
+  bool isDownloading(Track t) => _downloadProgress.containsKey(t.key);
+
+  /// [t] can be saved for offline play: it comes from a source that streams
+  /// songs and is not a local file or a song already saved.
+  bool canDownload(Track t) {
+    final ref = t.ref;
+    if (ref == null || ref.source == 'local' || downloads.has(t.key)) {
+      return false;
+    }
+    final src = sources[ref.source];
+    return src != null && src.can(Op.stream);
+  }
+
+  /// Progress of the running download of [t], 0 to 1; 0 when there is none.
+  double downloadProgress(Track t) => _downloadProgress[t.key] ?? 0;
 
   /// Saves [t] (audio and, when found, its lyrics) into the downloads folder.
   Future<void> downloadTrack(Track t) async {
     final ref = t.ref;
     if (ref == null || ref.source == 'local') return;
     final key = t.key;
-    if (_downloadingTracks.contains(key) || downloads.has(key)) return;
-    _downloadingTracks.add(key);
+    if (_downloadProgress.containsKey(key) || downloads.has(key)) return;
+    _downloadProgress[key] = 0;
     notifyListeners();
     try {
       final s = await sources.stream(ref);
@@ -5113,12 +5154,25 @@ class AppState extends ChangeNotifier {
         return;
       }
       final text = await _lyricsTextFor(t, ref.source, ref.id);
-      final ok = await downloads.add(ref, s, lyrics: text);
+      final ok = await downloads.add(
+        ref,
+        s,
+        lyrics: text,
+        onProgress: (received, total) {
+          if (total <= 0 || !_downloadProgress.containsKey(key)) return;
+          final v = (received / total).clamp(0.0, 1.0);
+          final old = _downloadProgress[key] ?? 0;
+          if (v >= 1 || v - old >= 0.01) {
+            _downloadProgress[key] = v;
+            notifyListeners();
+          }
+        },
+      );
       showToast(ok ? L.downloadDone : L.downloadFailed);
     } catch (_) {
       showToast(L.downloadFailed);
     } finally {
-      _downloadingTracks.remove(key);
+      _downloadProgress.remove(key);
       notifyListeners();
     }
   }

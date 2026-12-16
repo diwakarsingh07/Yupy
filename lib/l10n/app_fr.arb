@@ -540,7 +540,7 @@
   "toastPlaylistUnsaved": "Retirée de la bibliothèque",
 
   "pluginErrIdTaken": "L'id {id} est déjà utilisé",
-  "pluginErrMinAppVersion": "Nécessite YesPlayMusic {required} ou ultérieur (actuel : {current})",
+  "pluginErrMinAppVersion": "Nécessite Yupy {required} ou ultérieur (actuel : {current})",
   "pluginErrEmptyLink": "Veuillez saisir un lien",
   "pluginErrInvalidLink": "Lien non reconnu",
   "pluginErrDownloadNetwork": "Échec du téléchargement, vérifiez votre réseau : {error}",
@@ -563,7 +563,7 @@
   "pluginErrManifestIcon": "icon \"{file}\" doit être un fichier png, jpg ou webp dans le dossier du plugin",
   "pluginErrStopped": "{name} s'est arrêté",
   "pluginErrNoManifestDir": "{dir} : plugin.json manquant",
-  "pluginErrMinVersionSimple": "{name} nécessite YesPlayMusic {version} ou ultérieur",
+  "pluginErrMinVersionSimple": "{name} nécessite Yupy {version} ou ultérieur",
   "pluginErrProcessExited": "{name} : le processus du plugin s'est arrêté de manière inattendue",
   "pluginErrNotObject": "{name}.{op} n'a pas renvoyé un objet",
   "pluginErrNotArray": "{name}.{op} n'a pas renvoyé un tableau",
@@ -654,6 +654,8 @@
   "actionOff": "Désactivé",
   "menuDownload": "Télécharger",
   "menuDownloading": "Téléchargement…",
+  "menuDownloadingPercent": "Téléchargement… {percent}",
+
   "menuRemoveDownload": "Supprimer le téléchargement",
   "downloadDone": "Téléchargé",
   "downloadFailed": "Échec du téléchargement",

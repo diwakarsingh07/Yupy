@@ -3199,7 +3199,7 @@ abstract class AppLocalizations {
   /// No description provided for @pluginErrMinAppVersion.
   ///
   /// In zh, this message translates to:
-  /// **'需要 YesPlayMusic {required} 或更新的版本，当前是 {current}'**
+  /// **'需要 Yupy {required} 或更新的版本，当前是 {current}'**
   String pluginErrMinAppVersion(String required, String current);
 
   /// No description provided for @pluginErrEmptyLink.
@@ -3337,7 +3337,7 @@ abstract class AppLocalizations {
   /// No description provided for @pluginErrMinVersionSimple.
   ///
   /// In zh, this message translates to:
-  /// **'{name} 需要 YesPlayMusic {version} 或更新的版本'**
+  /// **'{name} 需要 Yupy {version} 或更新的版本'**
   String pluginErrMinVersionSimple(String name, String version);
 
   /// No description provided for @pluginErrProcessExited.
@@ -3879,6 +3879,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'正在下载…'**
   String get menuDownloading;
+
+  /// Progress tooltip shown around the download button; {{percent}} is like 42%
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载… {percent}'**
+  String menuDownloadingPercent(String percent);
 
   /// Track menu item that deletes the downloaded song and lyrics
   ///

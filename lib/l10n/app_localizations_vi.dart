@@ -1782,7 +1782,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String pluginErrMinAppVersion(String required, String current) {
-    return 'Yêu cầu YesPlayMusic $required trở lên (hiện tại: $current)';
+    return 'Yêu cầu Yupy $required trở lên (hiện tại: $current)';
   }
 
   @override
@@ -1882,7 +1882,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String pluginErrMinVersionSimple(String name, String version) {
-    return '$name yêu cầu YesPlayMusic $version trở lên';
+    return '$name yêu cầu Yupy $version trở lên';
   }
 
   @override
@@ -2208,6 +2208,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get menuDownloading => 'Đang tải xuống…';
+
+  @override
+  String menuDownloadingPercent(String percent) {
+    return 'Đang tải xuống… $percent';
+  }
 
   @override
   String get menuRemoveDownload => 'Xóa bản tải';

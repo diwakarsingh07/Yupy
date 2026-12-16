@@ -286,11 +286,11 @@ class Updater extends ChangeNotifier {
   /// Picks the package for [os] ('windows', 'macos' or 'linux') and [arch]
   /// ('x64' or 'arm64'). A package for another system or architecture is never
   /// picked. Matches the release asset names, for example:
-  /// `YesPlayMusic-1.0.0-windows-x64-setup.exe`,
-  /// `YesPlayMusic-1.0.0-windows-arm64-portable.zip`,
-  /// `YesPlayMusic-1.0.0-macos.dmg` (Apple Silicon),
-  /// `YesPlayMusic-1.0.0-macos-x64.dmg`,
-  /// `YesPlayMusic-1.0.0-linux-x64.tar.gz`.
+  /// `Yupy-1.0.0-windows-x64-setup.exe`,
+  /// `Yupy-1.0.0-windows-arm64-portable.zip`,
+  /// `Yupy-1.0.0-macos.dmg` (Apple Silicon),
+  /// `Yupy-1.0.0-macos-x64.dmg`,
+  /// `Yupy-1.0.0-linux-x64.tar.gz`.
   static (String, String)? pickAsset(
     Map<String, String> assets, {
     required String os,
