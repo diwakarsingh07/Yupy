@@ -122,9 +122,9 @@ class MainFlutterWindow: NSWindow {
     signIn.setMethodCallHandler { [weak self] call, result in
       guard call.method == "open", let a = call.arguments as? [String: Any],
         let url = URL(string: a["url"] as? String ?? ""),
-        let of = URL(string: a["cookiesOf"] as? String ?? ""),
-        let until = a["until"] as? [String] ?? []
+        let of = URL(string: a["cookiesOf"] as? String ?? "")
       else { return result(FlutterMethodNotImplemented) }
+      let until = a["until"] as? [String] ?? []
       if let open = WebSignIn.current {
         open.window.makeKeyAndOrderFront(nil)
         return result(FlutterError(code: "busy", message: "another sign-in window is open", details: nil))
