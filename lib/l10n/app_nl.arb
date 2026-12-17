@@ -702,5 +702,8 @@
   "aboutDownloadingUpdate": "Update downloaden… {progress}",
   "updaterDownloadFailed": "Downloaden mislukt: {error}",
   "storageChangeDownloadFolder": "Map kiezen",
-  "storageDownloadFolderChanged": "Downloadmap bijgewerkt"
+  "storageDownloadFolderChanged": "Downloadmap bijgewerkt",
+  "settingsSpatial": "3D-geluid",
+  "spatialTitle": "3D-geluid (ruimtelijke audio)",
+  "spatialHint": "Binaurale ruimtelijke audio voor koptelefoons met HRTF-filters van SPARTA (Spatial Audio Framework)."
 }

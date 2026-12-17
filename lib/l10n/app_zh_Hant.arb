@@ -690,5 +690,8 @@
   "aboutDownloadingUpdate": "正在下載更新… {progress}",
   "updaterDownloadFailed": "下載失敗：{error}",
   "storageChangeDownloadFolder": "選擇資料夾",
-  "storageDownloadFolderChanged": "下載資料夾已更新"
+  "storageDownloadFolderChanged": "下載資料夾已更新",
+  "settingsSpatial": "3D 音效",
+  "spatialTitle": "3D 音效（空間音訊）",
+  "spatialHint": "為耳機提供雙耳空間音訊，使用 SPARTA（Spatial Audio Framework）的 HRTF 濾波器。"
 }

@@ -2324,4 +2324,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'Folder unduhan diperbarui';
+
+  @override
+  String get settingsSpatial => 'Suara 3D';
+
+  @override
+  String get spatialTitle => 'Suara 3D (audio spasial)';
+
+  @override
+  String get spatialHint =>
+      'Audio spasial binaural untuk headphone dengan filter HRTF dari SPARTA (Spatial Audio Framework).';
 }

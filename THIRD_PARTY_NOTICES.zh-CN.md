@@ -10,6 +10,7 @@ YesPlayMusic 按 GNU 通用公共许可证第 3 版发布（见 [LICENSE](LICENS
 | --- | --- | --- |
 | [QuickJS-ng](https://github.com/quickjs-ng/quickjs) v0.18.0 | `native/quickjs/` | MIT，见 [native/quickjs/LICENSE](native/quickjs/LICENSE) |
 | [Archivo](https://github.com/Omnibus-Type/Archivo) 字体 | `assets/fonts/` | SIL 开放字体许可证 1.1，见 [assets/fonts/OFL.txt](assets/fonts/OFL.txt) |
+| [Spatial_Audio_Framework](https://github.com/leomccormack/Spatial_Audio_Framework) 默认 HRIR 数据（SPARTA 空间音频插件使用） | `native/spatial_hrirs.h` | ISC，Copyright 2020 Leo McCormack |
 
 ## 构建时链接
 

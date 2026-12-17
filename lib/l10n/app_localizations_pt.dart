@@ -2335,4 +2335,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'Pasta de downloads atualizada';
+
+  @override
+  String get settingsSpatial => 'Som 3D';
+
+  @override
+  String get spatialTitle => 'Som 3D (áudio espacial)';
+
+  @override
+  String get spatialHint =>
+      'Áudio espacial binaural para fones de ouvido com filtros HRTF do SPARTA (Spatial Audio Framework).';
 }

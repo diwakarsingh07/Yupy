@@ -2325,4 +2325,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'İndirme klasörü güncellendi';
+
+  @override
+  String get settingsSpatial => '3D ses';
+
+  @override
+  String get spatialTitle => '3D ses (uzamsal ses)';
+
+  @override
+  String get spatialHint =>
+      'SPARTA (Spatial Audio Framework) HRTF filtreleriyle kulaklıklar için binaural uzamsal ses.';
 }

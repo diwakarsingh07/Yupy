@@ -233,6 +233,10 @@ YPM_EXPORT int32_t ypm_tap_bands(double *out) {
 // Format of the unit mpv started last; mpv has one output at a time.
 static AudioStreamBasicDescription fmt;
 
+// 3D sound (native/spatial.c): renders the stereo mix in place before it plays.
+extern void ypm_spatial_process(void *const *chans, int planar, uint32_t ch,
+                                uint32_t frames, double rate);
+
 static OSStatus on_render(void *ref, AudioUnitRenderActionFlags *flags,
                           const AudioTimeStamp *ts, UInt32 bus, UInt32 frames,
                           AudioBufferList *io) {
@@ -246,6 +250,10 @@ static OSStatus on_render(void *ref, AudioUnitRenderActionFlags *flags,
   const void *chans[2] = {0, 0};
   for (UInt32 c = 0; c < 2 && c < (planar ? ch : 1); c++)
     chans[c] = io->mBuffers[c].mData;
+  if ((fmt.mFormatFlags & kAudioFormatFlagIsFloat) &&
+      fmt.mBitsPerChannel == 32 && fmt.mChannelsPerFrame >= 2)
+    ypm_spatial_process((void *const *)chans, planar, ch, frames,
+                        fmt.mSampleRate);
   push(chans, planar, ch, (fmt.mFormatFlags & kAudioFormatFlagIsFloat) != 0,
        fmt.mBitsPerChannel, frames);
   return noErr;

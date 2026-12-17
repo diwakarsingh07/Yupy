@@ -24,6 +24,8 @@ void main(List<String> args) async {
         // Spectrum visualizer: CoreAudio / WASAPI capture, see the file header.
         'native/audio_tap.c',
         'native/spectrum.c',
+        // 3D sound: binaural HRTF rendering in the audio output path.
+        'native/spatial.c',
         // Main window geometry; the runners include the header, this only
         // exports test entry points (test/app/window_placement_test.dart).
         'native/window_placement.c',

@@ -702,5 +702,8 @@
   "aboutDownloadingUpdate": "Güncelleme indiriliyor… {progress}",
   "updaterDownloadFailed": "İndirme başarısız: {error}",
   "storageChangeDownloadFolder": "Klasör seç",
-  "storageDownloadFolderChanged": "İndirme klasörü güncellendi"
+  "storageDownloadFolderChanged": "İndirme klasörü güncellendi",
+  "settingsSpatial": "3D ses",
+  "spatialTitle": "3D ses (uzamsal ses)",
+  "spatialHint": "SPARTA (Spatial Audio Framework) HRTF filtreleriyle kulaklıklar için binaural uzamsal ses."
 }

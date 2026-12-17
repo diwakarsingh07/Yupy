@@ -690,5 +690,8 @@
   "aboutDownloadingUpdate": "Téléchargement de la mise à jour… {progress}",
   "updaterDownloadFailed": "Échec du téléchargement : {error}",
   "storageChangeDownloadFolder": "Choisir un dossier",
-  "storageDownloadFolderChanged": "Dossier de téléchargement mis à jour"
+  "storageDownloadFolderChanged": "Dossier de téléchargement mis à jour",
+  "settingsSpatial": "Son 3D",
+  "spatialTitle": "Son 3D (audio spatial)",
+  "spatialHint": "Audio spatial binaural pour casque avec filtres HRTF de SPARTA (Spatial Audio Framework)."
 }

@@ -178,7 +178,6 @@ class PluginRuntime {
     if (broken != null) return Future.error(PluginError(broken!));
     final id = ++_nextCall;
     final c = _calls[id] = Completer<Object?>();
-    if (op == 'signIn') _signingIn++;
     // Test Connection uses settings that aren't saved yet: during this call,
     // {setting:key} also allows the hosts in them (the server just entered).
     final trial = op == 'testConnection' && params?['settings'] is Map
@@ -202,17 +201,8 @@ class PluginRuntime {
         throw PluginError(L.pluginErrOpTimeout(op, limit.inSeconds));
       },
     );
-    final done = trial == null
-        ? out
-        : out.whenComplete(() => _trials.remove(trial));
-    if (op != 'signIn') return done;
-    return done.whenComplete(() {
-      if (_signingIn > 0) _signingIn--;
-    });
+    return trial == null ? out : out.whenComplete(() => _trials.remove(trial));
   }
-
-  /// Sign-in calls running now; links opened during them stay in the app.
-  int _signingIn = 0;
 
   void setSetting(String key, String value) => _settings[key] = value;
 
@@ -508,12 +498,6 @@ class PluginRuntime {
     final u = Uri.tryParse(url);
     if (u == null || (u.scheme != 'http' && u.scheme != 'https')) {
       throw HostError('not a web address: $url');
-    }
-    // A page opened during sign-in shows in the app's own sign-in window.
-    final ask = onAsk;
-    if (_signingIn > 0 && ask != null) {
-      ask('signInBrowser', {'url': url, 'title': manifest.info.name}).ignore();
-      return null;
     }
     final (cmd, args) = Platform.isMacOS
         ? ('open', [url])

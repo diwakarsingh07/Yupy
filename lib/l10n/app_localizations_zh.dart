@@ -2272,6 +2272,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => '下载文件夹已更新';
+
+  @override
+  String get settingsSpatial => '3D 音效';
+
+  @override
+  String get spatialTitle => '3D 音效（空间音频）';
+
+  @override
+  String get spatialHint =>
+      '为耳机提供双耳空间音频，使用 SPARTA（Spatial Audio Framework）的 HRTF 滤波器。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4541,4 +4551,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get storageDownloadFolderChanged => '下載資料夾已更新';
+
+  @override
+  String get settingsSpatial => '3D 音效';
+
+  @override
+  String get spatialTitle => '3D 音效（空間音訊）';
+
+  @override
+  String get spatialHint =>
+      '為耳機提供雙耳空間音訊，使用 SPARTA（Spatial Audio Framework）的 HRTF 濾波器。';
 }

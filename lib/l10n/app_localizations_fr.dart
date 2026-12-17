@@ -2347,4 +2347,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get storageDownloadFolderChanged =>
       'Dossier de téléchargement mis à jour';
+
+  @override
+  String get settingsSpatial => 'Son 3D';
+
+  @override
+  String get spatialTitle => 'Son 3D (audio spatial)';
+
+  @override
+  String get spatialHint =>
+      'Audio spatial binaural pour casque avec filtres HRTF de SPARTA (Spatial Audio Framework).';
 }

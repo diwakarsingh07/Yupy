@@ -702,5 +702,8 @@
   "aboutDownloadingUpdate": "กำลังดาวน์โหลดอัปเดต… {progress}",
   "updaterDownloadFailed": "ดาวน์โหลดล้มเหลว: {error}",
   "storageChangeDownloadFolder": "เลือกโฟลเดอร์",
-  "storageDownloadFolderChanged": "อัปเดตโฟลเดอร์ดาวน์โหลดแล้ว"
+  "storageDownloadFolderChanged": "อัปเดตโฟลเดอร์ดาวน์โหลดแล้ว",
+  "settingsSpatial": "เสียง 3D",
+  "spatialTitle": "เสียง 3D (เสียงรอบทิศทาง)",
+  "spatialHint": "เสียงรอบทิศทางแบบไบเนอรัลสำหรับหูฟังด้วยฟิลเตอร์ HRTF จาก SPARTA (Spatial Audio Framework)"
 }

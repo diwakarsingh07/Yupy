@@ -4095,6 +4095,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'下载文件夹已更新'**
   String get storageDownloadFolderChanged;
+
+  /// Settings section title for 3D sound
+  ///
+  /// In zh, this message translates to:
+  /// **'3D 音效'**
+  String get settingsSpatial;
+
+  /// Label of the 3D sound toggle setting
+  ///
+  /// In zh, this message translates to:
+  /// **'3D 音效（空间音频）'**
+  String get spatialTitle;
+
+  /// Short description of the 3D sound (binaural spatial audio) setting
+  ///
+  /// In zh, this message translates to:
+  /// **'为耳机提供双耳空间音频，使用 SPARTA（Spatial Audio Framework）的 HRTF 滤波器。'**
+  String get spatialHint;
 }
 
 class _AppLocalizationsDelegate

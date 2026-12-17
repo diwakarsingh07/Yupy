@@ -2286,4 +2286,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => '다운로드 폴더가 변경됨';
+
+  @override
+  String get settingsSpatial => '3D 사운드';
+
+  @override
+  String get spatialTitle => '3D 사운드(공간 오디오)';
+
+  @override
+  String get spatialHint =>
+      'SPARTA(Spatial Audio Framework)의 HRTF 필터를 사용한 헤드폰용 바이노럴 공간 오디오.';
 }

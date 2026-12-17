@@ -702,5 +702,8 @@
   "aboutDownloadingUpdate": "Download aggiornamento… {progress}",
   "updaterDownloadFailed": "Download non riuscito: {error}",
   "storageChangeDownloadFolder": "Scegli cartella",
-  "storageDownloadFolderChanged": "Cartella download aggiornata"
+  "storageDownloadFolderChanged": "Cartella download aggiornata",
+  "settingsSpatial": "Audio 3D",
+  "spatialTitle": "Audio 3D (audio spaziale)",
+  "spatialHint": "Audio spaziale binaurale per cuffie con filtri HRTF di SPARTA (Spatial Audio Framework)."
 }

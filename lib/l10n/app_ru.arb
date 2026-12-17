@@ -690,5 +690,8 @@
   "aboutDownloadingUpdate": "Загрузка обновления… {progress}",
   "updaterDownloadFailed": "Ошибка загрузки: {error}",
   "storageChangeDownloadFolder": "Выбрать папку",
-  "storageDownloadFolderChanged": "Папка загрузок обновлена"
+  "storageDownloadFolderChanged": "Папка загрузок обновлена",
+  "settingsSpatial": "3D-звук",
+  "spatialTitle": "3D-звук (пространственный звук)",
+  "spatialHint": "Бинауральный пространственный звук для наушников с HRTF-фильтрами SPARTA (Spatial Audio Framework)."
 }

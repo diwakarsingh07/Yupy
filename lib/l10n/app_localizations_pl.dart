@@ -2343,4 +2343,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'Folder pobierania zaktualizowany';
+
+  @override
+  String get settingsSpatial => 'Dźwięk 3D';
+
+  @override
+  String get spatialTitle => 'Dźwięk 3D (dźwięk przestrzenny)';
+
+  @override
+  String get spatialHint =>
+      'Binauralny dźwięk przestrzenny dla słuchawek z filtrami HRTF z SPARTA (Spatial Audio Framework).';
 }

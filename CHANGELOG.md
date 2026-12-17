@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-17
+
+- 新增 3D 音效（空间音频）：设置里的开关为耳机提供双耳空间音频，使用 SPARTA（Spatial Audio Framework）的 HRTF 数据，把立体声扩展为前方、环绕和上方的虚拟扬声器；支持 macOS 和 Windows。 / New 3D sound (spatial audio) setting for headphones: binaural rendering with HRTF data from SPARTA (Spatial Audio Framework) turns stereo into front, surround and height virtual speakers; works on macOS and Windows.
+- 修复插件登录时仍然不打开系统浏览器的问题：插件登录页重新用系统默认浏览器打开，可直接使用已有账号。 / Fixed plugin sign-in not opening the system browser: sign-in pages open in the default browser again, so existing accounts can be used.
+
 ## [3.1.2] - 2026-12-17
 
 - 应用更名为 Yupy，替换全部平台图标、安装包、窗口标题、托盘和安装程序。 / Renamed the app to Yupy with new app icons, package names, window titles, tray and installers on every platform.

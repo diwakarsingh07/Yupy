@@ -2340,4 +2340,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'Downloadmap bijgewerkt';
+
+  @override
+  String get settingsSpatial => '3D-geluid';
+
+  @override
+  String get spatialTitle => '3D-geluid (ruimtelijke audio)';
+
+  @override
+  String get spatialHint =>
+      'Binaurale ruimtelijke audio voor koptelefoons met HRTF-filters van SPARTA (Spatial Audio Framework).';
 }

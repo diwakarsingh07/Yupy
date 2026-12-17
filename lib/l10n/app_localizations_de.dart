@@ -2346,4 +2346,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'Download-Ordner aktualisiert';
+
+  @override
+  String get settingsSpatial => '3D-Sound';
+
+  @override
+  String get spatialTitle => '3D-Sound (Raumklang)';
+
+  @override
+  String get spatialHint =>
+      'Binauraler Raumklang für Kopfhörer mit HRTF-Filtern aus SPARTA (Spatial Audio Framework).';
 }

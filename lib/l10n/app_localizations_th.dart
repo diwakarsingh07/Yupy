@@ -2308,4 +2308,14 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'อัปเดตโฟลเดอร์ดาวน์โหลดแล้ว';
+
+  @override
+  String get settingsSpatial => 'เสียง 3D';
+
+  @override
+  String get spatialTitle => 'เสียง 3D (เสียงรอบทิศทาง)';
+
+  @override
+  String get spatialHint =>
+      'เสียงรอบทิศทางแบบไบเนอรัลสำหรับหูฟังด้วยฟิลเตอร์ HRTF จาก SPARTA (Spatial Audio Framework)';
 }

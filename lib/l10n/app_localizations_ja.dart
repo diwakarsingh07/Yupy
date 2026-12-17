@@ -2285,4 +2285,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'ダウンロードフォルダーを変更しました';
+
+  @override
+  String get settingsSpatial => '3D サウンド';
+
+  @override
+  String get spatialTitle => '3D サウンド（空間オーディオ）';
+
+  @override
+  String get spatialHint =>
+      'SPARTA（Spatial Audio Framework）の HRTF フィルターを使ったヘッドホン向けバイノーラル空間オーディオ。';
 }

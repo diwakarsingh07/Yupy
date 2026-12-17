@@ -2332,4 +2332,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'Папка загрузок обновлена';
+
+  @override
+  String get settingsSpatial => '3D-звук';
+
+  @override
+  String get spatialTitle => '3D-звук (пространственный звук)';
+
+  @override
+  String get spatialHint =>
+      'Бинауральный пространственный звук для наушников с HRTF-фильтрами SPARTA (Spatial Audio Framework).';
 }

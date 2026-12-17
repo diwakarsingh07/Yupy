@@ -690,5 +690,8 @@
   "aboutDownloadingUpdate": "업데이트 다운로드 중… {progress}",
   "updaterDownloadFailed": "다운로드 실패: {error}",
   "storageChangeDownloadFolder": "폴더 선택",
-  "storageDownloadFolderChanged": "다운로드 폴더가 변경됨"
+  "storageDownloadFolderChanged": "다운로드 폴더가 변경됨",
+  "settingsSpatial": "3D 사운드",
+  "spatialTitle": "3D 사운드(공간 오디오)",
+  "spatialHint": "SPARTA(Spatial Audio Framework)의 HRTF 필터를 사용한 헤드폰용 바이노럴 공간 오디오."
 }

@@ -2325,4 +2325,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'Download folder updated';
+
+  @override
+  String get settingsSpatial => '3D sound';
+
+  @override
+  String get spatialTitle => '3D sound (spatial audio)';
+
+  @override
+  String get spatialHint =>
+      'Binaural sound for headphones with HRTF filters from SPARTA (Spatial Audio Framework).';
 }

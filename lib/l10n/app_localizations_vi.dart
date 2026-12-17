@@ -2323,4 +2323,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get storageDownloadFolderChanged => 'Đã cập nhật thư mục tải xuống';
+
+  @override
+  String get settingsSpatial => 'Âm thanh 3D';
+
+  @override
+  String get spatialTitle => 'Âm thanh 3D (âm thanh không gian)';
+
+  @override
+  String get spatialHint =>
+      'Âm thanh không gian hai tai cho tai nghe với bộ lọc HRTF từ SPARTA (Spatial Audio Framework).';
 }

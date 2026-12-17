@@ -692,5 +692,8 @@
   "aboutDownloadingUpdate": "Downloading update… {progress}",
   "updaterDownloadFailed": "Download failed: {error}",
   "storageChangeDownloadFolder": "Choose folder",
-  "storageDownloadFolderChanged": "Download folder updated"
+  "storageDownloadFolderChanged": "Download folder updated",
+  "settingsSpatial": "3D sound",
+  "spatialTitle": "3D sound (spatial audio)",
+  "spatialHint": "Binaural sound for headphones with HRTF filters from SPARTA (Spatial Audio Framework)."
 }

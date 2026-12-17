@@ -702,5 +702,8 @@
   "aboutDownloadingUpdate": "Baixando atualização… {progress}",
   "updaterDownloadFailed": "Falha no download: {error}",
   "storageChangeDownloadFolder": "Escolher pasta",
-  "storageDownloadFolderChanged": "Pasta de downloads atualizada"
+  "storageDownloadFolderChanged": "Pasta de downloads atualizada",
+  "settingsSpatial": "Som 3D",
+  "spatialTitle": "Som 3D (áudio espacial)",
+  "spatialHint": "Áudio espacial binaural para fones de ouvido com filtros HRTF do SPARTA (Spatial Audio Framework)."
 }

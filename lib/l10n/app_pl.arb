@@ -702,5 +702,8 @@
   "aboutDownloadingUpdate": "Pobieranie aktualizacji… {progress}",
   "updaterDownloadFailed": "Pobieranie nie powiodło się: {error}",
   "storageChangeDownloadFolder": "Wybierz folder",
-  "storageDownloadFolderChanged": "Folder pobierania zaktualizowany"
+  "storageDownloadFolderChanged": "Folder pobierania zaktualizowany",
+  "settingsSpatial": "Dźwięk 3D",
+  "spatialTitle": "Dźwięk 3D (dźwięk przestrzenny)",
+  "spatialHint": "Binauralny dźwięk przestrzenny dla słuchawek z filtrami HRTF z SPARTA (Spatial Audio Framework)."
 }

@@ -1630,5 +1630,17 @@
   "storageChangeDownloadFolder": "选择文件夹",
   "@storageChangeDownloadFolder": {"description": "Settings storage button: choose where downloaded songs are saved"},
   "storageDownloadFolderChanged": "下载文件夹已更新",
-  "@storageDownloadFolderChanged": {"description": "Toast after changing the download folder"}
+  "@storageDownloadFolderChanged": {"description": "Toast after changing the download folder"},
+  "@settingsSpatial": {
+    "description": "Settings section title for 3D sound"
+  },
+  "settingsSpatial": "3D 音效",
+  "spatialTitle": "3D 音效（空间音频）",
+  "@spatialTitle": {
+    "description": "Label of the 3D sound toggle setting"
+  },
+  "spatialHint": "为耳机提供双耳空间音频，使用 SPARTA（Spatial Audio Framework）的 HRTF 滤波器。",
+  "@spatialHint": {
+    "description": "Short description of the 3D sound (binaural spatial audio) setting"
+  }
 }

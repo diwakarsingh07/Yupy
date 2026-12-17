@@ -33,6 +33,7 @@ import 'music/player.dart';
 import 'music/replay_gain.dart';
 import 'music/scrobble.dart';
 import 'music/source.dart';
+import 'music/spatial_audio.dart';
 import 'player_state_store.dart';
 import 'plugin/cache_invalidation.dart';
 import 'plugin/diagnostics.dart';
@@ -786,7 +787,6 @@ class AppState extends ChangeNotifier {
         pluginUi.closePlugin(plugin);
     PluginSource.onAsk = _pluginAsk = (plugin, op, args) => switch (op) {
       'webSignIn' => webSignIn(args),
-      'signInBrowser' => _signInBrowser(plugin, args),
       'signInPrompt' => _signInPrompted(plugin, args),
       'player.current' => _playerAsk(plugin, 'state'),
       'player.lyrics' => _playerAsk(plugin, 'lyrics'),
@@ -1386,30 +1386,6 @@ class AppState extends ChangeNotifier {
       text: '${args['text'] ?? ''}',
     );
     notifyListeners();
-    return null;
-  }
-
-  /// Opens a sign-in page from a plugin in the app's own browser window.
-  Future<Object?> _signInBrowser(
-    PluginSource plugin,
-    Map<String, Object?> args,
-  ) async {
-    final url = '${args['url'] ?? ''}';
-    if (url.isEmpty) return null;
-    try {
-      await webSignIn({
-        'url': url,
-        'cookiesOf': url,
-        'until': const <String>[],
-        'userAgent': args['userAgent'],
-        'title': plugin.info.name,
-      });
-    } on StateError {
-      // No in-app browser on this computer: use the system browser instead.
-      openExternal(url);
-    } catch (_) {
-      // The user closed the window; the plugin's sign-in continues or times out.
-    }
     return null;
   }
 
@@ -2958,6 +2934,7 @@ class AppState extends ChangeNotifier {
     e.onError = (msg) => showToast(L.toastPlaybackError(msg));
     e.setVolume(effectiveVolume);
     e.setEq(eq);
+    SpatialAudio.instance.setEnabled(spatial);
     return e;
   }
 
@@ -3558,6 +3535,18 @@ class AppState extends ChangeNotifier {
       const Duration(milliseconds: 500),
       () => _savePrefs({'eq': eq.toJson()}),
     );
+    notifyListeners();
+  }
+
+  // ───── 3D sound ─────
+  /// Binaural spatial audio for headphones (macOS and Windows).
+  bool spatial = _prefs()['spatial'] == true;
+
+  void setSpatial(bool on) {
+    if (spatial == on) return;
+    spatial = on;
+    SpatialAudio.instance.setEnabled(on);
+    _savePrefs({'spatial': on});
     notifyListeners();
   }
 

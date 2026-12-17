@@ -702,5 +702,8 @@
   "aboutDownloadingUpdate": "Mengunduh pembaruan… {progress}",
   "updaterDownloadFailed": "Gagal mengunduh: {error}",
   "storageChangeDownloadFolder": "Pilih folder",
-  "storageDownloadFolderChanged": "Folder unduhan diperbarui"
+  "storageDownloadFolderChanged": "Folder unduhan diperbarui",
+  "settingsSpatial": "Suara 3D",
+  "spatialTitle": "Suara 3D (audio spasial)",
+  "spatialHint": "Audio spasial binaural untuk headphone dengan filter HRTF dari SPARTA (Spatial Audio Framework)."
 }

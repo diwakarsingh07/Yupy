@@ -16,6 +16,7 @@ import '../music/eq.dart';
 import '../music/lyrics_providers.dart';
 import '../music/replay_gain.dart';
 import '../music/source.dart';
+import '../music/spatial_audio.dart';
 import '../plugin/installer.dart';
 import '../plugin/manifest.dart';
 import '../plugin/plugin_source.dart';
@@ -258,6 +259,10 @@ class _GeneralTab extends StatelessWidget {
                 _Section(title: l.settingsPlayback, child: const _Playback()),
                 const SizedBox(height: 28),
                 _Section(title: l.settingsEqualizer, child: const _Equalizer()),
+                if (SpatialAudio.supported) ...[
+                  const SizedBox(height: 28),
+                  _Section(title: l.settingsSpatial, child: const _Spatial()),
+                ],
               ],
             ),
           ),
@@ -799,6 +804,27 @@ class _Pick extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 3D sound: on/off for binaural spatial audio on headphones (macOS/Windows).
+class _Spatial extends StatelessWidget {
+  const _Spatial();
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final l = context.l10n;
+    return Column(
+      children: [
+        _row(
+          80,
+          l.spatialTitle,
+          Toggle(value: app.spatial, onChanged: app.setSpatial),
+          hint: l.spatialHint,
+        ),
+      ],
     );
   }
 }

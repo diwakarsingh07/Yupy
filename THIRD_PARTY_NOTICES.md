@@ -13,6 +13,7 @@ listed below, which remain under their own licenses.
 | [QuickJS-ng](https://github.com/quickjs-ng/quickjs) v0.18.0 | `native/quickjs/` | MIT — see [native/quickjs/LICENSE](native/quickjs/LICENSE) |
 | [Archivo](https://github.com/Omnibus-Type/Archivo) font family | `assets/fonts/` | SIL Open Font License 1.1 — see [assets/fonts/OFL.txt](assets/fonts/OFL.txt) |
 | [apple-like-waves](https://github.com/kmgcc/apple-like-waves) (Dart/Swift port & golden vector fixture) | `lib/music/spectrum.dart`, `macos/Runner/Spectrum.swift`, `test/music/fixtures/alwave_short_pulse_6bands.json` | MIT — see [below](#apple-like-waves-mit-license) |
+| [Spatial_Audio_Framework](https://github.com/leomccormack/Spatial_Audio_Framework) default HRIR data (used by the SPARTA spatial audio plug-ins) | `native/spatial_hrirs.h` | ISC — Copyright 2020 Leo McCormack |
 
 ## Linked at build time
 

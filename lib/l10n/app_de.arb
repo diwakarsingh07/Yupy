@@ -690,5 +690,8 @@
   "aboutDownloadingUpdate": "Update wird heruntergeladen… {progress}",
   "updaterDownloadFailed": "Download fehlgeschlagen: {error}",
   "storageChangeDownloadFolder": "Ordner wählen",
-  "storageDownloadFolderChanged": "Download-Ordner aktualisiert"
+  "storageDownloadFolderChanged": "Download-Ordner aktualisiert",
+  "settingsSpatial": "3D-Sound",
+  "spatialTitle": "3D-Sound (Raumklang)",
+  "spatialHint": "Binauraler Raumklang für Kopfhörer mit HRTF-Filtern aus SPARTA (Spatial Audio Framework)."
 }
