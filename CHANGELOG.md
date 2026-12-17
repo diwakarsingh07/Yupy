@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [3.1.2] - 2026-12-17
+
+- 应用更名为 Yupy，替换全部平台图标、安装包、窗口标题、托盘和安装程序。 / Renamed the app to Yupy with new app icons, package names, window titles, tray and installers on every platform.
+- 下载歌曲时，下载按钮外圈显示下载进度圆环和百分比；不能下载的歌曲不再显示下载按钮。 / The download button shows a progress ring and percent while downloading; tracks that cannot be downloaded no longer show the download button.
+- 插件的网页登录在应用内窗口打开，不再跳出到系统浏览器；没有内置网页窗口时仍用系统浏览器。 / Plugin web sign-in opens in an in-app window instead of the system browser, and still falls back to the browser when the native web window is not available.
+
 ## [3.1.1] - 2026-12-01
 
 - macOS 播放时 Dock 图标显示当前封面，裁成和应用图标一致的圆角形状；暂停或没有封面时恢复应用图标，可在设置里关闭。 / macOS: the Dock icon shows the current cover while playing, cut into the app-icon shape; pausing or missing artwork restores the app icon, and it can be turned off in Settings.
