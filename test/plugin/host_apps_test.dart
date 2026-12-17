@@ -30,6 +30,12 @@ export async function qrSignIn() {
 export async function badSignIn() {
   return host.webSignIn({ url: "https://example.com/login", cookiesOf: "https://elsewhere.org", until: ["sid"] });
 }
+export async function redirect() {
+  return host.redirectSignIn({ url: "https://example.com/login?next={redirect}", timeout: 30 });
+}
+export async function badRedirect() {
+  return host.redirectSignIn({ url: "ftp://example.com/login" });
+}
 ''';
 
 void main() {
@@ -138,6 +144,29 @@ void main() {
   test('webSignIn failure reaches the plugin', () async {
     final rt = await make(ask: (op, a) async => throw StateError('closed'));
     await expectLater(rt.call('signIn'), fails('closed'));
+  });
+
+  test('redirectSignIn asks the app and checks the URL', () async {
+    final asked = <Map<String, Object?>>[];
+    final rt = await make(
+      ask: (op, a) async {
+        asked.add({'op': op, ...a});
+        return {
+          'query': {'code': '1'},
+          'cookies': '',
+        };
+      },
+    );
+    expect(await rt.call('redirect'), {
+      'query': {'code': '1'},
+      'cookies': '',
+    });
+    expect(asked.single, {
+      'op': 'redirectSignIn',
+      'url': 'https://example.com/login?next={redirect}',
+      'timeout': 30,
+    });
+    await expectLater(rt.call('badRedirect'), fails('url must be http(s)'));
   });
 
   test('signInPrompt reaches the app without waiting for it', () async {

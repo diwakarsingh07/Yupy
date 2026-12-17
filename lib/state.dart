@@ -41,6 +41,7 @@ import 'plugin/installer.dart';
 import 'plugin/locale.dart';
 import 'plugin/manifest.dart';
 import 'plugin/plugin_source.dart';
+import 'plugin/redirect_sign_in.dart' as redirect_sign_in;
 import 'plugin/ui_controller.dart';
 import 'shortcut_config.dart';
 import 'sort_order.dart';
@@ -787,6 +788,7 @@ class AppState extends ChangeNotifier {
         pluginUi.closePlugin(plugin);
     PluginSource.onAsk = _pluginAsk = (plugin, op, args) => switch (op) {
       'webSignIn' => webSignIn(args),
+      'redirectSignIn' => _redirectSignIn(args),
       'signInPrompt' => _signInPrompted(plugin, args),
       'player.current' => _playerAsk(plugin, 'state'),
       'player.lyrics' => _playerAsk(plugin, 'lyrics'),
@@ -1365,6 +1367,16 @@ class AppState extends ChangeNotifier {
       confirmText: '${args['confirmText']}',
       cancelText: '${args['cancelText']}',
       danger: args['danger'] == true,
+    );
+  }
+
+  /// Opens a plugin's login page in the system browser and waits for the
+  /// service to redirect back to a temporary local address.
+  Future<Object?> _redirectSignIn(Map<String, Object?> args) {
+    final seconds = (args['timeout'] as num?)?.toInt() ?? 600;
+    return redirect_sign_in.redirectSignIn(
+      url: '${args['url'] ?? ''}',
+      timeout: Duration(seconds: seconds),
     );
   }
 

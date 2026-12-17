@@ -462,6 +462,16 @@ g.host = Object.freeze({
       return Promise.reject(e);
     }
   },
+  redirectSignIn: (o = {}) => {
+    try {
+      return later("redirectSignIn", {
+        url: String(o.url || ""),
+        timeout: o.timeout === undefined ? undefined : Number(o.timeout),
+      }).promise;
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  },
   spawn: (command, args = []) => {
     const { proc } = sync("spawn", {
       command: String(command),

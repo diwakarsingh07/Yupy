@@ -8,10 +8,13 @@ String get homeDir =>
 
 /// Opens a folder, file or http(s) URL with the system default program.
 void openExternal(String target) {
+  final url = target.startsWith('http://') || target.startsWith('https://');
   final (cmd, args) = Platform.isMacOS
       ? ('open', [target])
       : Platform.isWindows
-      ? ('explorer', [target])
+      ? url
+            ? ('rundll32', ['url.dll,FileProtocolHandler', target])
+            : ('explorer', [target])
       : ('xdg-open', [target]);
   Process.start(cmd, args, mode: ProcessStartMode.detached).ignore();
 }

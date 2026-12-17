@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-17
+
+- 插件登录新增系统浏览器重定向登录 `host.redirectSignIn`：在默认浏览器（可直接使用已有账号）打开登录页，等待服务重定向回本机临时地址，并返回地址里的参数和 Cookie。 / New system-browser redirect sign-in for plugins, `host.redirectSignIn`: opens the login page in the default browser (with existing accounts), waits for the service to redirect back to a temporary local address, and returns its query parameters and cookies.
+
 ## [3.2.0] - 2026-12-17
 
 - 新增 3D 音效（空间音频）：设置里的开关为耳机提供双耳空间音频，使用 SPARTA（Spatial Audio Framework）的 HRTF 数据，把立体声扩展为前方、环绕和上方的虚拟扬声器；支持 macOS 和 Windows。 / New 3D sound (spatial audio) setting for headphones: binaural rendering with HRTF data from SPARTA (Spatial Audio Framework) turns stereo into front, surround and height virtual speakers; works on macOS and Windows.

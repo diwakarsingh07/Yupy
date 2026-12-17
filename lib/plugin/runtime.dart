@@ -275,6 +275,7 @@ class PluginRuntime {
       'ui.dialog' => _uiDialog(args),
       'signInPrompt' => _signInPrompt(args),
       'webSignIn' => _webSignIn(args),
+      'redirectSignIn' => _redirectSignIn(args),
       'spawn' => _spawn(args),
       'proc.pid' => _proc(args).pid,
       'proc.write' => _procDo(args, (x) => x.write('${args['text']}')),
@@ -759,6 +760,32 @@ class PluginRuntime {
         'userAgent': a['userAgent'] is String ? a['userAgent'] : null,
         'title': manifest.info.name,
       }),
+    );
+  }
+
+  // ── Redirect sign-in (host.redirectSignIn) ──
+
+  Object? _redirectSignIn(Map<String, Object?> a) {
+    final url = '${a['url'] ?? ''}';
+    final u = Uri.tryParse(url);
+    if (u == null ||
+        (u.scheme != 'http' && u.scheme != 'https') ||
+        u.host.isEmpty) {
+      throw HostError('redirectSignIn: url must be http(s)');
+    }
+    final raw = a['timeout'];
+    var seconds = 600;
+    if (raw != null) {
+      if (raw is! num || raw.isNaN || raw.isInfinite) {
+        throw HostError('redirectSignIn: timeout must be a number of seconds');
+      }
+      seconds = raw.clamp(1, 600).toInt();
+    }
+    final ask = onAsk;
+    if (ask == null) throw HostError('redirectSignIn is not available here');
+    return _later(
+      a,
+      () => ask('redirectSignIn', {'url': url, 'timeout': seconds}),
     );
   }
 
